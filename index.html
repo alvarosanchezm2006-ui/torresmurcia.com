@@ -76,7 +76,7 @@
         <span class="announcement-text">Camadas 2026 disponibles con entrega segura en toda España</span>
       </div>
       <div class="flex items-center gap-4 text-stone-300">
-        <a href="/admin" class="bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-sm">⚙️ Panel CMS</a>
+        
         <span class="announcement-schedule">Horario: Lunes a Domingo de 9:00 a 20:00 h</span>
         <span class="hidden sm:inline">|</span>
         <a href="tel:613633421" class="font-bold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1">
@@ -517,8 +517,7 @@
           <button onclick="openPrivacyModal()" class="hover:text-stone-300 transition-colors underline">
             Política de Privacidad y Protección de Imágenes
           </button>
-          <span>•</span>
-          <a href="/admin" class="hover:text-amber-400 transition-colors font-bold">Panel CMS</a>
+          
         </div>
       </div>
     </div>
@@ -551,67 +550,9 @@
   </div>
 
   <!-- Modal Editor Visual No-Code -->
-  <div id="admin-editor-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeAdminEditor()">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scrollbar">
-      <div class="flex items-center justify-between border-b pb-4 mb-4">
-        <div>
-          <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">✏️ Editor Visual de la Raza</h3>
-          <p class="text-xs text-stone-500">Modifica los datos sin tocar codigo</p>
-        </div>
-        <button onclick="closeAdminEditor()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center">x</button>
-      </div>
+  
 
-      <div class="space-y-4 text-left">
-        <input type="hidden" id="edit-breed-id">
-
-        <div>
-          <label class="text-xs font-bold text-stone-700 block mb-1">Nombre de la Raza:</label>
-          <input type="text" id="edit-breed-name" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
-        </div>
-
-        <div>
-          <label class="text-xs font-bold text-stone-700 block mb-1">Eslogan o Frase Resumen:</label>
-          <input type="text" id="edit-breed-tagline" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
-        </div>
-
-        <div>
-          <label class="text-xs font-bold text-stone-700 block mb-1">Foto Principal (URL de la imagen):</label>
-          <input type="text" id="edit-breed-image" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/50 p-4 rounded-2xl border border-amber-200/50">
-          <div>
-            <label class="text-xs font-bold text-amber-900 block mb-1">Padre:</label>
-            <input type="text" id="edit-father-name" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm outline-none">
-          </div>
-          <div>
-            <label class="text-xs font-bold text-amber-900 block mb-1">Madre:</label>
-            <input type="text" id="edit-mother-name" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm outline-none">
-          </div>
-        </div>
-
-        <div>
-          <label class="text-xs font-bold text-stone-700 block mb-1">Descripcion de la Raza:</label>
-          <textarea id="edit-breed-desc" rows="3" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none"></textarea>
-        </div>
-
-        <div class="pt-2 flex gap-3">
-          <button onclick="saveAdminEdit()" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
-            💾 Guardar Cambios en Pantalla
-          </button>
-          <button onclick="closeAdminEditor()" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
-            Cancelar
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Boton Flotante CMS Admin -->
-  <a href="/admin" title="Abrir Panel CMS de Torres Murcia" class="fixed bottom-6 right-6 z-40 bg-stone-900 hover:bg-black text-white px-4 py-3 rounded-full shadow-2xl text-xs font-bold transition-all flex items-center gap-2 border border-amber-500/50 hover:scale-105 group">
-    <span class="w-2 h-2 rounded-full bg-emerald-400 group-hover:animate-ping"></span>
-    <span>⚙️ Panel CMS</span>
-  </a>
+  
 
   <!-- DATA & CMS LOGIC -->
   <script src="data.js"></script>
@@ -784,9 +725,7 @@
                   <span class="text-[10px] text-stone-500 mt-1">Fotos y vídeos por WhatsApp</span>
                 </div>
               `}
-              <div class="absolute top-3 right-3 flex items-center gap-1.5">
-                <a href="/admin" onclick="event.stopPropagation()" class="w-8 h-8 rounded-full bg-white/95 hover:bg-amber-600 hover:text-white text-stone-700 shadow-md flex items-center justify-center text-xs font-bold transition border border-stone-200/60" title="Editar en Panel CMS">⚙️</a>
-              </div>
+              
               <div class="absolute top-3 left-3 flex flex-wrap gap-1">
                 <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md bg-white/95 shadow-xs ${categoryBadges[b.category] || 'bg-stone-50 text-stone-700 border-stone-200'}">
                   ${categoryLabels[b.category] || b.category}
@@ -1245,7 +1184,7 @@
     <span class="font-bold">WhatsApp 613 633 421</span>
   </a>
 
-  <!-- Torres Murcia Live Visual Editor for Admins -->
-  <script src="/live_editor.js"></script>
+  
+  
 </body>
 </html>
