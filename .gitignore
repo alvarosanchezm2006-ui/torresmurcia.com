@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+*.py
+*.ps1
+*.bat
+*.sqlite
+*.zip
+*.json
+*.txt
+*.log
+ARCHIVOS_PARA_CLAUDE/
+uploads/
+.git/
+data_check.txt
+scraped_images.json
+curated_images.json
+original_torresmurcia_scraped.json

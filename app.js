@@ -1,13 +1,34 @@
 // Lógica de interactividad y Panel de Edición para Torres Murcia
 
-// Cargar datos (prioriza datos guardados por el usuario si los ha editado)
-let localData = localStorage.getItem("torres_murcia_breeds");
-let breeds = localData ? JSON.parse(localData) : JSON.parse(JSON.stringify(BREEDS_DATA));
+// Validar y limpiar localStorage si estuviera corrupto
+let breeds = [];
+try {
+  const localData = localStorage.getItem("torres_murcia_breeds");
+  if (localData) {
+    const parsed = JSON.parse(localData);
+    // Verificar que las razas tengan los padres correctamente
+    if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].parents && parsed[0].parents.father && parsed[0].parents.father.name) {
+      breeds = parsed;
+    } else {
+      localStorage.removeItem("torres_murcia_breeds");
+      breeds = JSON.parse(JSON.stringify(BREEDS_DATA));
+    }
+  } else {
+    breeds = JSON.parse(JSON.stringify(BREEDS_DATA));
+  }
+} catch (e) {
+  console.warn("Restableciendo datos predeterminados:", e);
+  localStorage.removeItem("torres_murcia_breeds");
+  breeds = JSON.parse(JSON.stringify(BREEDS_DATA));
+}
 
 let currentFilter = "all";
 let searchQuery = "";
 let selectedBreed = null;
-let activeModalTab = "parents"; // Destaca a los Padres
+let activeModalTab = "parents";
+
+// Imagen de reserva ultra rápida si el servidor tarda
+const FALLBACK_IMG = "/img/padres/padre_01.png";
 
 document.addEventListener("DOMContentLoaded", () => {
   renderBreeds();
@@ -34,7 +55,7 @@ function setupEventListeners() {
       btn.classList.add("active", "bg-amber-600", "text-white");
       btn.classList.remove("bg-stone-100", "text-stone-700", "hover:bg-stone-200");
       
-      currentFilter = btn.dataset.category;
+      currentFilter = btn.dataset.category || "all";
       renderBreeds();
     });
   });
@@ -42,6 +63,11 @@ function setupEventListeners() {
   const modal = document.getElementById("breed-modal");
   modal?.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
+  });
+
+  const editorModal = document.getElementById("editor-modal");
+  editorModal?.addEventListener("click", (e) => {
+    if (e.target === editorModal) closeEditorModal();
   });
 
   document.addEventListener("keydown", (e) => {
@@ -65,17 +91,22 @@ function checkUrlHash() {
 function getFilteredBreeds() {
   return breeds.filter((breed) => {
     const matchesFilter = currentFilter === "all" || breed.category === currentFilter;
-    const matchesSearch =
-      searchQuery === "" ||
-      breed.name.toLowerCase().includes(searchQuery) ||
-      breed.tagline.toLowerCase().includes(searchQuery) ||
-      breed.coat.toLowerCase().includes(searchQuery) ||
-      breed.size.toLowerCase().includes(searchQuery) ||
-      breed.highlights.some((h) => h.toLowerCase().includes(searchQuery)) ||
-      breed.parents.father.name.toLowerCase().includes(searchQuery) ||
-      breed.parents.mother.name.toLowerCase().includes(searchQuery);
+    if (!matchesFilter) return false;
+    if (searchQuery === "") return true;
 
-    return matchesFilter && matchesSearch;
+    const fatherName = breed.parents?.father?.name || "";
+    const motherName = breed.parents?.mother?.name || "";
+    const highlights = Array.isArray(breed.highlights) ? breed.highlights.join(" ") : "";
+
+    return (
+      breed.name?.toLowerCase().includes(searchQuery) ||
+      breed.tagline?.toLowerCase().includes(searchQuery) ||
+      breed.coat?.toLowerCase().includes(searchQuery) ||
+      breed.size?.toLowerCase().includes(searchQuery) ||
+      highlights.toLowerCase().includes(searchQuery) ||
+      fatherName.toLowerCase().includes(searchQuery) ||
+      motherName.toLowerCase().includes(searchQuery)
+    );
   });
 }
 
@@ -83,6 +114,8 @@ function renderBreeds() {
   const container = document.getElementById("breeds-grid");
   const countEl = document.getElementById("breeds-count");
   const emptyState = document.getElementById("empty-state");
+
+  if (!container) return;
 
   const filtered = getFilteredBreeds();
 
@@ -107,6 +140,10 @@ function renderBreeds() {
           ? `<span class="bg-emerald-100 text-emerald-800 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">🌿 Mediano & Familiar</span>`
           : `<span class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-1 rounded-full flex items-center gap-1">🛡️ Grande & Guardián</span>`;
 
+      const fatherName = breed.parents?.father?.name || "Semental Torres Murcia";
+      const motherName = breed.parents?.mother?.name || "Reproductora Torres Murcia";
+      const highlights = Array.isArray(breed.highlights) ? breed.highlights : [];
+
       return `
         <article class="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-stone-200 flex flex-col group relative">
           
@@ -119,12 +156,13 @@ function renderBreeds() {
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
           </button>
 
-          <div class="relative overflow-hidden aspect-[4/3] bg-stone-100">
+          <div class="relative overflow-hidden aspect-[4/3] bg-gradient-to-b from-stone-50 to-stone-100 flex items-center justify-center p-2">
             <img 
               src="${breed.image}" 
               alt="${breed.name}" 
-              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" 
+              class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-500" 
               loading="lazy"
+              onerror="this.onerror=null; this.src='${FALLBACK_IMG}';"
             />
             <div class="absolute top-3 left-3 flex flex-wrap gap-2">
               ${categoryBadge}
@@ -152,18 +190,18 @@ function renderBreeds() {
                 <div class="text-xs text-stone-700 space-y-1">
                   <div class="flex items-center gap-1.5 truncate">
                     <span class="text-blue-600 font-bold">♂</span>
-                    <span class="truncate font-medium">${breed.parents.father.name}</span>
+                    <span class="truncate font-medium">${fatherName}</span>
                   </div>
                   <div class="flex items-center gap-1.5 truncate">
                     <span class="text-pink-600 font-bold">♀</span>
-                    <span class="truncate font-medium">${breed.parents.mother.name}</span>
+                    <span class="truncate font-medium">${motherName}</span>
                   </div>
                 </div>
               </div>
 
               <!-- Highlights -->
               <div class="flex flex-wrap gap-1.5 mb-5">
-                ${breed.highlights
+                ${highlights
                   .map(
                     (h) =>
                       `<span class="bg-stone-100 text-stone-700 text-xs px-2 py-0.5 rounded-md font-medium">✓ ${h}</span>`
@@ -215,7 +253,7 @@ function openBreedModal(breedId) {
 
 function closeModal() {
   const modal = document.getElementById("breed-modal");
-  modal.classList.add("hidden");
+  modal?.classList.add("hidden");
   document.body.classList.remove("overflow-hidden");
   if (window.location.hash.startsWith("#raza-")) {
     history.pushState("", document.title, window.location.pathname + window.location.search);
@@ -231,6 +269,11 @@ function renderModalBody() {
   if (!selectedBreed) return;
   const breed = selectedBreed;
   const container = document.getElementById("modal-dynamic-content");
+
+  const father = breed.parents?.father || { name: "Semental Seleccionado", title: "Línea Top", pedigree: "LOE", weight: "-", photo: FALLBACK_IMG, tests: ["Salud garantizada"], temperament: "Equilibrado" };
+  const mother = breed.parents?.mother || { name: "Hembra Seleccionada", title: "Línea Top", pedigree: "LOE", weight: "-", photo: FALLBACK_IMG, tests: ["Salud garantizada"], temperament: "Dulce" };
+  const puppies = Array.isArray(breed.puppies) ? breed.puppies : [];
+  const highlights = Array.isArray(breed.highlights) ? breed.highlights : [];
 
   const tabsHtml = `
     <div class="border-b border-stone-200 px-6 pt-4 flex gap-2 sm:gap-4 overflow-x-auto bg-stone-50">
@@ -266,7 +309,7 @@ function renderModalBody() {
         }"
       >
         <span>🐾 Camadas & Cachorros</span>
-        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-bold">${breed.puppies.length}</span>
+        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-0.5 rounded-full font-bold">${puppies.length}</span>
       </button>
 
       <button 
@@ -300,32 +343,32 @@ function renderModalBody() {
               <span class="font-bold flex items-center gap-1.5">
                 <span>♂</span> EL PADRE (Semental)
               </span>
-              <span class="text-xs bg-blue-500 px-2 py-0.5 rounded text-white font-medium">${breed.parents.father.pedigree.split('•')[0]}</span>
+              <span class="text-xs bg-blue-500 px-2 py-0.5 rounded text-white font-medium">${(father.pedigree || 'LOE').split('•')[0]}</span>
             </div>
             
-            <div class="aspect-[16/10] bg-stone-100 relative">
-              <img src="${breed.parents.father.photo}" alt="${breed.parents.father.name}" class="w-full h-full object-cover">
+            <div class="aspect-[16/10] bg-stone-50 relative flex items-center justify-center p-2">
+              <img src="${father.photo || FALLBACK_IMG}" alt="${father.name}" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';">
               <div class="absolute bottom-2 left-2 bg-stone-900/80 text-white text-xs px-2.5 py-1 rounded">
-                Peso: ${breed.parents.father.weight}
+                Peso: ${father.weight || 'Estándar'}
               </div>
             </div>
 
             <div class="p-5 space-y-3">
               <div>
-                <h4 class="text-xl font-bold text-stone-900">${breed.parents.father.name}</h4>
-                <p class="text-blue-700 text-sm font-semibold">${breed.parents.father.title}</p>
+                <h4 class="text-xl font-bold text-stone-900">${father.name}</h4>
+                <p class="text-blue-700 text-sm font-semibold">${father.title || 'Línea de Morfología'}</p>
               </div>
 
               <div class="text-xs space-y-1.5 text-stone-600 border-t border-stone-100 pt-3">
-                <p><strong class="text-stone-800">Color:</strong> ${breed.parents.father.color}</p>
-                <p><strong class="text-stone-800">Pedigrí:</strong> ${breed.parents.father.pedigree}</p>
-                <p><strong class="text-stone-800">Temperamento:</strong> ${breed.parents.father.temperament}</p>
+                <p><strong class="text-stone-800">Color:</strong> ${father.color || 'Típico de la raza'}</p>
+                <p><strong class="text-stone-800">Pedigrí:</strong> ${father.pedigree || 'Inscrito RSCE'}</p>
+                <p><strong class="text-stone-800">Temperamento:</strong> ${father.temperament || 'Noble y cariñoso'}</p>
               </div>
 
               <div class="border-t border-stone-100 pt-3">
                 <h5 class="text-xs font-bold text-stone-900 uppercase tracking-wider mb-2">Test de Salud Oficiales:</h5>
                 <ul class="space-y-1">
-                  ${breed.parents.father.tests.map(t => `<li class="text-xs text-emerald-700 flex items-center gap-1.5"><span class="font-bold">✓</span> ${t}</li>`).join('')}
+                  ${(father.tests || ['Test genético completo', 'Revisión veterinaria']).map(t => `<li class="text-xs text-emerald-700 flex items-center gap-1.5"><span class="font-bold">✓</span> ${t}</li>`).join('')}
                 </ul>
               </div>
             </div>
@@ -337,32 +380,32 @@ function renderModalBody() {
               <span class="font-bold flex items-center gap-1.5">
                 <span>♀</span> LA MADRE (Reproductora)
               </span>
-              <span class="text-xs bg-pink-500 px-2 py-0.5 rounded text-white font-medium">${breed.parents.mother.pedigree.split('•')[0]}</span>
+              <span class="text-xs bg-pink-500 px-2 py-0.5 rounded text-white font-medium">${(mother.pedigree || 'LOE').split('•')[0]}</span>
             </div>
             
-            <div class="aspect-[16/10] bg-stone-100 relative">
-              <img src="${breed.parents.mother.photo}" alt="${breed.parents.mother.name}" class="w-full h-full object-cover">
+            <div class="aspect-[16/10] bg-stone-50 relative flex items-center justify-center p-2">
+              <img src="${mother.photo || FALLBACK_IMG}" alt="${mother.name}" class="max-w-full max-h-full object-contain" onerror="this.onerror=null; this.src='${FALLBACK_IMG}';">
               <div class="absolute bottom-2 left-2 bg-stone-900/80 text-white text-xs px-2.5 py-1 rounded">
-                Peso: ${breed.parents.mother.weight}
+                Peso: ${mother.weight || 'Estándar'}
               </div>
             </div>
 
             <div class="p-5 space-y-3">
               <div>
-                <h4 class="text-xl font-bold text-stone-900">${breed.parents.mother.name}</h4>
-                <p class="text-pink-700 text-sm font-semibold">${breed.parents.mother.title}</p>
+                <h4 class="text-xl font-bold text-stone-900">${mother.name}</h4>
+                <p class="text-pink-700 text-sm font-semibold">${mother.title || 'Línea de Belleza'}</p>
               </div>
 
               <div class="text-xs space-y-1.5 text-stone-600 border-t border-stone-100 pt-3">
-                <p><strong class="text-stone-800">Color:</strong> ${breed.parents.mother.color}</p>
-                <p><strong class="text-stone-800">Pedigrí:</strong> ${breed.parents.mother.pedigree}</p>
-                <p><strong class="text-stone-800">Temperamento:</strong> ${breed.parents.mother.temperament}</p>
+                <p><strong class="text-stone-800">Color:</strong> ${mother.color || 'Típico de la raza'}</p>
+                <p><strong class="text-stone-800">Pedigrí:</strong> ${mother.pedigree || 'Inscrita RSCE'}</p>
+                <p><strong class="text-stone-800">Temperamento:</strong> ${mother.temperament || 'Muy dulce y maternal'}</p>
               </div>
 
               <div class="border-t border-stone-100 pt-3">
                 <h5 class="text-xs font-bold text-stone-900 uppercase tracking-wider mb-2">Test de Salud Oficiales:</h5>
                 <ul class="space-y-1">
-                  ${breed.parents.mother.tests.map(t => `<li class="text-xs text-emerald-700 flex items-center gap-1.5"><span class="font-bold">✓</span> ${t}</li>`).join('')}
+                  ${(mother.tests || ['Test genético completo', 'Revisión veterinaria']).map(t => `<li class="text-xs text-emerald-700 flex items-center gap-1.5"><span class="font-bold">✓</span> ${t}</li>`).join('')}
                 </ul>
               </div>
             </div>
@@ -416,7 +459,7 @@ function renderModalBody() {
         <div>
           <h4 class="font-bold text-stone-900 text-base mb-2">Lo más destacado</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            ${breed.highlights.map(h => `
+            ${highlights.map(h => `
               <div class="flex items-center gap-2 text-sm text-stone-800 bg-stone-50 p-2.5 rounded-lg border border-stone-100">
                 <span class="text-amber-600 font-bold text-lg">★</span>
                 <span>${h}</span>
@@ -435,7 +478,7 @@ function renderModalBody() {
         </div>
 
         <div class="space-y-3">
-          ${breed.puppies.map(p => `
+          ${puppies.map(p => `
             <div class="border border-stone-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-stone-50/50 hover:bg-stone-50 transition-colors">
               <div>
                 <div class="flex items-center gap-2">
@@ -503,8 +546,11 @@ function getWhatsAppLink(breed, context = "general", extra = "") {
   const phone = "34613633421";
   let message = "";
 
+  const fatherName = breed.parents?.father?.name || "el padre";
+  const motherName = breed.parents?.mother?.name || "la madre";
+
   if (context === "parents") {
-    message = `¡Hola Torres Murcia! He visto en vuestra web la raza ${breed.name} y los padres reproductores (${breed.parents.father.name} y ${breed.parents.mother.name}). Me gustaría recibir más fotos e información sobre sus camadas disponibles.`;
+    message = `¡Hola Torres Murcia! He visto en vuestra web la raza ${breed.name} y los padres reproductores (${fatherName} y ${motherName}). Me gustaría recibir más fotos e información sobre sus camadas disponibles.`;
   } else if (context === "puppy") {
     message = `¡Hola Torres Murcia! Me interesa la "${extra}" de ${breed.name}. ¿Podríais enviarme fotos, vídeos y detalles de disponibilidad?`;
   } else {
@@ -519,12 +565,7 @@ function getWhatsAppLink(breed, context = "general", extra = "") {
 // ==========================================
 
 function setupEditor() {
-  const editorBtn = document.getElementById("open-editor-btn");
-  if (editorBtn) {
-    editorBtn.addEventListener("click", () => {
-      openGeneralEditorModal();
-    });
-  }
+  // Inicialización segura
 }
 
 let editingBreedId = null;
@@ -536,6 +577,9 @@ function openEditBreedModal(breedId) {
 
   const modal = document.getElementById("editor-modal");
   const formContent = document.getElementById("editor-form-content");
+
+  const father = breed.parents?.father || {};
+  const mother = breed.parents?.mother || {};
 
   formContent.innerHTML = `
     <div class="space-y-6">
@@ -549,19 +593,19 @@ function openEditBreedModal(breedId) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Nombre de la Raza</label>
-            <input type="text" id="edit-breed-name" value="${breed.name}" class="w-full text-xs p-2.5 border rounded-lg">
+            <input type="text" id="edit-breed-name" value="${breed.name || ''}" class="w-full text-xs p-2.5 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Frase / Subtítulo</label>
-            <input type="text" id="edit-breed-tagline" value="${breed.tagline}" class="w-full text-xs p-2.5 border rounded-lg">
+            <input type="text" id="edit-breed-tagline" value="${breed.tagline || ''}" class="w-full text-xs p-2.5 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Tamaño / Peso</label>
-            <input type="text" id="edit-breed-size" value="${breed.size}" class="w-full text-xs p-2.5 border rounded-lg">
+            <input type="text" id="edit-breed-size" value="${breed.size || ''}" class="w-full text-xs p-2.5 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto Principal</label>
-            <input type="text" id="edit-breed-image" value="${breed.image}" class="w-full text-xs p-2.5 border rounded-lg">
+            <input type="text" id="edit-breed-image" value="${breed.image || ''}" class="w-full text-xs p-2.5 border rounded-lg">
           </div>
         </div>
       </div>
@@ -574,27 +618,27 @@ function openEditBreedModal(breedId) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Nombre del Padre</label>
-            <input type="text" id="edit-father-name" value="${breed.parents.father.name}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-name" value="${father.name || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Título / Linaje</label>
-            <input type="text" id="edit-father-title" value="${breed.parents.father.title}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-title" value="${father.title || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Pedigrí LOE</label>
-            <input type="text" id="edit-father-pedigree" value="${breed.parents.father.pedigree}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-pedigree" value="${father.pedigree || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto del Padre</label>
-            <input type="text" id="edit-father-photo" value="${breed.parents.father.photo}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-photo" value="${father.photo || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Peso</label>
-            <input type="text" id="edit-father-weight" value="${breed.parents.father.weight}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-weight" value="${father.weight || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Temperamento</label>
-            <input type="text" id="edit-father-temperament" value="${breed.parents.father.temperament}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-father-temperament" value="${father.temperament || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
         </div>
       </div>
@@ -607,27 +651,27 @@ function openEditBreedModal(breedId) {
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Nombre de la Madre</label>
-            <input type="text" id="edit-mother-name" value="${breed.parents.mother.name}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-name" value="${mother.name || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Título / Linaje</label>
-            <input type="text" id="edit-mother-title" value="${breed.parents.mother.title}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-title" value="${mother.title || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Pedigrí LOE</label>
-            <input type="text" id="edit-mother-pedigree" value="${breed.parents.mother.pedigree}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-pedigree" value="${mother.pedigree || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">URL Foto de la Madre</label>
-            <input type="text" id="edit-mother-photo" value="${breed.parents.mother.photo}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-photo" value="${mother.photo || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Peso</label>
-            <input type="text" id="edit-mother-weight" value="${breed.parents.mother.weight}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-weight" value="${mother.weight || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Temperamento</label>
-            <input type="text" id="edit-mother-temperament" value="${breed.parents.mother.temperament}" class="w-full text-xs p-2 border rounded-lg">
+            <input type="text" id="edit-mother-temperament" value="${mother.temperament || ''}" class="w-full text-xs p-2 border rounded-lg">
           </div>
         </div>
       </div>
@@ -647,6 +691,10 @@ function saveBreedChanges() {
   breed.tagline = document.getElementById("edit-breed-tagline").value;
   breed.size = document.getElementById("edit-breed-size").value;
   breed.image = document.getElementById("edit-breed-image").value;
+
+  if (!breed.parents) breed.parents = { father: {}, mother: {} };
+  if (!breed.parents.father) breed.parents.father = {};
+  if (!breed.parents.mother) breed.parents.mother = {};
 
   breed.parents.father.name = document.getElementById("edit-father-name").value;
   breed.parents.father.title = document.getElementById("edit-father-title").value;

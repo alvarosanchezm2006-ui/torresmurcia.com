@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Torres Murcia — Criadero Canino Familiar con Pedigrí y Salud Certificada</title>
-  <meta name="description" content="Criadero profesional con más de 20 años de experiencia. Conoce nuestras 17 razas y sus padres reproductores con pruebas genéticas, pedigrí y garantía sanitaria por escrito.">
+  <title>Torres Murcia – 613 633 421</title>
+  <meta name="description" content="Con más de 20 años de experiencia, en Torres Murcia compartimos nuestra dedicación y conocimiento para ayudarte a cuidar, entender y disfrutar de la maravillosa relación con tu compañero fiel.">
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -12,6 +12,10 @@
     tailwind.config = {
       theme: {
         extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
           colors: {
             brand: {
               50: '#fdf8f6',
@@ -26,14 +30,31 @@
       }
     }
   </script>
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  
+  <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   
   <style>
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .breed-card {
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease;
+    }
+    .breed-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 22px 35px -12px rgba(180, 83, 9, 0.16);
+      border-color: rgba(217, 119, 6, 0.4);
+    }
+    .tab-btn.active {
+      background-color: #b45309;
+      color: white;
+      box-shadow: 0 4px 14px rgba(180, 83, 9, 0.3);
     }
     .custom-scrollbar::-webkit-scrollbar {
       width: 6px;
@@ -48,18 +69,18 @@
 <body class="bg-stone-50 text-stone-900 antialiased selection:bg-amber-100 selection:text-amber-900">
 
   <!-- Top Announcement Bar -->
-  <div class="bg-stone-900 text-stone-200 text-xs py-2 px-4 border-b border-stone-800">
+  <div id="sec-announcement_bar" class="bg-stone-900 text-stone-200 text-xs py-2 px-4 border-b border-stone-800">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2 text-center sm:text-left">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span>Camadas 2026 disponibles con entrega segura en toda España</span>
+        <span class="announcement-text">Camadas 2026 disponibles con entrega segura en toda España</span>
       </div>
       <div class="flex items-center gap-4 text-stone-300">
-        <span>Horario: Lunes a Domingo de 9:00 a 20:00 h</span>
-        <span class="hidden sm:inline">•</span>
+        <a href="/admin" class="bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-1 rounded-full text-xs font-bold transition flex items-center gap-1.5 shadow-sm">⚙️ Panel CMS</a>
+        <span class="announcement-schedule">Horario: Lunes a Domingo de 9:00 a 20:00 h</span>
+        <span class="hidden sm:inline">|</span>
         <a href="tel:613633421" class="font-bold text-amber-400 hover:text-amber-300 transition-colors flex items-center gap-1">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-          613 633 421
+          📞 613 633 421
         </a>
       </div>
     </div>
@@ -71,24 +92,25 @@
       
       <!-- Brand Logo -->
       <a href="#" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white shadow-md shadow-amber-900/10 group-hover:scale-105 transition-transform">
-          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-600 to-amber-800 flex items-center justify-center text-white shadow-md shadow-amber-900/10 group-hover:scale-105 transition-transform text-2xl">
+          🐾
         </div>
         <div>
           <span class="text-xl sm:text-2xl font-black tracking-tight text-stone-900 block leading-tight">
             Torres Murcia
           </span>
           <span class="text-xs font-semibold text-amber-700 tracking-wider uppercase block">
-            Criadores Profesionales • +20 Años
+            Criadores Profesionales | +20 Años
           </span>
         </div>
       </a>
 
       <!-- Desktop Links -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-600">
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-stone-600">
         <a href="#catalogo" class="hover:text-amber-700 transition-colors">Razas y Padres</a>
-        <a href="#garantia" class="hover:text-amber-700 transition-colors">Cría Ética</a>
+        <a href="#acerca-de" class="hover:text-amber-700 transition-colors">Acerca de</a>
         <a href="#el-dia-mas-feliz" class="hover:text-amber-700 transition-colors">El Día Más Feliz</a>
+        <a href="#garantia" class="hover:text-amber-700 transition-colors">Garantía Sanitaria</a>
         <a href="#contacto" class="hover:text-amber-700 transition-colors">Contacto</a>
       </nav>
 
@@ -98,11 +120,8 @@
           href="https://wa.me/34613633421?text=Hola%20Torres%20Murcia,%20quisiera%20consultar%20sobre%20sus%20camadas%20y%20padres%20reproductores" 
           target="_blank" 
           rel="noopener"
-          class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all hover:shadow-md"
-        >
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-          <span class="hidden sm:inline">WhatsApp Directo</span>
-          <span class="sm:hidden">WhatsApp</span>
+          class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold py-2.5 px-4 sm:px-5 rounded-full shadow-sm hover:shadow-md transition-all">
+          <span>WhatsApp 613 633 421</span>
         </a>
       </div>
 
@@ -110,417 +129,1048 @@
   </header>
 
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-b from-amber-50/50 via-white to-stone-50 pt-12 pb-20 border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        
-        <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">
-            <span>✨ Pasión y Cría Responsable</span>
-            <span class="text-amber-400">•</span>
-            <span>Murcia, España</span>
-          </div>
+  <section id="sec-hero" class="relative bg-gradient-to-b from-[#faf8f5] via-amber-50/20 to-stone-50 py-16 sm:py-24 border-b border-stone-200/60 overflow-hidden">
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-gradient-to-b from-amber-200/20 via-amber-100/10 to-transparent blur-3xl pointer-events-none -z-0"></div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-stone-900 tracking-tight leading-[1.15]">
-            Porque un perrito no solo llena tu hogar, <span class="text-amber-700 underline decoration-amber-400/50 underline-offset-8">sino también tu corazón</span>
-          </h1>
-
-          <p class="text-lg text-stone-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-normal">
-            Más de dos décadas dedicadas a la cría familiar y bienestar de las mejores razas. Ahora puedes conocer con total transparencia a los <strong>padres reproductores</strong> de cada camada, su pedigrí oficial y sus garantías sanitarias.
-          </p>
-
-          <!-- Badges de Confianza -->
-          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs font-semibold text-stone-700">
-            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-xs border border-stone-200">
-              <span class="text-emerald-600 text-base">🛡️</span>
-              <span>Garantía Vírica y Genética</span>
-            </div>
-            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-xs border border-stone-200">
-              <span class="text-blue-600 text-base">📋</span>
-              <span>Padres Testados con Pedigrí</span>
-            </div>
-            <div class="flex items-center gap-2 bg-white px-3.5 py-2 rounded-xl shadow-xs border border-stone-200">
-              <span class="text-amber-600 text-base">🚚</span>
-              <span>Envíos Seguros a toda España</span>
-            </div>
-          </div>
-
-          <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
-            <a 
-              href="#catalogo" 
-              class="w-full sm:w-auto bg-stone-900 hover:bg-amber-700 text-white font-bold px-8 py-4 rounded-xl shadow-md transition-all text-center flex items-center justify-center gap-2"
-            >
-              <span>Explorar Razas y Padres</span>
-              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-            </a>
-            <a 
-              href="tel:613633421" 
-              class="w-full sm:w-auto bg-white hover:bg-stone-100 text-stone-900 font-bold px-6 py-4 rounded-xl border border-stone-300 shadow-xs transition-colors text-center flex items-center justify-center gap-2"
-            >
-              <svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-              <span>Llamar al 613 633 421</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="lg:col-span-5 relative">
-          <div class="relative mx-auto max-w-md lg:max-w-none">
-            <div class="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-stone-200">
-              <img 
-                src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&w=1000&q=80" 
-                alt="Cachorros y sementales Torres Murcia" 
-                class="w-full h-full object-cover"
-              >
-            </div>
-            
-            <!-- Float Card -->
-            <div class="absolute -bottom-6 -left-4 sm:-left-8 bg-white/95 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-stone-100 flex items-center gap-4 max-w-xs">
-              <div class="w-12 h-12 rounded-xl bg-amber-500 text-white flex items-center justify-center font-black text-xl shrink-0">
-                20+
-              </div>
-              <div class="text-xs">
-                <p class="font-extrabold text-stone-900">Años de Trayectoria</p>
-                <p class="text-stone-500">Miles de familias unidas en toda España y Portugal.</p>
-              </div>
-            </div>
-
-            <!-- Float Card 2 -->
-            <div class="absolute -top-4 -right-4 sm:-right-6 bg-stone-900 text-white p-3.5 rounded-2xl shadow-xl flex items-center gap-3">
-              <span class="text-2xl">🐕</span>
-              <div class="text-xs">
-                <p class="font-bold text-amber-400">17 Razas Seleccionadas</p>
-                <p class="text-stone-400">Padres visibles en cada ficha</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+      
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50/90 border border-amber-200/80 text-amber-900 text-xs font-bold mb-6 shadow-xs backdrop-blur-sm">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-600 animate-pulse"></span>
+        <span class="hero-badge">Criadero Profesional en Murcia • Envíos a toda España</span>
       </div>
-    </div>
-  </section>
 
-  <!-- Catálogo de Razas y Padres -->
-  <section id="catalogo" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <div class="text-center max-w-3xl mx-auto mb-12">
-      <span class="text-amber-700 font-bold text-xs uppercase tracking-wider block mb-2">Nuestro Catálogo Oficial</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-        Conoce a nuestras Razas y a sus Padres Reproductores
-      </h2>
-      <p class="text-stone-600 mt-3 text-base">
-        A diferencia de webs convencionales, en Torres Murcia mostramos el padre (semental) y la madre de cada raza con sus fotografías reales, pesos, temperamentos y certificados de salud.
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-stone-900 tracking-tight max-w-5xl mx-auto leading-tight">
+        <span class="hero-title block text-stone-900 font-serif">Torres Murcia Criadero</span>
+        <span class="hero-highlight block mt-3 sm:mt-4 text-amber-700 underline decoration-amber-300 decoration-wavy">Amor, Dedicación y Cría Responsable</span>
+      </h1>
+
+      <p class="hero-desc mt-6 text-base sm:text-lg text-stone-600 max-w-3xl mx-auto leading-relaxed">
+        Con más de 20 años de experiencia, en <strong>Torres Murcia</strong> compartimos nuestra dedicación y conocimiento para ayudarte a cuidar, entender y disfrutar de la maravillosa relación con tu compañero fiel. Conoce a los <strong>padres reproductores</strong> de cada raza, sus certificados de salud, pedigrí oficial y el cuidado con el que criamos a cada cachorro.
       </p>
-    </div>
 
-    <!-- Filtros y Buscador Interactivo -->
-    <div class="bg-white p-4 sm:p-6 rounded-2xl border border-stone-200 shadow-xs mb-10 space-y-4">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        
-        <!-- Search Input -->
-        <div class="relative w-full md:w-96">
-          <input 
-            type="text" 
-            id="search-input" 
-            placeholder="Buscar por raza, pelo hipoalergénico, padre..." 
-            class="w-full pl-10 pr-4 py-3 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition-all"
-          >
-          <svg class="w-5 h-5 text-stone-400 absolute left-3 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-        </div>
-
-        <!-- Filter Categories -->
-        <div class="flex flex-wrap gap-2 w-full md:w-auto justify-start md:justify-end">
-          <button data-category="all" class="filter-btn active bg-amber-600 text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition-all shadow-xs">
-            Todas (17)
-          </button>
-          <button data-category="toy" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition-all">
-            🐾 Toy & Miniatura
-          </button>
-          <button data-category="medium" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition-all">
-            🌿 Medianos & Familiares
-          </button>
-          <button data-category="large" class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 font-semibold text-xs px-4 py-2.5 rounded-xl transition-all">
-            🛡️ Grandes & Guardianes
-          </button>
-        </div>
-
+      <!-- Action Buttons -->
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+        <a href="#catalogo" class="px-7 py-3.5 rounded-2xl bg-amber-700 hover:bg-amber-800 text-white font-extrabold text-sm shadow-md shadow-amber-900/15 hover:shadow-lg transition-all flex items-center gap-2 group">
+          <span>Explorar Catálogo de Razas y Padres</span>
+          <span class="group-hover:translate-y-0.5 transition-transform">↓</span>
+        </a>
+        <a href="https://wa.me/34613633421?text=Hola%20Torres%20Murcia,%20quisiera%20consultar%20sobre%20sus%20camadas%20y%20padres%20reproductores" target="_blank" rel="noopener" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-stone-50 text-stone-800 font-extrabold text-sm border border-stone-200/90 shadow-xs hover:border-amber-400 transition-all flex items-center gap-2">
+          <span class="text-emerald-600 text-base">💬</span>
+          <span>WhatsApp Directo: 613 633 421</span>
+        </a>
       </div>
 
-      <div class="flex items-center justify-between text-xs text-stone-500 pt-2 border-t border-stone-100">
-        <span id="breeds-count">Cargando razas...</span>
-        <span>Haz clic en "Ver Raza y Padres" para ver su genealogía</span>
-      </div>
-    </div>
-
-    <!-- Breeds Grid -->
-    <div id="breeds-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-      <!-- Se inyectan las 17 razas dinámicamente con JavaScript -->
-    </div>
-
-    <!-- Empty State -->
-    <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-stone-300 p-8">
-      <div class="text-4xl mb-3">🔍</div>
-      <h3 class="text-lg font-bold text-stone-900">No encontramos ninguna raza que coincida</h3>
-      <p class="text-stone-500 text-sm mt-1">Prueba con otro término de búsqueda o selecciona "Todas".</p>
-    </div>
-
-  </section>
-
-  <!-- Cría Ética y Garantía -->
-  <section id="garantia" class="bg-stone-900 text-white py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-amber-400 font-bold text-xs uppercase tracking-wider block mb-2">Por qué elegirnos</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
-          Más de 20 años de Cría Ética y Salud Garantizada
-        </h2>
-        <p class="text-stone-400 mt-4 leading-relaxed text-sm sm:text-base">
-          En Torres Murcia no concebimos la cría sin vocación y devoción hacia los animales. Cada cachorro nace y crece rodeado de cariño en un entorno limpio, seguro y estimulante.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 hover:border-amber-500/50 transition-colors">
-          <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-2xl mb-5">
-            📋
-          </div>
-          <h3 class="text-xl font-bold mb-2">Padres Testados y Pedigrí</h3>
-          <p class="text-stone-400 text-sm leading-relaxed">
-            Conocimiento exhaustivo de la línea genealógica. Descartamos taras hereditarias mediante pruebas veterinarias oficiales y radiografías articulares.
-          </p>
+      <!-- Trust Badges -->
+      <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-5xl mx-auto text-left">
+        <div class="bg-white/95 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-amber-100/70 text-amber-900 flex items-center justify-center text-xl mb-2.5">🏆</div>
+          <div class="text-xs sm:text-sm font-black text-stone-900">+20 Años de Pasión</div>
+          <div class="text-[11px] text-stone-500 mt-0.5">Criadores registrados con núcleo zoológico</div>
         </div>
-
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 hover:border-amber-500/50 transition-colors">
-          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl mb-5">
-            🩺
-          </div>
-          <h3 class="text-xl font-bold mb-2">Sanidad y Vacunación al Día</h3>
-          <p class="text-stone-400 text-sm leading-relaxed">
-            Entregamos cada cachorro con su cartilla veterinaria oficial sellada, microchip homologado, desparasitaciones y las vacunas correspondientes a su edad.
-          </p>
+        <div class="bg-white/95 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100/70 text-emerald-900 flex items-center justify-center text-xl mb-2.5">🧬</div>
+          <div class="text-xs sm:text-sm font-black text-stone-900">Padres Testados</div>
+          <div class="text-[11px] text-stone-500 mt-0.5">Pruebas HD/ED y ADN libres de taras</div>
         </div>
-
-        <div class="bg-stone-800/80 p-8 rounded-2xl border border-stone-700/60 hover:border-amber-500/50 transition-colors">
-          <div class="w-12 h-12 rounded-xl bg-blue-500/20 text-blue-400 flex items-center justify-center text-2xl mb-5">
-            🚐
-          </div>
-          <h3 class="text-xl font-bold mb-2">Transporte Climatizado Urgente</h3>
-          <p class="text-stone-400 text-sm leading-relaxed">
-            Puedes venir a recogerlo a nuestras instalaciones en Murcia o recibirlo en tu domicilio en cualquier punto de la península e islas mediante transporte de mascotas homologado.
-          </p>
+        <div class="bg-white/95 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-blue-100/70 text-blue-900 flex items-center justify-center text-xl mb-2.5">📜</div>
+          <div class="text-xs sm:text-sm font-black text-stone-900">Garantía por Escrito</div>
+          <div class="text-[11px] text-stone-500 mt-0.5">Vírica 15 días y genética extendida</div>
         </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- El Día Más Feliz (Testimonios y Familias) -->
-  <section id="el-dia-mas-feliz" class="py-20 bg-amber-50/40 border-b border-stone-200">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-3xl mx-auto mb-16">
-        <span class="text-amber-800 font-bold text-xs uppercase tracking-wider block mb-2">Momentos Inolvidables</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-stone-900 tracking-tight">
-          El Día Más Feliz: Familias que confían en nosotros
-        </h2>
-        <p class="text-stone-600 mt-3 text-sm sm:text-base">
-          El momento en el que un perrito cruza la puerta de su nuevo hogar marca el inicio de una historia de amor incondicional.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex flex-col justify-between">
-          <div>
-            <div class="flex text-amber-500 mb-3 text-sm">★★★★★</div>
-            <p class="text-stone-700 text-sm italic mb-4">
-              "Llevábamos meses buscando un Yorkshire Toy auténtico. En Torres Murcia nos enseñaron a los padres (Thor y Bella) en fotos y vídeos desde el primer minuto. Nuestro perrito llegó sano, alegre y es el rey de la casa."
-            </p>
-          </div>
-          <div class="border-t border-stone-100 pt-4 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 font-bold flex items-center justify-center text-sm">
-              MC
-            </div>
-            <div class="text-xs">
-              <span class="font-bold text-stone-900 block">María C. (Madrid)</span>
-              <span class="text-stone-500">Familia de Yorkshire Toy</span>
-            </div>
-          </div>
+        <div class="bg-white/95 backdrop-blur-sm p-4 sm:p-5 rounded-2xl border border-stone-200/90 shadow-xs hover:shadow-md hover:border-amber-300 transition-all">
+          <div class="w-10 h-10 rounded-xl bg-amber-100/70 text-amber-900 flex items-center justify-center text-xl mb-2.5">🚐</div>
+          <div class="text-xs sm:text-sm font-black text-stone-900">Envíos Seguros</div>
+          <div class="text-[11px] text-stone-500 mt-0.5">Transporte climatizado a toda España</div>
         </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex flex-col justify-between">
-          <div>
-            <div class="flex text-amber-500 mb-3 text-sm">★★★★★</div>
-            <p class="text-stone-700 text-sm italic mb-4">
-              "Tengo alergia y buscábamos un Maltipoo. La atención por WhatsApp fue impecable, nos respondieron todas las dudas sobre las pruebas de salud del padre y la madre. Cero problemas de alergia y el perrito es puro amor."
-            </p>
-          </div>
-          <div class="border-t border-stone-100 pt-4 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-sm">
-              JR
-            </div>
-            <div class="text-xs">
-              <span class="font-bold text-stone-900 block">Javier R. (Valencia)</span>
-              <span class="text-stone-500">Familia de Maltipoo</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-stone-200 flex flex-col justify-between">
-          <div>
-            <div class="flex text-amber-500 mb-3 text-sm">★★★★★</div>
-            <p class="text-stone-700 text-sm italic mb-4">
-              "Fuimos directamente a Las Torres de Cotillas a conocer nuestro cachorro de Golden Retriever. El trato cercano y la pasión que le ponen después de 20 años se nota en el carácter cariñoso y noble que tiene el perro."
-            </p>
-          </div>
-          <div class="border-t border-stone-100 pt-4 flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-sm">
-              LA
-            </div>
-            <div class="text-xs">
-              <span class="font-bold text-stone-900 block">Laura & Alberto (Alicante)</span>
-              <span class="text-stone-500">Familia de Golden Retriever</span>
-            </div>
-          </div>
-        </div>
-
       </div>
 
     </div>
   </section>
 
-  <!-- Contacto Directo -->
-  <section id="contacto" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-gradient-to-br from-amber-700 via-amber-800 to-stone-900 rounded-3xl text-white p-8 sm:p-12 lg:p-16 shadow-xl relative overflow-hidden">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+  <!-- Catalogo de Razas y Padres -->
+  <section id="catalogo" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div id="sec-breeds_catalog">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 pb-6 border-b border-stone-200/70">
         <div>
-          <span class="bg-amber-500/20 text-amber-200 text-xs font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full inline-block mb-4">
-            Estamos a tu disposición
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-black tracking-tight mb-4">
-            ¿Quieres conocer a los padres o reservar un cachorro?
-          </h2>
-          <p class="text-stone-200 text-sm sm:text-base leading-relaxed mb-6">
-            Escríbenos o llámanos directamente. Te enviaremos vídeos en directo, fotos actualizadas de los padres de la camada y resolveremos cualquier duda sobre cuidados y entrega.
-          </p>
+          <span class="catalog-badge text-amber-700 font-bold text-xs uppercase tracking-wider block mb-1">Catálogo Oficial Exclusivo</span>
+          <h2 class="catalog-title text-3xl sm:text-4xl font-black text-stone-900 font-serif">Nuestras 20 Razas y sus Padres</h2>
+          <p class="catalog-desc text-stone-600 text-sm mt-1 max-w-xl">Pulsa en cualquier raza para ver sus <strong>padres reproductores reales</strong>, fotos, pedigrí oficial y certificados de salud veterinarios.</p>
+        </div>
 
-          <div class="space-y-3 text-sm">
-            <div class="flex items-center gap-3 text-stone-200">
-              <span class="text-xl">📍</span>
-              <span>Las Torres de Cotillas, Murcia (España)</span>
+        <!-- Buscador -->
+        <div class="w-full md:w-80">
+          <label class="block text-[11px] font-bold text-stone-500 mb-1.5">Buscar por nombre de raza:</label>
+          <div class="relative">
+            <input 
+              type="text" 
+              id="searchInput"
+              placeholder="Ej: Cane Corso, Bichón, Caniche..." 
+              class="w-full bg-white border border-stone-200 rounded-2xl pl-10 pr-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 shadow-xs transition"
+            />
+            <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros por tamano -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-700 text-white shadow-sm transition-all">Todas las Razas (20)</button>
+          <button onclick="setFilter('toy')" id="filter-toy" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Mini & Toy</button>
+          <button onclick="setFilter('mediano')" id="filter-mediano" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Medianas</button>
+          <button onclick="setFilter('grande')" id="filter-grande" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Grandes & Gigantes</button>
+        </div>
+        <div id="breeds-count-badge" class="text-xs font-bold text-stone-500 bg-stone-100 px-3 py-1.5 rounded-xl border border-stone-200">
+          Mostrando 20 razas oficiales
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid de Razas -->
+    <div id="breedsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    <div id="noResults" class="hidden text-center py-16 text-stone-400">
+      <div class="text-4xl mb-2">🔍</div>
+      <p class="font-bold text-stone-600">No encontramos ninguna raza con ese nombre</p>
+      <p class="text-xs text-stone-400 mt-1">Prueba a buscar "Bully", "Caniche", "Maltes", etc.</p>
+    </div>
+
+  </section>
+
+  <!-- ==================== ACERCA DE TORRES MURCIA ==================== -->
+  <section id="sec-about_us" class="py-16 sm:py-24 bg-stone-100/70 border-t border-stone-200/80">
+    <div id="acerca-de" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="text-amber-700 font-bold text-xs uppercase tracking-wider block mb-2">Nuestra Historia y Filosofía</span>
+          <h2 class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight leading-tight mb-4 font-serif">
+            Criando con Amor, Dedicación y Respeto por su Bienestar
+          </h2>
+          <div class="space-y-4 text-stone-700 text-sm sm:text-base leading-relaxed">
+            <p>
+              En <strong>Torres Murcia</strong>, criamos a nuestros perritos con dedicación, amor y un profundo respeto por su bienestar. Nos aseguramos de que crezcan en un entorno saludable, estimulante y lleno de afecto, para que desarrollen un carácter equilibrado y sociable.
+            </p>
+            <p>
+              Nuestra misión va más allá de la crianza: queremos ser un punto de encuentro para quienes comparten nuestra pasión por los perros. Estamos ubicados en <strong>Murcia</strong>, pero enviamos a nuestros perritos a cualquier rincón de España, garantizando un proceso seguro, cómodo y responsable.
+            </p>
+            <p>
+              Cada uno de nuestros perritos es el resultado de un compromiso genuino con la calidad, la salud y el amor por cada etapa de su vida.
+            </p>
+          </div>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs">
+              <span class="text-2xl mb-1.5 block">🏡</span>
+              <span class="font-extrabold text-stone-900 text-xs sm:text-sm block">Sede en Murcia</span>
+              <span class="text-[11px] text-stone-500">Instalaciones amplias y supervisadas</span>
             </div>
-            <div class="flex items-center gap-3 text-stone-200">
-              <span class="text-xl">⏰</span>
-              <span>Lunes a Domingo ininterrumpido: 9:00 a 20:00 h</span>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs">
+              <span class="text-2xl mb-1.5 block">🚐</span>
+              <span class="font-extrabold text-stone-900 text-xs sm:text-sm block">Envíos a Toda España</span>
+              <span class="text-[11px] text-stone-500">Península e islas con seguimiento</span>
             </div>
-            <div class="flex items-center gap-3 text-stone-200">
-              <span class="text-xl">📞</span>
-              <span class="font-bold text-white text-base">Teléfono / WhatsApp: 613 633 421</span>
+            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs">
+              <span class="text-2xl mb-1.5 block">🛡️</span>
+              <span class="font-extrabold text-stone-900 text-xs sm:text-sm block">Cría Ética Registrada</span>
+              <span class="text-[11px] text-stone-500">Protocolo veterinario estricto</span>
             </div>
           </div>
         </div>
 
-        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-6 sm:p-8 border border-white/20 text-center space-y-4">
-          <h3 class="text-xl font-bold text-white">Canal Rápido de WhatsApp</h3>
-          <p class="text-stone-300 text-xs leading-relaxed">
-            Atención personalizada inmediata por nuestro equipo de cría y veterinaria.
-          </p>
+        <div class="space-y-4">
+          <div class="relative">
+            <div class="rounded-3xl overflow-hidden shadow-xl border border-stone-200/90 bg-white">
+              <img 
+                src="img/criadores_profesionales.png" 
+                alt="Somos Torres Murcia Criadores Profesionales" 
+                class="w-full h-auto object-contain hover:scale-102 transition-transform duration-500"
+                onerror="this.src='img/padres/padre_01.png'"
+              />
+            </div>
+            <div class="absolute -bottom-3 -right-3 bg-amber-700 text-white font-extrabold text-xs px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2">
+              <span>🐾</span> +20 Años de Pasión Canina
+            </div>
+          </div>
 
-          <a 
-            href="https://wa.me/34613633421?text=Hola%20Torres%20Murcia,%20deseo%20informaci%C3%B3n%20sobre%20sus%20cachorros%20y%20padres%20reproductores" 
-            target="_blank" 
-            rel="noopener"
-            class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-4 px-6 rounded-xl shadow-lg transition-all flex items-center justify-center gap-2 text-base"
-          >
-            <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/></svg>
-            <span>Chatear por WhatsApp Ahora</span>
-          </a>
-
-          <a 
-            href="tel:613633421" 
-            class="w-full bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2 text-sm"
-          >
-            <span>O llamar por teléfono convencional</span>
-          </a>
+          <!-- Authentic Facility Highlights -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200/80 bg-white p-1">
+              <div class="h-32 bg-stone-50 rounded-xl overflow-hidden flex items-center justify-center">
+                <img src="img/portada_instalaciones.png" alt="Instalaciones Torres Murcia" class="max-w-full max-h-full object-contain" onerror="this.src='img/padres/padre_02.png'">
+              </div>
+              <p class="text-[11px] font-bold text-stone-700 text-center py-1">Nuestras Instalaciones</p>
+            </div>
+            <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200/80 bg-white p-1">
+              <div class="h-32 bg-stone-50 rounded-xl overflow-hidden flex items-center justify-center">
+                <img src="img/portada_cachorros.png" alt="Cachorros Torres Murcia" class="max-w-full max-h-full object-contain" onerror="this.src='img/padres/padre_03.png'">
+              </div>
+              <p class="text-[11px] font-bold text-stone-700 text-center py-1">Crianza y Socialización</p>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
+  <!-- ==================== EL DÍA MÁS FELIZ ==================== -->
+  <section id="sec-happy_day" class="py-16 sm:py-24 bg-white border-t border-stone-200/80">
+    <div id="el-dia-mas-feliz" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-amber-700 font-bold text-xs uppercase tracking-wider block mb-2">Momentos Inolvidables</span>
+        <h2 class="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight font-serif">El Día Más Feliz</h2>
+        <p class="text-stone-600 text-sm sm:text-base mt-3 leading-relaxed">
+          El día más feliz es aquel en el que nuestros cachorros encuentran el calor de un nuevo hogar y el amor de una familia que los cuidará para siempre. Celebramos esos momentos únicos llenos de alegría, abrazos y sonrisas, cuando una nueva historia de amor incondicional comienza.
+        </p>
+      </div>
+
+      <!-- Banner & Featured Delivery -->
+      <div class="mb-10 rounded-3xl overflow-hidden shadow-lg border border-stone-200/80 max-w-4xl mx-auto bg-stone-50">
+        <img 
+          src="img/el_dia_mas_feliz_banner.png" 
+          alt="El Día Más Feliz - Cachorros con sus nuevas familias" 
+          class="w-full h-auto object-contain"
+          onerror="this.src='img/padres/padre_02.png'"
+        />
+      </div>
+
+      <!-- Gallery Grid of Real Deliveries with Authentic Torres Murcia Photos -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/nuevo_hogar_familias.png" alt="Entrega cachorro familia" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='img/padres/padre_01.png'">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Nuevo Hogar</span>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/cachorros_camada_01.png" alt="Cachorros en entrega" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='img/padres/padre_02.png'">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Familia Feliz</span>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/cachorros_camada_02.png" alt="Entrega cachorro" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='img/padres/padre_03.png'">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Amor y Alegría</span>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/cachorros_camada_03.png" alt="Cachorro entregado" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='img/padres/padre_04.png'">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Compañero de Vida</span>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/cachorros_camada_04.png" alt="Entrega especial" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300" onerror="this.src='img/padres/padre_05.png'">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Momento Mágico</span>
+        </div>
+        <div class="rounded-2xl overflow-hidden shadow-xs border border-stone-200 group bg-stone-50 h-40 flex flex-col items-center justify-between p-2 hover:border-amber-400 transition">
+          <div class="flex-1 w-full flex items-center justify-center overflow-hidden">
+            <img src="img/padres/padre_01.png" alt="Torres Murcia entrega" class="max-w-full max-h-full object-contain group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <span class="text-[10px] font-bold text-stone-600 mt-1">Entrega Segura</span>
+        </div>
+      </div>
+    </div>
+  </section>
+    </div>
+  </section>
+
+  <!-- Cría Ética y Garantías -->
+  <section id="sec-ethics_guarantee" class="py-16 bg-stone-50 border-y border-stone-200/80">
+    <div id="garantia" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="guarantee-badge text-amber-700 font-bold text-xs uppercase tracking-wider block mb-1">Compromiso Sanitario</span>
+        <h2 class="guarantee-title text-3xl font-black text-stone-900">Salud, Bienestar y Transparencia Absoluta</h2>
+        <p class="guarantee-desc text-stone-600 text-sm mt-2">No vendemos perros: criamos compañeros de vida con un estricto protocolo veterinario.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-2xl mb-4">🩺</div>
+          <h3 class="font-bold text-stone-900 text-base mb-2">Padres Testados Genéticamente</h3>
+          <p class="text-stone-600 text-xs leading-relaxed">Selección rigurosa de reproductores con radiografías de cadera y codo oficiales (HD/ED) y test genéticos de ojos y corazón libres de taras hereditarias.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-2xl mb-4">📋</div>
+          <h3 class="font-bold text-stone-900 text-base mb-2">Garantía Sanitaria por Escrito</h3>
+          <p class="text-stone-600 text-xs leading-relaxed">Contrato oficial con garantía vírica y garantía congénita/hereditaria extendida certificada por veterinario colegiado para tu total tranquilidad.</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-stone-200/80 shadow-xs">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center text-2xl mb-4">🏡</div>
+          <h3 class="font-bold text-stone-900 text-base mb-2">Socialización Temprana</h3>
+          <p class="text-stone-600 text-xs leading-relaxed">Nuestros cachorros se crían en un ambiente estimulante y cariñoso, facilitando su adaptación a niños, ruidos cotidianos y nuevos hogares.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Formulario de Consulta Directa -->
+  <section id="contacto" class="py-16 bg-gradient-to-b from-stone-50 to-stone-100 border-t border-stone-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-amber-700 font-bold text-xs uppercase tracking-wider block mb-1">Atención Personalizada</span>
+        <h2 class="text-3xl font-black text-stone-900">¿Interesado en un Cachorro o Camada?</h2>
+        <p class="text-stone-600 text-sm mt-2 max-w-xl mx-auto">
+          Escríbenos directamente o déjanos tus datos. Te informaremos de las próximas camadas, disponibilidad de cachorros y fotos de los padres reproductores.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-10 shadow-lg">
+        <form id="public-contact-form" onsubmit="submitContactForm(event)" class="space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Tu Nombre y Apellidos *</label>
+              <input type="text" id="lead-name" required placeholder="Ej: Laura García" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Teléfono o WhatsApp *</label>
+              <input type="tel" id="lead-phone" required placeholder="Ej: 612 345 678" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Email (opcional)</label>
+              <input type="email" id="lead-email" placeholder="ejemplo@correo.com" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1.5">Raza de Interés</label>
+              <select id="lead-breed" class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-3 text-sm font-semibold text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+                <option value="">-- Selecciona una raza (o consulta general) --</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1.5">¿En qué podemos ayudarte?</label>
+            <textarea id="lead-message" rows="3" placeholder="Indícanos si buscas macho o hembra, fecha aproximada o cualquier duda..." class="w-full bg-stone-50 border border-stone-300 rounded-2xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+          </div>
+
+          <div id="contact-form-feedback" class="hidden p-4 rounded-2xl text-xs font-bold"></div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+            <span class="text-[11px] text-stone-400">🔒 Tus datos están protegidos y solo se usan para responder tu consulta.</span>
+            <button type="submit" id="lead-submit-btn" class="w-full sm:w-auto bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 px-8 rounded-2xl text-sm transition shadow-md shadow-amber-900/10 flex items-center justify-center gap-2">
+              <span>📩 Enviar Consulta</span>
+            </button>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 
   <!-- Footer -->
-  <footer class="bg-stone-950 text-stone-400 text-xs py-12 border-t border-stone-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
-      
-      <div class="text-center md:text-left">
-        <span class="text-white font-bold text-base block mb-1">Torres Murcia</span>
-        <p>© 2026 Torres Murcia. Más de 20 años celebrando el amor por los perritos. Todos los derechos reservados.</p>
+  <footer class="bg-stone-950 text-stone-400 py-16 border-t border-stone-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <div class="text-3xl">🐾</div>
+            <div>
+              <span class="text-xl font-black text-white block">Torres Murcia</span>
+              <span class="text-xs text-amber-500 font-semibold">Criadores Profesionales con Amor y Pasión</span>
+            </div>
+          </div>
+          <p class="text-xs text-stone-400 max-w-sm leading-relaxed">
+            Más de 20 años dedicados a la cría responsable de las mejores razas familiares. Instalaciones autorizadas con núcleo zoológico y asesoramiento permanente.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Navegación</h4>
+          <ul class="text-xs space-y-2">
+            <li><a href="#catalogo" class="hover:text-amber-400 transition-colors">🐶 Catálogo de Razas y Padres</a></li>
+            <li><a href="#acerca-de" class="hover:text-amber-400 transition-colors">📖 Acerca de Torres Murcia</a></li>
+            <li><a href="#el-dia-mas-feliz" class="hover:text-amber-400 transition-colors">✨ El Día Más Feliz</a></li>
+            <li><a href="#garantia" class="hover:text-amber-400 transition-colors">🛡️ Compromiso y Garantía Sanitaria</a></li>
+            <li><a href="#contacto" class="hover:text-amber-400 transition-colors">📩 Contacto y Consultas</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Contacto Directo</h4>
+          <ul class="text-xs space-y-2">
+            <li>📞 Teléfono: <a href="tel:613633421" class="text-amber-400 hover:underline font-bold">613 633 421</a></li>
+            <li>💬 WhatsApp: <a href="https://wa.me/34613633421" target="_blank" class="text-emerald-400 hover:underline font-bold">613 633 421</a></li>
+            <li>⏰ Horario: Lunes a Domingo 9:00 - 20:00 h</li>
+            <li>📍 Sede principal: Murcia, España (Envíos a toda la península)</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white text-xs font-bold uppercase tracking-wider mb-3">Garantía Sanitaria</h4>
+          <ul class="text-xs space-y-1.5 text-stone-400">
+            <li>✓ Microchip homologado implantado</li>
+            <li>✓ Cartilla oficial sanitaria veterinaria</li>
+            <li>✓ Vacunas al día y desparasitación</li>
+            <li>✓ Pedigrí oficial de pureza de raza</li>
+            <li>✓ Garantía vírica y congénita por escrito</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="flex items-center gap-6 text-stone-400">
-        <a href="#catalogo" class="hover:text-white transition-colors">Catálogo de Razas</a>
-        <a href="#garantia" class="hover:text-white transition-colors">Garantías Sanitarias</a>
-        <a href="#" class="hover:text-white transition-colors">Aviso Legal & Privacidad</a>
+      <div class="border-t border-stone-900 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-500 gap-4">
+        <div>© 2026 Torres Murcia. Todos los derechos reservados.</div>
+        <div class="flex items-center gap-4">
+          <button onclick="openPrivacyModal()" class="hover:text-stone-300 transition-colors underline">
+            Política de Privacidad y Protección de Imágenes
+          </button>
+          <span>•</span>
+          <a href="/admin" class="hover:text-amber-400 transition-colors font-bold">Panel CMS</a>
+        </div>
       </div>
-
     </div>
   </footer>
 
-  <!-- Modal Detallado de Raza y Padres -->
-  <div id="breed-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar flex flex-col">
-      <div id="modal-dynamic-content">
-        <!-- Renderizado dinámico desde app.js -->
+  <!-- Modal Política de Privacidad -->
+  <div id="privacy-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closePrivacyModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full p-6 sm:p-8 max-h-[85vh] overflow-y-auto custom-scrollbar space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+        <h3 class="text-lg font-black text-stone-900">Política de Privacidad y Protección de Imágenes</h3>
+        <button onclick="closePrivacyModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-stone-700 flex items-center justify-center text-sm">✕</button>
+      </div>
+      <div class="text-xs text-stone-700 space-y-3 leading-relaxed">
+        <p><strong>Torres Murcia</strong> se toma muy en serio la privacidad y seguridad de sus usuarios. Esta Política de Privacidad describe cómo protegemos los datos y los derechos de autor de nuestro contenido.</p>
+        <p><strong>1. Datos de Contacto:</strong> La información recopilada a través del formulario de contacto (nombre, teléfono, email) se utiliza exclusivamente para responder consultas sobre camadas y cachorros. Nunca se ceden datos a terceros.</p>
+        <p><strong>2. Protección de Imágenes y Contenido:</strong> Todas las fotografías de cachorros, camadas e instalaciones publicadas en este sitio web están protegidas por derechos de autor y pertenecen a Criadero Torres Murcia. Queda prohibida la reproducción, distribución o uso comercial sin autorización expresa por escrito.</p>
+        <p><strong>3. Seguridad:</strong> Tomamos medidas técnicas para garantizar la integridad y seguridad de la información compartida con nosotros.</p>
+      </div>
+      <div class="pt-3 border-t border-stone-100 flex justify-end">
+        <button onclick="closePrivacyModal()" class="px-5 py-2.5 bg-stone-900 text-white rounded-xl text-xs font-bold hover:bg-black transition">Cerrar</button>
       </div>
     </div>
   </div>
 
-  <!-- Modal Editor de Raza y Padres -->
-  <div id="editor-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar flex flex-col">
-      <div class="p-5 bg-stone-900 text-white flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">✏️</span>
-          <h3 class="font-bold text-lg">Editor de Raza y Padres</h3>
+  <!-- Modal Detallado de Raza y Padres -->
+  <div id="breed-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 hidden" onclick="if(event.target===this)closeModal()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto custom-scrollbar flex flex-col">
+      <div id="modal-dynamic-content"></div>
+    </div>
+  </div>
+
+  <!-- Modal Editor Visual No-Code -->
+  <div id="admin-editor-modal" class="fixed inset-0 z-50 bg-stone-900/80 backdrop-blur-sm flex items-center justify-center p-4 hidden" onclick="if(event.target===this)closeAdminEditor()">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-6 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b pb-4 mb-4">
+        <div>
+          <h3 class="text-lg font-black text-stone-900 flex items-center gap-2">✏️ Editor Visual de la Raza</h3>
+          <p class="text-xs text-stone-500">Modifica los datos sin tocar codigo</p>
         </div>
-        <button onclick="closeEditorModal()" class="text-stone-400 hover:text-white p-1.5 rounded-lg bg-stone-800">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
-        </button>
+        <button onclick="closeAdminEditor()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold flex items-center justify-center">x</button>
       </div>
 
-      <div id="editor-form-content" class="p-6">
-        <!-- Contenido generado dinamicamente -->
-      </div>
+      <div class="space-y-4 text-left">
+        <input type="hidden" id="edit-breed-id">
 
-      <div class="p-5 bg-stone-50 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
-        <button onclick="resetToDefaults()" class="text-xs text-rose-600 hover:text-rose-800 font-semibold underline">
-          Restablecer originales
-        </button>
-        <div class="flex items-center gap-2">
-          <button onclick="closeEditorModal()" class="px-4 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-200 rounded-lg">
+        <div>
+          <label class="text-xs font-bold text-stone-700 block mb-1">Nombre de la Raza:</label>
+          <input type="text" id="edit-breed-name" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-stone-700 block mb-1">Eslogan o Frase Resumen:</label>
+          <input type="text" id="edit-breed-tagline" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-stone-700 block mb-1">Foto Principal (URL de la imagen):</label>
+          <input type="text" id="edit-breed-image" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-amber-50/50 p-4 rounded-2xl border border-amber-200/50">
+          <div>
+            <label class="text-xs font-bold text-amber-900 block mb-1">Padre:</label>
+            <input type="text" id="edit-father-name" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm outline-none">
+          </div>
+          <div>
+            <label class="text-xs font-bold text-amber-900 block mb-1">Madre:</label>
+            <input type="text" id="edit-mother-name" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-2 text-sm outline-none">
+          </div>
+        </div>
+
+        <div>
+          <label class="text-xs font-bold text-stone-700 block mb-1">Descripcion de la Raza:</label>
+          <textarea id="edit-breed-desc" rows="3" class="w-full border border-stone-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-amber-500/20 focus:border-amber-600 outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex gap-3">
+          <button onclick="saveAdminEdit()" class="flex-1 bg-amber-700 hover:bg-amber-800 text-white font-bold py-3 rounded-xl text-sm shadow-md transition">
+            💾 Guardar Cambios en Pantalla
+          </button>
+          <button onclick="closeAdminEditor()" class="px-5 py-3 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
             Cancelar
           </button>
-          <button onclick="saveBreedChanges()" class="px-5 py-2 text-xs font-bold bg-amber-600 hover:bg-amber-700 text-white rounded-lg shadow-sm">
-            Guardar Cambios
-          </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Botonera Flotante del Modo Edición -->
-  <div class="fixed bottom-5 left-5 z-40 flex items-center gap-2 bg-white/95 backdrop-blur-md p-2 rounded-2xl shadow-xl border border-stone-200 text-xs">
-    <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse ml-2"></div>
-    <span class="font-bold text-stone-800 pr-1">Modo Edición Activo</span>
-    <button onclick="exportDataJs()" class="bg-stone-900 hover:bg-amber-700 text-white px-3 py-1.5 rounded-xl font-semibold transition-colors flex items-center gap-1.5" title="Descargar archivo data.js con tus cambios">
-      <span>📥 Descargar data.js</span>
-    </button>
-  </div>
+  <!-- Boton Flotante CMS Admin -->
+  <a href="/admin" title="Abrir Panel CMS de Torres Murcia" class="fixed bottom-6 right-6 z-40 bg-stone-900 hover:bg-black text-white px-4 py-3 rounded-full shadow-2xl text-xs font-bold transition-all flex items-center gap-2 border border-amber-500/50 hover:scale-105 group">
+    <span class="w-2 h-2 rounded-full bg-emerald-400 group-hover:animate-ping"></span>
+    <span>⚙️ Panel CMS</span>
+  </a>
 
-  <!-- Scripts -->
+  <!-- DATA & CMS LOGIC -->
   <script src="data.js"></script>
-  <script src="app.js"></script>
+  <script>
+    localStorage.removeItem('torres_murcia_breeds');
+    if (typeof BREEDS_DATA === 'undefined') {
+      window.BREEDS_DATA = [];
+    }
+
+    // Dynamic CMS Data Connector
+    async function initCMSData() {
+      try {
+        const res = await fetch('/api/public/data');
+        if (res.ok) {
+          const payload = await res.json();
+          if (payload.success) {
+            if (payload.breeds && payload.breeds.length > 0) {
+              window.BREEDS_DATA = payload.breeds;
+              if (typeof applyFilters === 'function') {
+                applyFilters();
+              }
+              if (typeof populateBreedDropdown === 'function') {
+                populateBreedDropdown(payload.breeds);
+              }
+            }
+            if (payload.settings) {
+              applyDynamicSettings(payload.settings);
+            }
+            if (payload.sections) {
+              applyDynamicSections(payload.sections);
+            }
+          }
+        }
+      } catch (err) {
+        console.log('Using static data.js fallback');
+      }
+    }
+
+    function applyDynamicSettings(s) {
+      if (!s) return;
+      if (s.phone) {
+        document.querySelectorAll('a[href^="tel:"]').forEach(el => {
+          el.href = 'tel:' + (s.phone_clean || s.phone.replace(/\s+/g, ''));
+          el.innerHTML = '📞 ' + s.phone;
+        });
+      }
+      if (s.schedule) {
+        document.querySelectorAll('.schedule-display').forEach(el => {
+          el.textContent = s.schedule;
+        });
+      }
+    }
+
+    // Call initCMSData after DOM loaded or immediately
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initCMSData);
+    } else {
+      initCMSData();
+    }
+  </script>
+  <script>
+
+    const categoryLabels = { toy: 'Mini & Toy', mediano: 'Mediana', grande: 'Grande & Gigante', medium: 'Mediana', large: 'Grande & Gigante' };
+    const categoryBadges = {
+      toy: 'bg-rose-50 text-rose-700 border-rose-200/60',
+      mediano: 'bg-amber-50 text-amber-800 border-amber-200/60',
+      grande: 'bg-blue-50 text-blue-800 border-blue-200/60',
+      medium: 'bg-amber-50 text-amber-800 border-amber-200/60',
+      large: 'bg-blue-50 text-blue-800 border-blue-200/60'
+    };
+
+    let currentFilter = 'all';
+    let searchQuery = '';
+    let selectedBreed = null;
+    let activeModalTab = 'parents';
+    let editModeActive = false;
+
+    function toggleEditMode() {
+      editModeActive = !editModeActive;
+      const btn = document.getElementById('edit-mode-toggle');
+      if (editModeActive) {
+        btn.textContent = 'Modo Editor ACTIVO';
+        btn.className = 'bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 shadow-md';
+      } else {
+        btn.textContent = '✏️ Modo Editor Visual';
+        btn.className = 'bg-amber-600 hover:bg-amber-700 text-white px-3 py-1 rounded-full text-xs font-bold transition flex items-center gap-1 shadow-sm';
+      }
+      applyFilters();
+    }
+
+    function openAdminEditor(id, event) {
+      if (event) event.stopPropagation();
+      const b = BREEDS_DATA.find(item => item.id === id);
+      if (!b) return;
+
+      document.getElementById('edit-breed-id').value = b.id;
+      document.getElementById('edit-breed-name').value = b.name;
+      document.getElementById('edit-breed-tagline').value = b.tagline;
+      document.getElementById('edit-breed-image').value = b.image;
+      document.getElementById('edit-father-name').value = b.parents.father.name;
+      document.getElementById('edit-mother-name').value = b.parents.mother.name;
+      document.getElementById('edit-breed-desc').value = b.description;
+
+      document.getElementById('admin-editor-modal').classList.remove('hidden');
+    }
+
+    function closeAdminEditor() {
+      document.getElementById('admin-editor-modal').classList.add('hidden');
+    }
+
+    function saveAdminEdit() {
+      const id = document.getElementById('edit-breed-id').value;
+      const b = BREEDS_DATA.find(item => item.id === id);
+      if (!b) return;
+
+      b.name = document.getElementById('edit-breed-name').value;
+      b.tagline = document.getElementById('edit-breed-tagline').value;
+      b.image = document.getElementById('edit-breed-image').value;
+      b.parents.father.name = document.getElementById('edit-father-name').value;
+      b.parents.mother.name = document.getElementById('edit-mother-name').value;
+      b.description = document.getElementById('edit-breed-desc').value;
+
+      closeAdminEditor();
+      applyFilters();
+    }
+
+    
+    function getImageUrl(img) {
+      if (!img) return '/img/padres/padre_01.png';
+      return img.startsWith('http') ? img : ('/' + img.replace(/^\//, ''));
+    }
+
+    function renderGrid(list) {
+      const grid = document.getElementById('breedsGrid');
+      const noResults = document.getElementById('noResults');
+
+      if (!list || list.length === 0) {
+        grid.innerHTML = '';
+        noResults.classList.remove('hidden');
+        return;
+      }
+      noResults.classList.add('hidden');
+
+      grid.innerHTML = list.map(b => {
+        const fatherRaw = (b.parents && b.parents.father && b.parents.father.name || '').split('(')[0].trim() || 'Línea Exclusiva';
+        const motherRaw = (b.parents && b.parents.mother && b.parents.mother.name || '').split('(')[0].trim() || 'Selección Morfológica';
+        const sizeShort = b.size ? b.size.split('(')[0].trim() : 'Estándar';
+
+        return `
+        <div class="breed-card bg-white rounded-3xl border border-stone-200/90 overflow-hidden shadow-xs cursor-pointer group flex flex-col justify-between" onclick="openModal('${b.id}')">
+          <div>
+            <div class="relative h-64 bg-gradient-to-b from-stone-50 via-white to-stone-100/80 overflow-hidden flex items-center justify-center p-4 border-b border-stone-100/90">
+              <img 
+                src="${getImageUrl(b.image)}" 
+                alt="${b.name}" 
+                class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-md group-hover:scale-108 transition-transform duration-500"
+                onerror="this.src='/img/padres/padre_01.png'"
+              />
+              <div class="absolute top-3 right-3 flex items-center gap-1.5">
+                <a href="/admin" onclick="event.stopPropagation()" class="w-8 h-8 rounded-full bg-white/95 hover:bg-amber-600 hover:text-white text-stone-700 shadow-md flex items-center justify-center text-xs font-bold transition border border-stone-200/60" title="Editar en Panel CMS">⚙️</a>
+              </div>
+              <div class="absolute top-3 left-3 flex flex-wrap gap-1">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border backdrop-blur-md bg-white/95 shadow-xs ${categoryBadges[b.category] || 'bg-stone-50 text-stone-700 border-stone-200'}">
+                  ${categoryLabels[b.category] || b.category}
+                </span>
+              </div>
+              <div class="absolute bottom-2.5 right-3">
+                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-stone-900/80 text-white backdrop-blur-xs">
+                  ${sizeShort}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-5">
+              <h3 class="text-xl font-black text-stone-900 group-hover:text-amber-700 transition-colors mb-1 font-serif">
+                ${b.name}
+              </h3>
+              <p class="text-xs text-stone-500 leading-relaxed mb-4 line-clamp-2">
+                ${b.tagline || b.description || 'Cachorros criados con amor, socialización y garantía sanitaria por escrito.'}
+              </p>
+
+              <!-- Parents Box -->
+              <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200/60 text-xs">
+                <div class="font-bold text-amber-900 text-[11px] mb-1.5 flex items-center justify-between">
+                  <span class="flex items-center gap-1">👑 Padres Reproductores</span>
+                  <span class="text-[9px] bg-amber-200/80 text-amber-900 font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Libres HD/ED</span>
+                </div>
+                <div class="text-stone-800 font-bold truncate text-[11px] flex items-center gap-1"><span>👨</span> <span>${fatherRaw}</span></div>
+                <div class="text-stone-800 font-bold truncate text-[11px] flex items-center gap-1 mt-0.5"><span>👩</span> <span>${motherRaw}</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-5 pt-0">
+            <button class="w-full py-3 rounded-2xl bg-stone-900 group-hover:bg-amber-700 text-white text-xs font-extrabold transition-all duration-300 flex items-center justify-center gap-2 shadow-xs group-hover:shadow-md">
+              <span>Ver Ficha y Padres</span>
+              <svg class="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+        </div>
+        `;
+      }).join('');
+      
+      const badge = document.getElementById('breeds-count-badge');
+      if (badge) badge.textContent = `Mostrando ${list.length} razas oficiales`;
+    }
+
+    function setFilter(cat) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all';
+      });
+      const active = document.getElementById('filter-' + cat);
+      if (active) {
+        active.className = 'filter-btn px-4 py-2 rounded-xl text-xs font-bold bg-amber-700 text-white shadow-sm transition-all';
+      }
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = BREEDS_DATA.filter(b => {
+        const matchCat = currentFilter === 'all' || b.category === currentFilter;
+        const matchQ = !q || b.name.toLowerCase().includes(q) || (b.tagline||'').toLowerCase().includes(q) || (b.description||'').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      // Update "Todas" button counter dynamically
+      const allBtn = document.getElementById('filter-all');
+      if (allBtn) allBtn.textContent = 'Todas (' + BREEDS_DATA.length + ')';
+      renderGrid(filtered);
+    }
+
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+
+    function openModal(id) {
+      selectedBreed = BREEDS_DATA.find(b => b.id === id);
+      if (!selectedBreed) return;
+
+      const modal = document.getElementById('breed-modal');
+      const container = document.getElementById('modal-dynamic-content');
+
+      container.innerHTML = `
+        <div class="relative">
+          
+          <div class="relative h-72 sm:h-96 bg-gradient-to-b from-stone-900 via-stone-900 to-stone-950 overflow-hidden rounded-t-3xl flex items-center justify-center p-4">
+            <img 
+              src="${getImageUrl(selectedBreed.image)}" 
+              alt="${selectedBreed.name}" 
+              class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-2xl"
+              onerror="this.src='/img/padres/padre_01.png'"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-900/40 to-transparent pointer-events-none"></div>
+            
+            <button onclick="closeModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/60 hover:bg-black/90 text-white flex items-center justify-center text-xl font-bold transition z-10">
+              ×
+            </button>
+
+            <div class="absolute bottom-5 left-6 right-6 text-white">
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-600 text-white inline-block mb-2">
+                ${categoryLabels[selectedBreed.category] || selectedBreed.category}
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-black">${selectedBreed.name}</h2>
+              <p class="text-xs sm:text-sm text-stone-300 mt-1 max-w-xl">${selectedBreed.tagline}</p>
+            </div>
+          </div>
+
+          <div class="flex border-b border-stone-200 px-6 pt-3 gap-2 bg-stone-50">
+            <button id="tab-parents-btn" onclick="switchTab('parents')" class="tab-btn active px-4 py-2.5 rounded-t-xl text-xs font-bold transition-all">👑 Padres Reproductores</button>
+            <button id="tab-info-btn" onclick="switchTab('info')" class="tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-amber-700 transition-all">📖 Ficha de la Raza</button>
+            <button id="tab-puppies-btn" onclick="switchTab('puppies')" class="tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-amber-700 transition-all">🐾 Camadas & Cachorros</button>
+          </div>
+
+          <div id="modal-tab-body" class="p-6"></div>
+
+          <div class="p-6 pt-0 flex flex-col sm:flex-row gap-3">
+            <a 
+              href="https://wa.me/34613633421?text=Hola%20Torres%20Murcia,%20estoy%20interesado%20en%20un%20cachorro%20de%20${encodeURIComponent(selectedBreed.name)}.%20¿Teneis%20camada%20disponible?"
+              target="_blank" 
+              class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-5 rounded-2xl text-center text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>Preguntar por Cachorros de ${selectedBreed.name}</span>
+            </a>
+            <button onclick="closeModal()" class="px-5 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">
+              Cerrar
+            </button>
+          </div>
+
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      switchTab('parents');
+    }
+
+    function closeModal() {
+      document.getElementById('breed-modal').classList.add('hidden');
+    }
+
+    function switchTab(tab) {
+      activeModalTab = tab;
+      ['parents', 'info', 'puppies'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}-btn`);
+        if (btn) {
+          btn.className = t === tab
+            ? 'tab-btn active px-4 py-2.5 rounded-t-xl text-xs font-bold transition-all'
+            : 'tab-btn px-4 py-2.5 rounded-t-xl text-xs font-bold text-stone-600 hover:text-amber-700 transition-all';
+        }
+      });
+
+      const body = document.getElementById('modal-tab-body');
+      if (!selectedBreed) return;
+
+      if (tab === 'parents') {
+        const f = selectedBreed.parents.father;
+        const m = selectedBreed.parents.mother;
+        body.innerHTML = `
+          <div class="mb-4">
+            <h4 class="text-sm font-bold text-stone-900 mb-1">Padres Reproductores Certificados</h4>
+            <p class="text-xs text-stone-500">Garantia de pureza, morfologia y ausencia de taras hereditarias en cada cachorro.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${renderParentCard(f, 'Padre Reproductor')}
+            ${renderParentCard(m, 'Madre Reproductora')}
+          </div>
+        `;
+      } else if (tab === 'info') {
+        body.innerHTML = `
+          <div class="space-y-5">
+            <p class="text-stone-700 text-sm leading-relaxed">${selectedBreed.description}</p>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                <span class="text-[11px] text-stone-400 block font-semibold">Tamano</span>
+                <span class="text-xs font-bold text-stone-800">${selectedBreed.size}</span>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                <span class="text-[11px] text-stone-400 block font-semibold">Esperanza de Vida</span>
+                <span class="text-xs font-bold text-stone-800">${selectedBreed.lifespan}</span>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                <span class="text-[11px] text-stone-400 block font-semibold">Nivel de Energia</span>
+                <span class="text-xs font-bold text-stone-800">${selectedBreed.energy}</span>
+              </div>
+              <div class="bg-stone-50 p-3 rounded-xl border border-stone-200/60">
+                <span class="text-[11px] text-stone-400 block font-semibold">Origen</span>
+                <span class="text-xs font-bold text-stone-800">${selectedBreed.origin}</span>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/60">
+              <span class="text-xs font-bold text-amber-900 block mb-2">Aspectos Destacados de la Raza:</span>
+              <ul class="text-xs text-amber-950 space-y-1.5">
+                ${selectedBreed.highlights.map(h => `<li class="flex items-center gap-2"><span class="text-amber-600 font-bold">*</span> ${h}</li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        `;
+      } else if (tab === 'puppies') {
+        const pups = selectedBreed.puppies || [];
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="text-sm font-bold text-stone-900">Camadas Actuales y Proximos Nacimientos</h4>
+              <span class="text-xs text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full font-bold">Reserva Abierta</span>
+            </div>
+            ${pups.length > 0 ? pups.map(p => `
+              <div class="bg-stone-50 p-4 rounded-2xl border border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs font-bold text-stone-900 block">${p.name}</span>
+                  <span class="text-[11px] text-stone-500">${p.gender} | ${p.age}</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold">${p.status}</span>
+                  <span class="text-xs text-stone-500">Entrega: <strong>${p.readyDate}</strong></span>
+                </div>
+              </div>
+            `).join('') : '<p class="text-xs text-stone-500">Consulta por WhatsApp las fechas del proximo celo y camadas programadas.</p>'}
+            <div class="bg-stone-100 p-4 rounded-2xl text-xs text-stone-600 leading-relaxed">
+              Incluido con el cachorro: Microchip homologado, cartilla oficial de vacunacion al dia, desparasitacion interna y externa, y contrato con garantia sanitaria por escrito de Torres Murcia.
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function renderParentCard(p, label) {
+      if (!p) return '';
+      const photoRaw = p.image || p.photo || '';
+      const photoUrl = getImageUrl(photoRaw);
+      const testsArr = Array.isArray(p.tests) ? p.tests : (p.tests ? [p.tests] : []);
+      const notes = p.notes || p.temperament || '';
+
+      return `
+        <div class="bg-stone-50 rounded-2xl border border-stone-200/80 overflow-hidden flex flex-col shadow-xs">
+          <div class="h-56 bg-gradient-to-b from-stone-100 via-stone-50 to-stone-200/80 overflow-hidden relative flex items-center justify-center p-3">
+            <img 
+              src="${photoUrl}" 
+              alt="${p.name || ''}" 
+              class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-xs"
+              onerror="this.src='/img/padres/padre_01.png'"
+            />
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <span class="text-[11px] font-bold text-amber-800 block mb-0.5">${label}</span>
+              <h5 class="text-sm font-black text-stone-900 leading-tight">${p.name || ''}</h5>
+              ${p.title ? `<p class="text-[11px] text-stone-500 mb-2">${p.title}</p>` : ''}
+              
+              <div class="text-[11px] text-stone-600 space-y-1 mb-3">
+                ${p.pedigree ? `<div>Pedigrí: <span class="font-semibold text-stone-800">${p.pedigree}</span></div>` : ''}
+                ${p.weight || p.color ? `<div>${p.weight ? 'Peso: ' + p.weight : ''} ${p.color ? '| Color: ' + p.color : ''}</div>` : ''}
+                ${notes ? `<div class="bg-amber-50/80 p-2 rounded-xl text-stone-700 italic border border-amber-200/50 mt-1">"${notes}"</div>` : ''}
+              </div>
+            </div>
+
+            ${testsArr.length > 0 ? `
+            <div class="border-t border-stone-200/60 pt-2.5 mt-2">
+              <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-wider block mb-1">Pruebas de Salud y Genética:</span>
+              <ul class="text-[11px] text-stone-700 space-y-1">
+                ${testsArr.map(t => `<li class="flex items-start gap-1.5"><span class="text-emerald-600 font-bold">✓</span> <span>${t}</span></li>`).join('')}
+              </ul>
+            </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function exportData() {
+      const js = '// Torres Murcia - Datos Actualizados\nconst BREEDS_DATA = ' + JSON.stringify(BREEDS_DATA, null, 2) + ';';
+      const blob = new Blob([js], { type: 'application/javascript' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'data.js';
+      a.click();
+    }
+
+    
+    async function submitContactForm(e) {
+      e.preventDefault();
+      const btn = document.getElementById('lead-submit-btn');
+      const feedback = document.getElementById('contact-form-feedback');
+      btn.disabled = true;
+      btn.textContent = 'Enviando consulta...';
+
+      const payload = {
+        name: document.getElementById('lead-name').value.trim(),
+        phone: document.getElementById('lead-phone').value.trim(),
+        email: document.getElementById('lead-email').value.trim(),
+        breed_interest: document.getElementById('lead-breed').value,
+        message: document.getElementById('lead-message').value.trim()
+      };
+
+      try {
+        const res = await fetch('/api/public/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const d = await res.json();
+        if (res.ok && d.success) {
+          feedback.className = 'p-4 rounded-2xl text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+          feedback.textContent = '✓ ' + (d.message || 'Tu consulta ha sido enviada con éxito. Nos pondremos en contacto contigo.');
+          document.getElementById('public-contact-form').reset();
+        } else {
+          feedback.className = 'p-4 rounded-2xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 block';
+          feedback.textContent = d.error || 'Error al enviar la consulta';
+        }
+      } catch (err) {
+        feedback.className = 'p-4 rounded-2xl text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 block';
+        feedback.textContent = 'Error de conexión. Puedes contactarnos por WhatsApp directamente al 613 633 421.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '📩 Enviar Consulta';
+      }
+    }
+
+    function populateBreedDropdown(breeds) {
+      const select = document.getElementById('lead-breed');
+      if (!select || !Array.isArray(breeds)) return;
+      select.innerHTML = '<option value="">-- Selecciona una raza (o consulta general) --</option>' +
+        breeds.map(b => `<option value="${b.name}">${b.name} (${categoryLabels[b.category] || b.category})</option>`).join('');
+    }
+
+    function applyDynamicSections(sections) {
+      if (!Array.isArray(sections)) return;
+      sections.forEach(s => {
+        const el = document.getElementById('sec-' + s.id) || document.getElementById(s.id);
+        if (!el) return;
+
+        // Toggle visibility
+        if (s.is_visible === 0) {
+          el.classList.add('hidden');
+        } else if (s.is_visible === 1) {
+          el.classList.remove('hidden');
+        }
+
+        const d = s.data || {};
+        if (s.id === 'announcement_bar') {
+          if (d.text) { const t = el.querySelector('.announcement-text'); if (t) t.textContent = d.text; }
+          if (d.phone) { const p = el.querySelector('a[href^="tel:"]'); if (p) { p.href = 'tel:' + d.phone.replace(/\s+/g,''); p.innerHTML = '📞 ' + d.phone; } }
+          if (d.schedule) { const sc = el.querySelector('.announcement-schedule'); if (sc) sc.textContent = d.schedule; }
+        }
+        if (s.id === 'hero') {
+          if (d.badge) { const b = el.querySelector('.hero-badge'); if (b) b.textContent = d.badge; }
+          if (d.title) { const t = el.querySelector('.hero-title'); if (t) t.textContent = d.title; }
+          if (d.title_highlight) { const h = el.querySelector('.hero-highlight'); if (h) h.textContent = d.title_highlight; }
+          if (d.description) { const desc = el.querySelector('.hero-desc'); if (desc) desc.textContent = d.description; }
+        }
+        if (s.id === 'breeds_catalog') {
+          if (d.badge) { const b = el.querySelector('.catalog-badge'); if (b) b.textContent = d.badge; }
+          if (d.title) { const t = el.querySelector('.catalog-title'); if (t) t.textContent = d.title; }
+          if (d.description) { const desc = el.querySelector('.catalog-desc'); if (desc) desc.textContent = d.description; }
+        }
+        if (s.id === 'ethics_guarantee') {
+          if (d.badge) { const b = el.querySelector('.guarantee-badge'); if (b) b.textContent = d.badge; }
+          if (d.title) { const t = el.querySelector('.guarantee-title'); if (t) t.textContent = d.title; }
+          if (d.description) { const desc = el.querySelector('.guarantee-desc'); if (desc) desc.textContent = d.description; }
+        }
+        if (s.id === 'about_us') {
+          if (d.title) { const t = el.querySelector('h2'); if (t) t.textContent = d.title; }
+          if (d.description) { const desc = el.querySelector('p'); if (desc) desc.textContent = d.description; }
+        }
+        if (s.id === 'happy_day') {
+          if (d.title) { const t = el.querySelector('h2'); if (t) t.textContent = d.title; }
+          if (d.description) { const desc = el.querySelector('p'); if (desc) desc.textContent = d.description; }
+        }
+      });
+    }
+
+    function openPrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closePrivacyModal() {
+      const modal = document.getElementById('privacy-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    renderGrid(BREEDS_DATA);
+  </script>
+
+  <!-- Floating WhatsApp Quick Button -->
+  <a 
+    href="https://wa.me/34613633421?text=Hola%20Torres%20Murcia,%20estoy%20en%20la%20web%20y%20quisiera%20informacion%20sobre%20camadas%20y%20cachorros" 
+    target="_blank" 
+    rel="noopener"
+    class="fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-4 sm:px-5 py-3 rounded-full shadow-2xl shadow-emerald-950/40 flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 group border-2 border-white/80"
+    title="Hablar por WhatsApp con Torres Murcia"
+  >
+    <span class="relative flex h-3 w-3">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-200 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+    </span>
+    <span class="text-lg">💬</span>
+    <span class="font-bold">WhatsApp 613 633 421</span>
+  </a>
+
+  <!-- Torres Murcia Live Visual Editor for Admins -->
+  <script src="/live_editor.js"></script>
 </body>
 </html>
-

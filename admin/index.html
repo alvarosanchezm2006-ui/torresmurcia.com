@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full bg-stone-100">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>CMS Studio | Torres Murcia Criadero</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 4px; }
+  </style>
+</head>
+<body class="h-full flex flex-col antialiased text-stone-900 pb-20 md:pb-0">
+
+  <!-- ==================== TOPBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-stone-900 text-white border-b border-stone-800 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Brand & Status -->
+      <div class="flex items-center gap-3">
+        <a href="/admin" class="flex items-center gap-2.5 group">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-xl shadow-md shadow-amber-950/30 group-hover:scale-105 transition-transform">
+            🐾
+          </div>
+          <div>
+            <span class="text-base sm:text-lg font-black tracking-tight block leading-tight">Torres Murcia</span>
+            <span class="text-[10px] font-bold text-amber-400 uppercase tracking-widest block">CMS Profesional</span>
+          </div>
+        </a>
+
+        <!-- Unsaved changes notification pill -->
+        <div id="unsaved-pill" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 animate-pulse">
+          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span>Cambios sin publicar</span>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        
+        <!-- Live Device Preview button -->
+        <button 
+          onclick="CMS.openDevicePreview('iphone')" 
+          class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold border border-stone-700 transition"
+          title="Previsualizar en móvil o tablet antes de publicar"
+        >
+          <span>📱</span>
+          <span>Vista Móvil</span>
+        </button>
+
+        <a 
+          href="/?edit=1" 
+          target="_blank" 
+          class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold shadow-sm transition"
+          title="Abrir web pública en modo edición visual directa"
+        >
+          <span>✏️</span>
+          <span>Editar Web en Vivo</span>
+        </a>
+
+        <!-- PUBLISH BUTTON -->
+        <button 
+          id="btn-publish"
+          onclick="CMS.publishChanges()" 
+          class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-500 hover:to-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-md shadow-emerald-950/30 transition active:scale-95"
+        >
+          <span>🚀</span>
+          <span>PUBLICAR</span>
+        </button>
+
+        <!-- Logout Button -->
+        <button 
+          onclick="CMS.logout()" 
+          class="w-9 h-9 rounded-xl bg-stone-800 hover:bg-rose-900/60 text-stone-400 hover:text-rose-200 flex items-center justify-center text-xs transition"
+          title="Cerrar sesión"
+        >
+          🚪
+        </button>
+
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN LAYOUT ==================== -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row gap-6">
+
+    <!-- DESKTOP SIDEBAR -->
+    <aside class="hidden md:flex flex-col w-64 shrink-0 space-y-6">
+      
+      <!-- User Card -->
+      <div class="bg-white p-4 rounded-3xl border border-stone-200/80 shadow-xs flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-bold">
+          👤
+        </div>
+        <div>
+          <div id="admin-username-display" class="text-sm font-extrabold text-stone-900">admin</div>
+          <div class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Administrador Activo</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="bg-stone-900 p-2.5 rounded-3xl shadow-sm space-y-1 text-sm font-bold">
+        <a href="#dashboard" data-tab-target="dashboard" class="flex items-center gap-3 px-4 py-3 rounded-2xl bg-amber-700 text-white transition">
+          <span class="text-lg">📊</span>
+          <span>Panel Principal</span>
+        </a>
+        <a href="#breeds" data-tab-target="breeds" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">🐶</span>
+          <span>Razas y Padres</span>
+        </a>
+        <a href="#sections" data-tab-target="sections" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">🎨</span>
+          <span>Editor Visual</span>
+        </a>
+        <a href="#pages" data-tab-target="pages" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">📄</span>
+          <span>Páginas & Bloques</span>
+        </a>
+        <a href="#media" data-tab-target="media" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">🖼️</span>
+          <span>Biblioteca Multimedia</span>
+        </a>
+        <a href="#seo" data-tab-target="seo" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">🔍</span>
+          <span>SEO & Metadatos</span>
+        </a>
+        <a href="#settings" data-tab-target="settings" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">⚙️</span>
+          <span>Ajustes & Claves</span>
+        </a>
+        <a href="#leads" data-tab-target="leads" class="flex items-center gap-3 px-4 py-3 rounded-2xl text-stone-300 hover:bg-stone-800 transition">
+          <span class="text-lg">💬</span>
+          <span>Consultas Recibidas</span>
+        </a>
+      </nav>
+
+      <!-- Quick Server Info -->
+      <div class="bg-stone-200/60 p-4 rounded-3xl text-xs text-stone-600 space-y-1">
+        <div class="font-bold text-stone-800">Servidor CMS Activo</div>
+        <div>Base de datos: <span class="font-mono text-[11px] text-amber-900 font-bold">database.sqlite</span></div>
+        <div>Subidas guardadas: <span class="font-mono text-[11px] text-amber-900 font-bold">/uploads/</span></div>
+      </div>
+
+    </aside>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-1 min-w-0">
+
+      <!-- ==================== 1. TAB DASHBOARD ==================== -->
+      <section id="tab-dashboard" class="space-y-6">
+        
+        <!-- Welcome banner -->
+        <div class="bg-gradient-to-r from-stone-900 to-stone-800 text-white rounded-3xl p-6 sm:p-8 shadow-sm relative overflow-hidden">
+          <div class="relative z-10 max-w-xl">
+            <span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/30 inline-block mb-3">
+              Bienvenido al CMS de Torres Murcia
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+              Gestiona todo tu criadero desde un solo lugar.
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-300 mt-2 leading-relaxed">
+              Modifica textos, sustituye fotos de padres reproductores, añade camadas y publica los cambios al instante sin tocar código.
+            </p>
+            <div class="mt-5 flex flex-wrap gap-2.5">
+              <button onclick="CMS.switchTab('breeds')" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow transition">
+                + Gestionar Razas y Padres
+              </button>
+              <button onclick="CMS.switchTab('sections')" class="bg-stone-700 hover:bg-stone-600 text-white text-xs font-bold py-2.5 px-4 rounded-xl transition">
+                ✏️ Editar Secciones de Portada
+              </button>
+            </div>
+          </div>
+          <div class="absolute -right-6 -bottom-6 text-9xl opacity-10 select-none pointer-events-none">
+            🐾
+          </div>
+        </div>
+
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+          <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-xs">
+            <div class="text-2xl mb-1">🐶</div>
+            <div id="stat-active-breeds" class="text-2xl font-black text-stone-900">--</div>
+            <div class="text-xs font-semibold text-stone-500">Razas Activas</div>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-xs">
+            <div class="text-2xl mb-1">📷</div>
+            <div id="stat-total-media" class="text-2xl font-black text-stone-900">--</div>
+            <div class="text-xs font-semibold text-stone-500">Fotos en Galería</div>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-xs">
+            <div class="text-2xl mb-1">🧩</div>
+            <div id="stat-active-sections" class="text-2xl font-black text-stone-900">--</div>
+            <div class="text-xs font-semibold text-stone-500">Bloques Visibles</div>
+          </div>
+          <div onclick="CMS.switchTab('leads')" class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-xs cursor-pointer hover:border-amber-500 hover:shadow-md transition group">
+            <div class="text-2xl mb-1 group-hover:scale-110 transition-transform">💬</div>
+            <div id="stat-total-leads" class="text-2xl font-black text-stone-900">0</div>
+            <div class="text-xs font-semibold text-stone-500 group-hover:text-amber-700">Consultas Recibidas &rarr;</div>
+          </div>
+        </div>
+
+        <!-- Recent Breeds Preview -->
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-black text-stone-900">Razas Registradas y Padres Reproductores</h3>
+              <p class="text-xs text-stone-500">Acceso rápido para editar los datos reales de cada raza</p>
+            </div>
+            <button onclick="CMS.switchTab('breeds')" class="text-xs font-bold text-amber-700 hover:text-amber-800">
+              Ver todas &rarr;
+            </button>
+          </div>
+          <div id="dashboard-breeds-preview" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Loaded dynamically -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== 2. TAB BREEDS ==================== -->
+      <section id="tab-breeds" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-stone-900">Catálogo de Razas y Padres Reproductores</h2>
+            <p class="text-xs text-stone-500 mt-0.5">Modifica nombres de padres, fotografías, pruebas genéticas y camadas disponibles</p>
+          </div>
+          <button onclick="CMS.openBreedEditor(null)" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-4 rounded-2xl text-xs transition shadow-xs flex items-center gap-1.5 self-start sm:self-auto">
+            <span>+</span> Añadir Nueva Raza
+          </button>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+          <div class="relative w-full sm:w-80">
+            <input 
+              type="text" 
+              id="breed-search-input" 
+              placeholder="Buscar raza por nombre..." 
+              oninput="CMS.renderBreedsList()"
+              class="w-full bg-white border border-stone-200 rounded-2xl pl-10 pr-4 py-2.5 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500/30 shadow-xs"
+            >
+            <span class="absolute left-3.5 top-3 text-stone-400 text-sm">🔍</span>
+          </div>
+
+          <select 
+            id="breed-category-filter" 
+            onchange="CMS.renderBreedsList()"
+            class="w-full sm:w-auto bg-white border border-stone-200 rounded-2xl px-4 py-2.5 text-xs font-bold text-stone-700 focus:outline-none focus:ring-2 focus:ring-amber-500/30 shadow-xs"
+          >
+            <option value="all">Todas las categorías</option>
+            <option value="toy">Mini & Toy</option>
+            <option value="mediano">Medianas</option>
+            <option value="grande">Grandes & Gigantes</option>
+          </select>
+        </div>
+
+        <!-- Breeds Grid Container -->
+        <div id="breeds-list-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Loaded dynamically -->
+        </div>
+
+      </section>
+
+      <!-- ==================== 3. TAB SECTIONS (VISUAL EDITOR) ==================== -->
+      <section id="tab-sections" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-stone-900">Editor Visual de Secciones y Textos</h2>
+            <p class="text-xs text-stone-500 mt-1 leading-relaxed">
+              Edita visualmente los bloques de tu web, pulsa en cualquier imagen para recortar, cambiar o aplicar filtros estilo Gutenberg.
+            </p>
+          </div>
+          
+          <!-- Mode switcher -->
+          <div class="flex items-center bg-stone-100 p-1.5 rounded-2xl gap-1 shrink-0">
+            <button onclick="CMS.setSectionsViewMode('gutenberg')" id="btn-sec-mode-gutenberg" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-xs transition">
+              🎨 Lienzo Visual
+            </button>
+            <button onclick="CMS.setSectionsViewMode('cards')" id="btn-sec-mode-cards" class="px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition">
+              ⚙️ Ajustes Estructurados
+            </button>
+          </div>
+        </div>
+
+        <!-- Gutenberg Visual Canvas View for Sections -->
+        <div id="sections-gutenberg-view" class="space-y-6">
+          <div class="bg-white rounded-3xl border border-stone-200/90 p-6 shadow-xs relative">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-2">
+                <span>✨</span> Vista Interactiva en Vivo (Haz clic en cualquier imagen para editarla)
+              </span>
+              <button onclick="CMS.saveAllGutenbergSections()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2 px-4 rounded-xl text-xs shadow-xs transition flex items-center gap-1.5">
+                💾 Guardar Todos los Cambios Visuales
+              </button>
+            </div>
+            <div id="sections-gutenberg-canvas" class="space-y-6">
+              <!-- Dynamically populated with Gutenberg block cards -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Structured Cards View for Sections -->
+        <div id="sections-list-container" class="hidden space-y-4">
+          <!-- Loaded dynamically -->
+        </div>
+
+      </section>
+
+      <!-- ==================== TAB PAGES & GUTENBERG BLOCKS ==================== -->
+      <section id="tab-pages" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-stone-900">Gestor de Páginas y Editor de Bloques</h2>
+            <p class="text-xs text-stone-500 mt-1">Edita el contenido completo de tus páginas con herramientas profesionales de fotografía y bloques</p>
+          </div>
+          
+          <button onclick="GUTENBERG.createNewPage()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-4 rounded-2xl text-xs transition shadow-xs flex items-center gap-1.5 self-start sm:self-auto">
+            <span>+</span> Nueva Página
+          </button>
+        </div>
+
+        <!-- Page Selector Bar -->
+        <div class="bg-white rounded-2xl border border-stone-200/80 p-3 shadow-xs flex flex-wrap items-center gap-2" id="pages-tabs-bar">
+          <!-- Dynamically populated page buttons -->
+        </div>
+
+        <!-- Current Page Editor Canvas -->
+        <div class="bg-white rounded-3xl border border-stone-200/90 p-6 sm:p-8 shadow-xs space-y-6 relative" id="page-editor-container">
+          
+          <!-- Page Meta Inputs Header -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 border-b border-stone-100">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Título de la Página:</label>
+              <input type="text" id="current-page-title" class="w-full text-xl sm:text-2xl font-black text-stone-900 bg-stone-50 border border-stone-200 rounded-xl px-4 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Slug URL (ej: acerca-de):</label>
+              <input type="text" id="current-page-slug" class="w-full text-xs font-mono font-bold text-stone-700 bg-stone-50 border border-stone-200 rounded-xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+            </div>
+          </div>
+
+          <!-- Gutenberg Live Blocks Area -->
+          <div id="gutenberg-blocks-area" class="space-y-6 min-h-[300px]">
+            <!-- Rendered Gutenberg blocks with floating toolbar & inserter -->
+          </div>
+
+          <!-- Bottom Actions -->
+          <div class="pt-6 border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="text-xs text-stone-400">Atajos: <kbd class="px-1.5 py-0.5 bg-stone-100 rounded border border-stone-200 font-mono text-[10px]">Ctrl+C</kbd> Copiar • <kbd class="px-1.5 py-0.5 bg-stone-100 rounded border border-stone-200 font-mono text-[10px]">Ctrl+Shift+D</kbd> Duplicar • <kbd class="px-1.5 py-0.5 bg-stone-100 rounded border border-stone-200 font-mono text-[10px]">/</kbd> Añadir bloque</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button onclick="GUTENBERG.deleteCurrentPage()" id="btn-delete-page" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100 transition">
+                🗑️ Eliminar Página
+              </button>
+              <button onclick="GUTENBERG.saveCurrentPage()" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-6 rounded-xl text-xs transition shadow-md flex items-center gap-2">
+                💾 Guardar Página
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- ==================== 4. TAB MEDIA ==================== -->
+      <section id="tab-media" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-xl font-black text-stone-900">Biblioteca Multimedia</h2>
+            <p class="text-xs text-stone-500 mt-0.5">Sube fotografías directamente desde tu móvil o tu ordenador para usarlas en la web</p>
+          </div>
+
+          <!-- File Upload Input (Native file and camera support on iPhone) -->
+          <label class="cursor-pointer bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-4 rounded-2xl text-xs transition shadow-xs flex items-center gap-1.5 self-start sm:self-auto">
+            <span>📷</span> Subir Fotos (Cámara o Galería)
+            <input type="file" multiple accept="image/*" onchange="CMS.handleMediaUpload(this.files)" class="hidden">
+          </label>
+        </div>
+
+        <!-- Upload in progress indicator -->
+        <div id="upload-indicator" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-2">
+          <span class="animate-spin text-lg">⏳</span>
+          <span>Subiendo y procesando imagen(es) de forma permanente...</span>
+        </div>
+
+        <!-- Media Grid -->
+        <div id="media-grid-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          <!-- Loaded dynamically -->
+        </div>
+
+      </section>
+
+      <!-- ==================== 5. TAB SEO ==================== -->
+      <section id="tab-seo" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs">
+          <h2 class="text-xl font-black text-stone-900">Optimización para Buscadores (SEO)</h2>
+          <p class="text-xs text-stone-500 mt-1">Configura cómo aparece tu web en Google, WhatsApp y redes sociales</p>
+        </div>
+
+        <!-- Google Result Live Preview (Exact Google Search Replica) -->
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-black text-stone-900">Previsualización en Resultados de Google</h3>
+              <p class="text-xs text-stone-500">Así es como ven los clientes a Torres Murcia en las búsquedas de Google</p>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+              ✓ Indexado en Google
+            </span>
+          </div>
+
+          <!-- Google Desktop Snippet Container -->
+          <div class="p-5 sm:p-6 bg-white rounded-2xl border border-stone-200/90 shadow-xs max-w-2xl font-sans">
+            
+            <!-- Site Header / URL line -->
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-full bg-stone-100 border border-stone-200 flex items-center justify-center text-xs text-sky-600 font-bold shadow-2xs">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>
+                </div>
+                <div class="leading-tight">
+                  <span id="google-preview-site" class="text-sm font-normal text-stone-900 block">Torres Murcia</span>
+                  <span class="text-xs text-stone-500 font-normal">https://torresmurcia.com</span>
+                </div>
+              </div>
+              <div class="text-stone-400 text-lg cursor-pointer px-2 select-none hover:text-stone-600 font-bold">⋮</div>
+            </div>
+
+            <!-- Title in Google Purple Link -->
+            <h4 id="google-preview-title" class="text-xl font-normal text-[#5c12a6] hover:underline cursor-pointer leading-tight mb-2">
+              Torres Murcia – 613 633 421
+            </h4>
+
+            <!-- Snippet Text -->
+            <p id="google-preview-desc" class="text-sm text-[#4d5156] leading-relaxed mb-4">
+              Con más de 20 años de experiencia, en Torres Murcia compartimos nuestra dedicación y conocimiento para ayudarte a cuidar, entender y disfrutar de la maravillosa ...
+            </p>
+
+            <!-- Google Sitelinks List -->
+            <div class="border-t border-stone-200 pt-1 space-y-0 text-sm">
+              
+              <div class="py-2.5 border-b border-stone-100 flex items-center justify-between group cursor-pointer">
+                <div>
+                  <span class="font-normal text-[#1a0dab] group-hover:underline block">Los padres</span>
+                  <span class="text-xs text-[#4d5156] mt-0.5 block">Nuestra sede principal se encuentra en Murcia. Llámanos ...</span>
+                </div>
+                <span class="text-stone-400 text-sm font-bold group-hover:text-[#1a0dab] transition-colors pr-1">›</span>
+              </div>
+
+              <div class="py-2.5 border-b border-stone-100 flex items-center justify-between group cursor-pointer">
+                <div>
+                  <span class="font-normal text-[#1a0dab] group-hover:underline block">Contacto</span>
+                  <span class="text-xs text-[#4d5156] mt-0.5 block">Nuestra sede principal se encuentra en Murcia. Llámanos ...</span>
+                </div>
+                <span class="text-stone-400 text-sm font-bold group-hover:text-[#1a0dab] transition-colors pr-1">›</span>
+              </div>
+
+              <div class="py-2.5 border-b border-stone-100 flex items-center justify-between group cursor-pointer">
+                <div>
+                  <span class="font-normal text-[#1a0dab] group-hover:underline block">Cane Corso</span>
+                  <span class="text-xs text-[#4d5156] mt-0.5 block">Nuestra sede principal se encuentra en Murcia. Llámanos ...</span>
+                </div>
+                <span class="text-stone-400 text-sm font-bold group-hover:text-[#1a0dab] transition-colors pr-1">›</span>
+              </div>
+
+              <div class="py-2.5 border-b border-stone-100 flex items-center justify-between group cursor-pointer">
+                <div>
+                  <span class="font-normal text-[#1a0dab] group-hover:underline block">Acerca de</span>
+                  <span class="text-xs text-[#4d5156] mt-0.5 block">En Torres Murcia, criamos a nuestros perritos con ...</span>
+                </div>
+                <span class="text-stone-400 text-sm font-bold group-hover:text-[#1a0dab] transition-colors pr-1">›</span>
+              </div>
+
+              <div class="py-2.5 border-b border-stone-100 flex items-center justify-between group cursor-pointer">
+                <div>
+                  <span class="font-normal text-[#1a0dab] group-hover:underline block">El día más feliz</span>
+                  <span class="text-xs text-[#4d5156] mt-0.5 block">Nuestra sede principal se encuentra en Murcia. Llámanos ...</span>
+                </div>
+                <span class="text-stone-400 text-sm font-bold group-hover:text-[#1a0dab] transition-colors pr-1">›</span>
+              </div>
+
+            </div>
+
+            <!-- More results link -->
+            <div class="pt-3">
+              <span class="text-xs text-[#1a0dab] hover:underline font-normal inline-flex items-center gap-1 cursor-pointer">
+                <span>Más resultados de torresmurcia.com</span>
+                <span>»</span>
+              </span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- SEO Form -->
+        <form onsubmit="CMS.saveSEO(event)" class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Título de la Web (Site Title):</label>
+            <input type="text" id="seo-site-title" oninput="CMS.updateGooglePreview()" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Meta Title (Título en Google):</label>
+            <input type="text" id="seo-meta-title" oninput="CMS.updateGooglePreview()" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Meta Description (Descripción en Google):</label>
+            <textarea id="seo-meta-desc" rows="3" oninput="CMS.updateGooglePreview()" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/30"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Imagen Compartida en WhatsApp / Open Graph (URL):</label>
+            <div class="flex gap-2">
+              <input type="text" id="seo-og-image" class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2.5 text-sm">
+              <button type="button" onclick="CMS.openMediaPicker('seo-og-image')" class="px-3.5 py-2.5 bg-stone-100 hover:bg-stone-200 font-bold text-xs rounded-xl">Elegir Foto</button>
+            </div>
+          </div>
+          <div class="pt-2 flex items-center justify-between">
+            <a href="/sitemap.xml" target="_blank" class="text-xs font-bold text-amber-700 hover:underline">
+              📄 Ver sitemap.xml automático
+            </a>
+            <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-6 rounded-xl text-xs transition shadow-xs">
+              💾 Guardar SEO
+            </button>
+          </div>
+        </form>
+
+      </section>
+
+      <!-- ==================== 6. TAB SETTINGS ==================== -->
+      <section id="tab-settings" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs">
+          <h2 class="text-xl font-black text-stone-900">Ajustes Generales y Seguridad</h2>
+          <p class="text-xs text-stone-500 mt-1">Configuración de canales de contacto y cambio de contraseña de administración</p>
+        </div>
+
+        <!-- Contact info form -->
+        <form onsubmit="CMS.saveSettings(event)" class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs space-y-4">
+          <h3 class="text-sm font-bold text-stone-900 border-b border-stone-100 pb-2">Información de Contacto del Criadero</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Teléfono Principal:</label>
+              <input type="text" id="set-phone" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">WhatsApp (con prefijo internacional):</label>
+              <input type="text" id="set-whatsapp" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Horario de Atención:</label>
+              <input type="text" id="set-schedule" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Email:</label>
+              <input type="email" id="set-email" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-bold text-stone-700 mb-1">Dirección / Ubicación:</label>
+              <input type="text" id="set-address" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+          </div>
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-6 rounded-xl text-xs transition shadow-xs">
+              💾 Guardar Ajustes de Contacto
+            </button>
+          </div>
+        </form>
+
+        <!-- Change Password form -->
+        <form onsubmit="CMS.changePassword(event)" class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs space-y-4">
+          <h3 class="text-sm font-bold text-stone-900 border-b border-stone-100 pb-2">Seguridad: Cambiar Contraseña de Administrador</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Contraseña Actual:</label>
+              <input type="password" id="pw-current" required class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Nueva Contraseña:</label>
+              <input type="password" id="pw-new" required minlength="6" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Confirmar Contraseña:</label>
+              <input type="password" id="pw-confirm" required minlength="6" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3.5 py-2 text-sm">
+            </div>
+          </div>
+          <div class="pt-2 flex justify-end">
+            <button type="submit" class="bg-stone-900 hover:bg-black text-white font-bold py-2.5 px-6 rounded-xl text-xs transition shadow-xs">
+              🔒 Actualizar Contraseña
+            </button>
+          </div>
+        </form>
+
+      </section>
+
+
+      <!-- ==================== 7. TAB LEADS / CONSULTAS ==================== -->
+      <section id="tab-leads" class="hidden space-y-6">
+        
+        <div class="bg-white rounded-3xl border border-stone-200/80 p-6 shadow-xs flex items-center justify-between">
+          <div>
+            <h2 class="text-xl font-black text-stone-900">Consultas y Solicitudes de Clientes</h2>
+            <p class="text-xs text-stone-500 mt-1">Mensajes recibidos desde el formulario de contacto de la web</p>
+          </div>
+          <button onclick="CMS.loadLeads()" class="bg-stone-100 hover:bg-stone-200 font-bold py-2 px-4 rounded-xl text-xs transition">
+            🔄 Actualizar
+          </button>
+        </div>
+
+        <div id="leads-container" class="space-y-3">
+          <div class="text-center py-12 text-stone-400">
+            <div class="text-4xl mb-2">💬</div>
+            <p class="font-bold text-stone-600">Cargando consultas...</p>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM APP-BAR (iPhone Style) ==================== -->
+  <nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-stone-900/95 backdrop-blur-md border-t border-stone-800 px-2 py-1.5 flex items-center justify-around text-[10px] font-bold">
+    <button data-tab-target="dashboard" data-mobile-tab="dashboard" class="flex flex-col items-center p-1.5 text-amber-500">
+      <span class="text-lg">📊</span>
+      <span>Inicio</span>
+    </button>
+    <button data-tab-target="breeds" data-mobile-tab="breeds" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">🐶</span>
+      <span>Razas</span>
+    </button>
+    <button data-tab-target="sections" data-mobile-tab="sections" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">🎨</span>
+      <span>Editor</span>
+    </button>
+    <button data-tab-target="pages" data-mobile-tab="pages" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">📄</span>
+      <span>Páginas</span>
+    </button>
+    <button data-tab-target="media" data-mobile-tab="media" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">🖼️</span>
+      <span>Fotos</span>
+    </button>
+    <button data-tab-target="settings" data-mobile-tab="settings" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+    <button data-tab-target="leads" data-mobile-tab="leads" class="flex flex-col items-center p-1.5 text-stone-400">
+      <span class="text-lg">💬</span>
+      <span>Consultas</span>
+    </button>
+  </nav>
+
+  <!-- ==================== BREED & PARENTS EDITOR MODAL ==================== -->
+  <div id="breed-modal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-stone-950/70 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto custom-scrollbar shadow-2xl border border-stone-200">
+      
+      <div class="sticky top-0 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-stone-200 flex items-center justify-between z-10">
+        <h3 id="breed-modal-title" class="text-lg font-black text-stone-900">Editar Raza</h3>
+        <button onclick="CMS.closeBreedEditor()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-stone-600 flex items-center justify-center text-sm">
+          ✕
+        </button>
+      </div>
+
+      <form onsubmit="CMS.saveBreed(event)" class="p-6 space-y-5">
+        <input type="hidden" id="b-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">Nombre de la Raza:</label>
+            <input type="text" id="b-name" required class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Categoría:</label>
+            <select id="b-category" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm font-bold">
+              <option value="toy">Mini & Toy</option>
+              <option value="mediano">Mediana</option>
+              <option value="grande">Grande & Gigante</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Eslogan o Frase Resumen:</label>
+          <input type="text" id="b-tagline" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Foto Principal de la Raza:</label>
+          <div class="flex gap-2">
+            <input type="text" id="b-image" class="flex-1 bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">
+            <button type="button" onclick="CMS.openMediaPicker('b-image')" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 font-bold text-xs rounded-xl">
+              📷 Elegir Foto
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Descripción de la Raza:</label>
+          <textarea id="b-desc" rows="3" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm"></textarea>
+        </div>
+
+        <!-- ================= FATHER & MOTHER CARDS ================= -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- FATHER -->
+          <div class="bg-amber-50/70 p-4 rounded-2xl border border-amber-200/80 space-y-3">
+            <div class="font-extrabold text-amber-900 text-xs flex items-center gap-1.5 uppercase tracking-wider">
+              <span>👑</span> Padre Reproductor
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Nombre Real del Padre:</label>
+              <input type="text" id="b-father-name" placeholder="Ej: Kurt Cobain" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Título / Pedigrí:</label>
+              <input type="text" id="b-father-title" placeholder="Ej: Semental Campeón ABKC Oficial" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Foto del Padre:</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="b-father-image" class="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+                <button type="button" onclick="CMS.openMediaPicker('b-father-image')" class="px-2.5 py-1.5 bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs rounded-xl">
+                  Foto
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Notas / Morfología:</label>
+              <textarea id="b-father-notes" rows="2" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Pruebas de Salud y Tests Genéticos:</label>
+              <input type="text" id="b-father-tests" placeholder="Libre de displasia, ecocardiograma normal..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+            </div>
+          </div>
+
+          <!-- MOTHER -->
+          <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200/80 space-y-3">
+            <div class="font-extrabold text-rose-900 text-xs flex items-center gap-1.5 uppercase tracking-wider">
+              <span>🌸</span> Madre Reproductora
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Nombre Real de la Madre:</label>
+              <input type="text" id="b-mother-name" placeholder="Ej: Kora" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Título / Pedigrí:</label>
+              <input type="text" id="b-mother-title" placeholder="Ej: Hembra Reproductora Línea Exclusiva" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Foto de la Madre:</label>
+              <div class="flex gap-1.5">
+                <input type="text" id="b-mother-image" class="flex-1 bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+                <button type="button" onclick="CMS.openMediaPicker('b-mother-image')" class="px-2.5 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-xs rounded-xl">
+                  Foto
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Notas / Morfología:</label>
+              <textarea id="b-mother-notes" rows="2" class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs"></textarea>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-stone-700 mb-0.5">Pruebas de Salud y Tests Genéticos:</label>
+              <input type="text" id="b-mother-tests" placeholder="Panel genético completo, rótulas 0/0..." class="w-full bg-white border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+            </div>
+          </div>
+
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Tamaño:</label>
+            <input type="text" id="b-size" placeholder="Ej: Muy pequeño (2-6 kg)" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Esperanza de Vida:</label>
+            <input type="text" id="b-lifespan" placeholder="Ej: 12-15 años" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Pelaje / Manto:</label>
+            <input type="text" id="b-coat" placeholder="Ej: Largo, sedoso" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Energía:</label>
+            <input type="text" id="b-energy" placeholder="Ej: Media-Alta" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">País de Origen:</label>
+          <input type="text" id="b-origin" placeholder="Ej: Francia, España, USA" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-1.5 text-xs">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">Puntos Clave / Destacados (un punto por línea):</label>
+          <textarea id="b-highlights" rows="2" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-xs"></textarea>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="b-active" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500">
+          <label for="b-active" class="text-xs font-bold text-stone-800">Raza activa y visible en la web pública</label>
+        </div>
+
+        <div class="pt-4 border-t border-stone-200 flex justify-end gap-3">
+          <button type="button" onclick="CMS.closeBreedEditor()" class="px-5 py-2.5 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs hover:bg-stone-200">
+            Cancelar
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white font-bold text-xs shadow">
+            💾 Guardar Raza y Padres
+          </button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ==================== MEDIA PICKER MODAL ==================== -->
+  <div id="media-picker-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-y-auto custom-scrollbar p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div>
+          <h3 class="text-base font-black text-stone-900">Elegir Fotografía</h3>
+          <p class="text-xs text-stone-500">Pulsa en cualquier imagen para seleccionarla o sube una nueva</p>
+        </div>
+        <button onclick="CMS.closeMediaPicker()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 font-bold text-stone-600 flex items-center justify-center text-sm">✕</button>
+      </div>
+
+      <div class="flex justify-end">
+        <label class="cursor-pointer bg-amber-700 hover:bg-amber-800 text-white font-bold py-2 px-4 rounded-xl text-xs transition shadow-xs flex items-center gap-1.5">
+          <span>📷</span> Subir foto ahora
+          <input type="file" accept="image/*" onchange="CMS.handleMediaUpload(this.files)" class="hidden">
+        </label>
+      </div>
+
+      <div id="media-picker-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-3 max-h-96 overflow-y-auto p-1 custom-scrollbar">
+        <!-- Loaded dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== RESPONSIVE DEVICE PREVIEW MODAL ==================== -->
+  <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-stone-950/80 backdrop-blur-md p-4 flex flex-col items-center justify-between">
+    
+    <!-- Top toolbar -->
+    <div class="w-full max-w-4xl flex items-center justify-between py-2 text-white">
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-stone-400">Vista previa interactiva:</span>
+        <button onclick="CMS.setDevicePreviewSize('iphone')" data-device-btn="iphone" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-600 text-white transition">iPhone</button>
+        <button onclick="CMS.setDevicePreviewSize('ipad')" data-device-btn="ipad" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-800 text-stone-300 transition">iPad</button>
+        <button onclick="CMS.setDevicePreviewSize('desktop')" data-device-btn="desktop" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-stone-800 text-stone-300 transition">Ordenador</button>
+      </div>
+      <button onclick="CMS.closeDevicePreview()" class="px-3.5 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-xs font-bold text-white transition">
+        ✕ Cerrar Vista Previa
+      </button>
+    </div>
+
+    <!-- Frame Container -->
+    <div class="flex-1 w-full flex items-center justify-center overflow-hidden py-2">
+      <div id="preview-frame-container" class="bg-white overflow-hidden shadow-2xl transition-all duration-300 relative">
+        <iframe id="preview-iframe" class="w-full h-full border-0" src="about:blank"></iframe>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="hidden">
+    <span id="toast-icon">✅</span>
+    <span id="toast-message" class="text-xs font-bold">Operación realizada con éxito</span>
+  </div>
+
+  <!-- ==================== GUTENBERG FLOATING TOOLBAR ==================== -->
+  <div id="gutenberg-toolbar" class="hidden fixed z-50 bg-white border border-stone-300 rounded shadow-xl flex items-center p-0.5 text-stone-800 text-xs font-medium divide-x divide-stone-200 select-none">
+    
+    <!-- Block Type Icon -->
+    <div class="px-2 py-1.5 flex items-center justify-center text-stone-700 hover:bg-stone-100 cursor-pointer rounded-l" title="Bloque Imagen">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+    </div>
+
+    <!-- Handles: Reorder Up/Down & Drag -->
+    <div class="flex items-center px-0.5">
+      <button onclick="GUTENBERG.moveSelectedBlock(-1)" class="p-1 hover:bg-stone-100 text-stone-600 rounded" title="Mover bloque hacia arriba (▲)">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 14l5-5 5 5z"/></svg>
+      </button>
+      <button onclick="GUTENBERG.moveSelectedBlock(1)" class="p-1 hover:bg-stone-100 text-stone-600 rounded" title="Mover bloque hacia abajo (▼)">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 10l5 5 5-5z"/></svg>
+      </button>
+      <div class="cursor-grab p-1 text-stone-400 hover:text-stone-700" title="Arrastrar">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="6" r="1.5"/><circle cx="9" cy="12" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="9" cy="18" r="1.5"/><circle cx="15" cy="18" r="1.5"/></svg>
+      </div>
+    </div>
+
+    <!-- Alignment -->
+    <div>
+      <button onclick="GUTENBERG.toggleAlignMenu(event)" class="px-2 py-1.5 hover:bg-stone-100 text-stone-700 flex items-center" title="Alineación (Izquierda, Centro, Derecha, Ancho completo)">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18v2H3V5zm0 6h12v2H3v-2zm0 6h18v2H3v-2z"/></svg>
+      </button>
+    </div>
+
+    <!-- Duotone / Filters -->
+    <button onclick="GUTENBERG.toggleFilterMenu(event)" class="px-2 py-1.5 hover:bg-stone-100 text-stone-700" title="Filtros y duotono (Blanco y negro, cálido, vintage...)">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l10 18H2L12 2z"/><path d="M12 2v18" stroke="currentColor"/></svg>
+    </button>
+
+    <!-- Link -->
+    <button onclick="GUTENBERG.toggleLinkMenu(event)" class="px-2 py-1.5 hover:bg-stone-100 text-stone-700" title="Enlazar imagen a una URL o WhatsApp">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+    </button>
+
+    <!-- Crop / Recortar -->
+    <button onclick="GUTENBERG.toggleCropMenu(event)" class="px-2 py-1.5 hover:bg-stone-100 text-stone-700" title="Recortar y relación de aspecto (1:1, 4:3, 16:9, Círculo)">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+    </button>
+
+    <!-- Text / Caption -->
+    <button onclick="GUTENBERG.toggleCaption(event)" class="px-2 py-1.5 hover:bg-stone-100 text-stone-700" title="Añadir pie de foto o texto sobre imagen">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="7" y1="17" x2="17" y2="17"/></svg>
+    </button>
+
+    <!-- Replace Button -->
+    <div class="px-1.5 py-1">
+      <button onclick="GUTENBERG.openReplaceModal(event)" class="px-2.5 py-1 text-xs font-semibold rounded border border-stone-300 hover:bg-stone-100 text-stone-800 transition">
+        Reemplazar
+      </button>
+    </div>
+
+    <!-- More Options Button (Three Dots ⋮) -->
+    <div class="relative">
+      <button id="btn-gutenberg-more" onclick="GUTENBERG.toggleContextMenu(event)" class="px-2.5 py-1.5 hover:bg-stone-100 text-stone-700 rounded-r focus:outline-none ring-1 ring-inset ring-stone-300" title="Opciones avanzadas">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- ==================== GUTENBERG CONTEXT DROPDOWN MENU ==================== -->
+  <div id="gutenberg-context-menu" class="hidden fixed z-50 w-72 bg-white border border-[#2271b1] rounded shadow-2xl py-1 text-[13px] text-stone-800 select-none font-normal">
+    
+    <!-- Group 1: Clipboard & Movement -->
+    <button onclick="GUTENBERG.action('copy')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Copiar</span>
+      <span class="text-xs text-stone-400 font-mono">Ctrl+C</span>
+    </button>
+    <button onclick="GUTENBERG.action('cut')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Cortar</span>
+      <span class="text-xs text-stone-400 font-mono">Ctrl+X</span>
+    </button>
+    <button onclick="GUTENBERG.action('duplicate')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Duplicar</span>
+      <span class="text-xs text-stone-400 font-mono">Ctrl+Shift+D</span>
+    </button>
+    <button onclick="GUTENBERG.action('add-before')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Añadir antes</span>
+      <span class="text-xs text-stone-400 font-mono">Ctrl+Alt+T</span>
+    </button>
+    <button onclick="GUTENBERG.action('add-after')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Añadir después</span>
+      <span class="text-xs text-stone-400 font-mono">Ctrl+Alt+Y</span>
+    </button>
+
+    <div class="my-1 border-t border-stone-200"></div>
+
+    <!-- Group 2: Styles -->
+    <button onclick="GUTENBERG.action('copy-styles')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Copiar estilos</span>
+    </button>
+    <button onclick="GUTENBERG.action('paste-styles')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Pegar estilos</span>
+    </button>
+
+    <div class="my-1 border-t border-stone-200"></div>
+
+    <!-- Group 3: Settings & HTML -->
+    <button onclick="GUTENBERG.action('lock')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span id="gutenberg-lock-text">Bloquear</span>
+      <span class="text-stone-500">🔒</span>
+    </button>
+    <button onclick="GUTENBERG.action('rename')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Renombrar</span>
+    </button>
+    <button onclick="GUTENBERG.action('set-featured')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Establecer como imagen destacada</span>
+    </button>
+    <button onclick="GUTENBERG.action('edit-html')" class="w-full px-4 py-2 hover:bg-blue-50 hover:text-blue-900 flex items-center justify-between text-left transition">
+      <span>Editar como HTML</span>
+    </button>
+
+    <div class="my-1 border-t border-stone-200"></div>
+
+    <!-- Group 4: Delete -->
+    <button onclick="GUTENBERG.action('delete')" class="w-full px-4 py-2 hover:bg-rose-50 hover:text-rose-700 text-rose-600 flex items-center justify-between text-left transition">
+      <span>Borrar</span>
+      <span class="text-xs text-rose-400 font-mono">Shift+Alt+Z</span>
+    </button>
+
+  </div>
+
+  <!-- ==================== POPOVER: ALIGNMENT ==================== -->
+  <div id="gutenberg-align-popover" class="hidden fixed z-50 bg-white border border-stone-300 rounded-xl shadow-xl p-1.5 space-y-1 text-xs font-bold text-stone-700 w-44">
+    <button onclick="GUTENBERG.setAlignment('left')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center gap-2 text-left">
+      <span>⬅️</span> Alinear a la izquierda
+    </button>
+    <button onclick="GUTENBERG.setAlignment('center')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center gap-2 text-left">
+      <span>⏺️</span> Centrado
+    </button>
+    <button onclick="GUTENBERG.setAlignment('right')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center gap-2 text-left">
+      <span>➡️</span> Alinear a la derecha
+    </button>
+    <button onclick="GUTENBERG.setAlignment('full')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center gap-2 text-left">
+      <span>↔️</span> Ancho completo
+    </button>
+  </div>
+
+  <!-- ==================== POPOVER: FILTERS / DUOTONE ==================== -->
+  <div id="gutenberg-filter-popover" class="hidden fixed z-50 bg-white border border-stone-300 rounded-2xl shadow-xl p-3 space-y-2 text-xs font-bold text-stone-800 w-56">
+    <div class="text-[11px] uppercase tracking-wider text-stone-400 pb-1 border-b border-stone-100">Filtros de Color / Duotono</div>
+    <div class="grid grid-cols-2 gap-1.5">
+      <button onclick="GUTENBERG.setFilter('none')" class="p-2 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-center">Normal</button>
+      <button onclick="GUTENBERG.setFilter('grayscale')" class="p-2 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-center">B/N Puro</button>
+      <button onclick="GUTENBERG.setFilter('warm')" class="p-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-center">Cálido Dorado</button>
+      <button onclick="GUTENBERG.setFilter('cool')" class="p-2 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-center">Frío Azulado</button>
+      <button onclick="GUTENBERG.setFilter('vintage')" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 border border-stone-300 text-center">Sepia Vintage</button>
+      <button onclick="GUTENBERG.setFilter('contrast')" class="p-2 rounded-xl bg-stone-50 hover:bg-stone-100 border border-stone-200 text-center">Alto Contraste</button>
+    </div>
+  </div>
+
+  <!-- ==================== POPOVER: CROP & ASPECT RATIO ==================== -->
+  <div id="gutenberg-crop-popover" class="hidden fixed z-50 bg-white border border-stone-300 rounded-2xl shadow-xl p-3 space-y-2 text-xs font-bold text-stone-800 w-60">
+    <div class="text-[11px] uppercase tracking-wider text-stone-400 pb-1 border-b border-stone-100">Recorte y Proporción</div>
+    <div class="space-y-1">
+      <button onclick="GUTENBERG.setCrop('original')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center justify-between text-left">
+        <span>Original</span> <span class="text-stone-400 text-[10px]">Auto</span>
+      </button>
+      <button onclick="GUTENBERG.setCrop('square')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center justify-between text-left">
+        <span>Cuadrado</span> <span class="text-stone-400 text-[10px]">1:1</span>
+      </button>
+      <button onclick="GUTENBERG.setCrop('standard')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center justify-between text-left">
+        <span>Estándar</span> <span class="text-stone-400 text-[10px]">4:3</span>
+      </button>
+      <button onclick="GUTENBERG.setCrop('wide')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center justify-between text-left">
+        <span>Panorámica</span> <span class="text-stone-400 text-[10px]">16:9</span>
+      </button>
+      <button onclick="GUTENBERG.setCrop('circle')" class="w-full px-3 py-1.5 hover:bg-stone-100 rounded-lg flex items-center justify-between text-left">
+        <span>Circular / Redondo</span> <span class="text-stone-400 text-[10px]">⚪</span>
+      </button>
+    </div>
+    <div class="pt-2 border-t border-stone-100 flex items-center justify-between">
+      <span class="text-[11px] text-stone-500 font-bold">Zoom:</span>
+      <div class="flex items-center gap-1">
+        <button onclick="GUTENBERG.adjustZoom(-0.1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 text-xs font-bold">-</button>
+        <button onclick="GUTENBERG.adjustZoom(0.1)" class="w-6 h-6 rounded bg-stone-100 hover:bg-stone-200 text-xs font-bold">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== POPOVER: LINK ==================== -->
+  <div id="gutenberg-link-popover" class="hidden fixed z-50 bg-white border border-stone-300 rounded-2xl shadow-xl p-3 space-y-2 text-xs font-bold text-stone-800 w-72">
+    <div class="text-[11px] uppercase tracking-wider text-stone-400">Enlace de la Imagen</div>
+    <input type="text" id="gutenberg-link-url" placeholder="https://... o #contacto" class="w-full bg-stone-50 border border-stone-200 rounded-xl px-3 py-1.5 text-xs font-mono font-normal">
+    <div class="flex items-center gap-2">
+      <input type="checkbox" id="gutenberg-link-blank" class="w-3.5 h-3.5 text-amber-600 rounded">
+      <label for="gutenberg-link-blank" class="text-[11px] text-stone-600 font-medium">Abrir en nueva pestaña</label>
+    </div>
+    <div class="pt-1 flex justify-end gap-2">
+      <button onclick="GUTENBERG.removeLink()" class="px-2.5 py-1 text-stone-500 hover:text-stone-800 text-[11px]">Quitar</button>
+      <button onclick="GUTENBERG.applyLink()" class="px-3.5 py-1 bg-amber-700 hover:bg-amber-800 text-white rounded-lg text-xs font-bold">Aplicar</button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: REPLACE IMAGE ==================== -->
+  <div id="gutenberg-replace-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between pb-2 border-b border-stone-100">
+        <div>
+          <h3 class="text-base font-black text-stone-900">Reemplazar Fotografía</h3>
+          <p class="text-xs text-stone-500">Selecciona cómo deseas cambiar esta imagen</p>
+        </div>
+        <button onclick="GUTENBERG.closeReplaceModal()" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <!-- Option 1: Upload from device -->
+        <label class="cursor-pointer p-4 rounded-2xl border-2 border-dashed border-stone-200 hover:border-amber-600 hover:bg-amber-50/40 flex items-center gap-3 transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl font-bold">📷</div>
+          <div class="flex-1">
+            <span class="block text-xs font-bold text-stone-900">Subir desde mi PC o Móvil</span>
+            <span class="block text-[11px] text-stone-400">Seleccionar foto o tomar con la cámara</span>
+          </div>
+          <input type="file" accept="image/*" onchange="GUTENBERG.handleReplaceUpload(this.files)" class="hidden">
+        </label>
+
+        <!-- Option 2: Media library -->
+        <button onclick="GUTENBERG.openMediaLibraryForReplace()" class="w-full p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/40 flex items-center gap-3 text-left transition">
+          <div class="w-10 h-10 rounded-xl bg-stone-100 text-stone-800 flex items-center justify-center text-xl font-bold">🖼️</div>
+          <div class="flex-1">
+            <span class="block text-xs font-bold text-stone-900">Elegir de la Biblioteca Multimedia</span>
+            <span class="block text-[11px] text-stone-400">Usar una foto ya existente en el criadero</span>
+          </div>
+        </button>
+
+        <!-- Option 3: Direct URL -->
+        <div class="p-4 rounded-2xl border border-stone-200 space-y-2">
+          <span class="block text-xs font-bold text-stone-900">Pegar URL de imagen</span>
+          <div class="flex gap-2">
+            <input type="text" id="gutenberg-replace-url-input" placeholder="https://..." class="flex-1 bg-stone-50 border border-stone-200 rounded-xl px-3 py-1.5 text-xs font-mono">
+            <button onclick="GUTENBERG.applyReplaceUrl()" class="px-3 py-1.5 bg-amber-700 hover:bg-amber-800 text-white rounded-xl text-xs font-bold">Usar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BLOCK PICKER ("Teclea / para elegir un bloque") ==================== -->
+  <div id="gutenberg-block-picker" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div>
+          <h3 class="text-base font-black text-stone-900">Añadir Bloque al Contenido</h3>
+          <p class="text-xs text-stone-500">Selecciona el tipo de contenido que deseas insertar</p>
+        </div>
+        <button onclick="GUTENBERG.closeBlockPicker()" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 max-h-96 overflow-y-auto p-1 custom-scrollbar">
+        
+        <button onclick="GUTENBERG.insertBlock('image')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🖼️</div>
+          <span class="text-xs font-extrabold text-stone-800">Fotografía</span>
+          <span class="text-[10px] text-stone-400">Imagen con barra de recorte y filtros</span>
+        </button>
+
+        <button onclick="GUTENBERG.insertBlock('gallery')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📸</div>
+          <span class="text-xs font-extrabold text-stone-800">Galería de Fotos</span>
+          <span class="text-[10px] text-stone-400">Cuadrícula o carrusel de cachorros</span>
+        </button>
+
+        <button onclick="GUTENBERG.insertBlock('paragraph')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-stone-100 text-stone-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📝</div>
+          <span class="text-xs font-extrabold text-stone-800">Párrafo de Texto</span>
+          <span class="text-[10px] text-stone-400">Texto descriptivo editable</span>
+        </button>
+
+        <button onclick="GUTENBERG.insertBlock('heading')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🏷️</div>
+          <span class="text-xs font-extrabold text-stone-800">Encabezado</span>
+          <span class="text-[10px] text-stone-400">Título de sección H2 o H3</span>
+        </button>
+
+        <button onclick="GUTENBERG.insertBlock('button')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🔘</div>
+          <span class="text-xs font-extrabold text-stone-800">Botón de Acción</span>
+          <span class="text-[10px] text-stone-400">Llamar, WhatsApp o Contacto</span>
+        </button>
+
+        <button onclick="GUTENBERG.insertBlock('testimonial')" class="p-4 rounded-2xl border border-stone-200 hover:border-amber-600 hover:bg-amber-50/50 flex flex-col items-center text-center gap-2 group transition">
+          <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">💬</div>
+          <span class="text-xs font-extrabold text-stone-800">Familia Feliz</span>
+          <span class="text-[10px] text-stone-400">Testimonio con foto y cita</span>
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT AS HTML ==================== -->
+  <div id="gutenberg-html-modal" class="hidden fixed inset-0 z-50 bg-stone-950/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="flex items-center justify-between pb-3 border-b border-stone-100">
+        <div>
+          <h3 class="text-base font-black text-stone-900">Editar Bloque como HTML</h3>
+          <p class="text-xs text-stone-500">Modifica directamente la estructura de código del bloque</p>
+        </div>
+        <button onclick="GUTENBERG.closeHtmlModal()" class="w-7 h-7 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 font-bold text-xs flex items-center justify-center">✕</button>
+      </div>
+
+      <textarea id="gutenberg-html-textarea" rows="8" class="w-full bg-stone-900 text-amber-300 font-mono text-xs p-4 rounded-2xl border border-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500/50"></textarea>
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button onclick="GUTENBERG.closeHtmlModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-xs font-bold text-stone-700">Cancelar</button>
+        <button onclick="GUTENBERG.saveHtmlBlock()" class="px-5 py-2 rounded-xl bg-amber-700 hover:bg-amber-800 text-xs font-bold text-white shadow-xs">Guardar Cambios HTML</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Controller -->
+  <script src="/admin/admin.js"></script>
+</body>
+</html>
