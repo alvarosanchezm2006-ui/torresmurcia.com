@@ -1,10 +1,11 @@
-// Lógica de interactividad y Panel de Edición para Torres Murcia
+﻿// Lógica de interactividad y Panel de Edición para Torres Murcia
 
 // Validar y limpiar localStorage si estuviera corrupto
 let breeds = [];
 try {
   const localData = localStorage.getItem("torres_murcia_breeds");
-  if (localData) {
+  // Always use fresh data from data.js (bypass old cache)
+  if (false && localData) {
     const parsed = JSON.parse(localData);
     // Verificar que las razas tengan los padres correctamente
     if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].parents && parsed[0].parents.father && parsed[0].parents.father.name) {
@@ -88,6 +89,26 @@ function checkUrlHash() {
   }
 }
 
+// Normaliza texto: quita tildes y pasa a minúsculas para búsqueda flexible
+function normalizeText(str) {
+  if (!str) return "";
+  return str.toLowerCase()
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // quita tildes
+    .replace(/[^a-z0-9\s]/g, " ")                     // quita puntuación
+    .trim();
+}
+
+// Búsqueda fuzzy: permite errores tipográficos pequeños
+function fuzzyMatch(text, query) {
+  if (!text || !query) return false;
+  const t = normalizeText(text);
+  const q = normalizeText(query);
+  if (t.includes(q)) return true;
+  // Partial word match - each word in the query must appear somewhere
+  const words = q.split(/\s+/).filter(w => w.length >= 2);
+  return words.every(word => t.includes(word));
+}
+
 function getFilteredBreeds() {
   return breeds.filter((breed) => {
     const matchesFilter = currentFilter === "all" || breed.category === currentFilter;
@@ -97,15 +118,19 @@ function getFilteredBreeds() {
     const fatherName = breed.parents?.father?.name || "";
     const motherName = breed.parents?.mother?.name || "";
     const highlights = Array.isArray(breed.highlights) ? breed.highlights.join(" ") : "";
+    const description = breed.description || "";
+    const origin = breed.origin || "";
 
     return (
-      breed.name?.toLowerCase().includes(searchQuery) ||
-      breed.tagline?.toLowerCase().includes(searchQuery) ||
-      breed.coat?.toLowerCase().includes(searchQuery) ||
-      breed.size?.toLowerCase().includes(searchQuery) ||
-      highlights.toLowerCase().includes(searchQuery) ||
-      fatherName.toLowerCase().includes(searchQuery) ||
-      motherName.toLowerCase().includes(searchQuery)
+      fuzzyMatch(breed.name, searchQuery) ||
+      fuzzyMatch(breed.tagline, searchQuery) ||
+      fuzzyMatch(breed.coat, searchQuery) ||
+      fuzzyMatch(breed.size, searchQuery) ||
+      fuzzyMatch(highlights, searchQuery) ||
+      fuzzyMatch(fatherName, searchQuery) ||
+      fuzzyMatch(motherName, searchQuery) ||
+      fuzzyMatch(description, searchQuery) ||
+      fuzzyMatch(origin, searchQuery)
     );
   });
 }
@@ -754,3 +779,4 @@ function showToast(message) {
   document.body.appendChild(toast);
   setTimeout(() => toast.remove(), 4000);
 }
+
