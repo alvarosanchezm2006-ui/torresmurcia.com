@@ -215,7 +215,7 @@
       <!-- Filtros por tamano -->
       <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
         <div class="flex flex-wrap gap-2">
-          <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-700 text-white shadow-sm transition-all">Todas las Razas (20)</button>
+          <button onclick="setFilter('all')" id="filter-all" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-700 text-white shadow-sm transition-all">Todas las Razas (18)</button>
           <button onclick="setFilter('toy')" id="filter-toy" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Mini & Toy</button>
           <button onclick="setFilter('mediano')" id="filter-mediano" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Medianas</button>
           <button onclick="setFilter('grande')" id="filter-grande" class="filter-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-white text-stone-600 hover:bg-stone-100 border border-stone-200 transition-all">Grandes & Gigantes</button>
@@ -564,6 +564,21 @@
 
     // Dynamic CMS Data Connector
     async function initCMSData() {
+      const localBreeds = localStorage.getItem('tm_cms_breeds');
+      if (localBreeds) {
+        try {
+          const parsed = JSON.parse(localBreeds);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            window.BREEDS_DATA = parsed;
+            if (typeof applyFilters === 'function') applyFilters();
+            if (typeof populateBreedDropdown === 'function') populateBreedDropdown(parsed);
+          }
+        } catch (e) {}
+      }
+
+      const isLocalBackend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      if (!isLocalBackend) return;
+
       try {
         const res = await fetch('/api/public/data');
         if (res.ok) {

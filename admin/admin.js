@@ -1,3 +1,228 @@
+// Torres Murcia CMS - Static & Local Backend Adapter
+function resolveAssetUrl(u) {
+  if (!u) return '';
+  if (u.startsWith('http://') || u.startsWith('https://') || u.startsWith('data:') || u.startsWith('../')) return u;
+  if (u.startsWith('/')) return '..' + u;
+  return '../' + u;
+}
+
+(function setupStaticCMSFallback() {
+  const originalFetch = window.fetch.bind(window);
+  let staticMode = !['localhost', '127.0.0.1'].includes(window.location.hostname);
+
+  function jsonRes(obj, status = 200) {
+    return new Response(JSON.stringify(obj), {
+      status,
+      headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  function getBreeds() {
+    try {
+      const saved = localStorage.getItem('tm_cms_breeds');
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    const base = Array.isArray(window.BREEDS_DATA) ? window.BREEDS_DATA : [];
+    const normalized = base.map((b, i) => ({
+      ...b,
+      is_active: b.is_active !== undefined ? b.is_active : 1,
+      sort_order: b.sort_order !== undefined ? b.sort_order : i + 1,
+      image: b.image || b.img || ''
+    }));
+    localStorage.setItem('tm_cms_breeds', JSON.stringify(normalized));
+    return normalized;
+  }
+
+  function saveBreeds(list) {
+    localStorage.setItem('tm_cms_breeds', JSON.stringify(list));
+  }
+
+  function getStore(key, fallback) {
+    try {
+      const v = localStorage.getItem(key);
+      if (v) return JSON.parse(v);
+    } catch (e) {}
+    localStorage.setItem(key, JSON.stringify(fallback));
+    return fallback;
+  }
+
+  function setStore(key, val) {
+    localStorage.setItem(key, JSON.stringify(val));
+  }
+
+  function defaultMedia() {
+    const breeds = getBreeds();
+    const items = [];
+    breeds.forEach((b, idx) => {
+      if (b.image) {
+        items.push({ id: idx + 1, url: b.image, original_name: b.name + '.jpg', alt_text: b.name, filename: b.id + '.jpg' });
+      }
+    });
+    return items;
+  }
+
+  function defaultSettings() {
+    return {
+      site_title: 'Torres Murcia Criadero | Razas y Padres',
+      phone: '613 633 421',
+      phone_clean: '34613633421',
+      whatsapp_msg: 'Hola! Me interesa información sobre vuestros cachorros',
+      address: 'Murcia, España',
+      hours: 'Lunes a Domingo: 09:00 - 21:00',
+      seo_description: 'Criadero familiar Torres Murcia. 18 razas oficiales seleccionadas con garantía sanitaria.'
+    };
+  }
+
+  function handleStaticApi(path, options = {}) {
+    const method = (options.method || 'GET').toUpperCase();
+    let body = {};
+    if (options.body && typeof options.body === 'string') {
+      try { body = JSON.parse(options.body); } catch (e) {}
+    }
+
+    if (path === '/api/auth/me') {
+      const token = localStorage.getItem('tm_admin_token');
+      return jsonRes({ authenticated: !!token, username: localStorage.getItem('tm_admin_user') || 'admin' });
+    }
+    if (path === '/api/auth/logout') {
+      return jsonRes({ success: true });
+    }
+    if (path === '/api/admin/stats') {
+      const breeds = getBreeds();
+      const media = getStore('tm_cms_media', defaultMedia());
+      const sections = getStore('tm_cms_sections', []);
+      const leads = getStore('tm_cms_leads', []);
+      return jsonRes({
+        stats: {
+          active_breeds: breeds.filter(b => b.is_active).length,
+          total_media: media.length,
+          active_sections: sections.length || 7,
+          total_leads: leads.length
+        }
+      });
+    }
+    if (path === '/api/admin/breeds') {
+      if (method === 'GET') return jsonRes({ breeds: getBreeds() });
+      if (method === 'POST') {
+        const list = getBreeds();
+        const idx = list.findIndex(b => b.id === body.id);
+        const item = { ...body, is_active: body.is_active !== undefined ? body.is_active : 1 };
+        if (idx >= 0) list[idx] = { ...list[idx], ...item };
+        else list.push({ ...item, id: item.id || ('raza-' + Date.now()) });
+        saveBreeds(list);
+        return jsonRes({ success: true, breed: item });
+      }
+    }
+    if (path.startsWith('/api/admin/breeds/') && method === 'DELETE') {
+      const id = decodeURIComponent(path.split('/').pop());
+      const list = getBreeds().filter(b => String(b.id) !== id);
+      saveBreeds(list);
+      return jsonRes({ success: true });
+    }
+    if (path === '/api/admin/sections') {
+      return jsonRes({ sections: getStore('tm_cms_sections', []) });
+    }
+    if (path === '/api/admin/sections/reorder' && method === 'POST') {
+      return jsonRes({ success: true });
+    }
+    if (path.startsWith('/api/admin/sections/')) {
+      const secId = path.split('/').pop();
+      const sections = getStore('tm_cms_sections', []);
+      if (method === 'GET') {
+        return jsonRes({ section: sections.find(s => s.id === secId) || { id: secId, title: secId, is_visible: 1 } });
+      }
+      const idx = sections.findIndex(s => s.id === secId);
+      if (idx >= 0) sections[idx] = { ...sections[idx], ...body };
+      else sections.push({ id: secId, ...body });
+      setStore('tm_cms_sections', sections);
+      return jsonRes({ success: true });
+    }
+    if (path === '/api/admin/pages') {
+      const pages = getStore('tm_cms_pages', [
+        { slug: 'acerca-de', title: 'Acerca de Torres Murcia', content: '' },
+        { slug: 'garantia', title: 'Garantía Sanitaria', content: '' }
+      ]);
+      if (method === 'GET') return jsonRes({ pages });
+      const idx = pages.findIndex(p => p.slug === body.slug);
+      if (idx >= 0) pages[idx] = { ...pages[idx], ...body };
+      else pages.push(body);
+      setStore('tm_cms_pages', pages);
+      return jsonRes({ success: true });
+    }
+    if (path.startsWith('/api/admin/pages/')) {
+      const slug = path.split('/').pop();
+      const pages = getStore('tm_cms_pages', []);
+      if (method === 'DELETE') {
+        setStore('tm_cms_pages', pages.filter(p => p.slug !== slug));
+        return jsonRes({ success: true });
+      }
+      return jsonRes({ page: pages.find(p => p.slug === slug) || { slug, title: slug, content: '' } });
+    }
+    if (path === '/api/admin/media') {
+      return jsonRes({ media: getStore('tm_cms_media', defaultMedia()) });
+    }
+    if (path === '/api/admin/media/upload' && method === 'POST') {
+      const media = getStore('tm_cms_media', defaultMedia());
+      const newItem = { id: Date.now(), url: body.url || '../img/logo.png', original_name: 'imagen.jpg', alt_text: '' };
+      media.unshift(newItem);
+      setStore('tm_cms_media', media);
+      return jsonRes({ success: true, media: newItem });
+    }
+    if (path.startsWith('/api/admin/media/') && method === 'DELETE') {
+      const id = path.split('/').pop();
+      const media = getStore('tm_cms_media', defaultMedia()).filter(m => String(m.id) !== id);
+      setStore('tm_cms_media', media);
+      return jsonRes({ success: true });
+    }
+    if (path === '/api/admin/settings') {
+      if (method === 'GET') return jsonRes({ settings: getStore('tm_cms_settings', defaultSettings()) });
+      const merged = { ...getStore('tm_cms_settings', defaultSettings()), ...body };
+      setStore('tm_cms_settings', merged);
+      return jsonRes({ success: true, settings: merged });
+    }
+    if (path === '/api/admin/change-password' && method === 'POST') {
+      if (body.new_password) localStorage.setItem('tm_admin_pass_b64', btoa(body.new_password));
+      return jsonRes({ success: true, message: 'Contraseña actualizada en este navegador' });
+    }
+    if (path === '/api/admin/leads') {
+      return jsonRes({ leads: getStore('tm_cms_leads', []) });
+    }
+    if (path.startsWith('/api/admin/leads/')) {
+      const id = path.split('/').pop();
+      let leads = getStore('tm_cms_leads', []);
+      if (method === 'DELETE') leads = leads.filter(l => String(l.id) !== id);
+      else leads = leads.map(l => String(l.id) === id ? { ...l, ...body } : l);
+      setStore('tm_cms_leads', leads);
+      return jsonRes({ success: true });
+    }
+    if (path === '/api/admin/publish' && method === 'POST') {
+      return jsonRes({ success: true, message: 'Cambios guardados en este navegador (Modo Estático)' });
+    }
+    return jsonRes({ success: true });
+  }
+
+  window.fetch = async function(input, init) {
+    const url = typeof input === 'string' ? input : (input && input.url) || '';
+    if (url.startsWith('/api/')) {
+      if (staticMode) {
+        return handleStaticApi(url, init);
+      }
+      try {
+        const res = await originalFetch(input, init);
+        if (res.status === 404 || res.status === 405) {
+          staticMode = true;
+          return handleStaticApi(url, init);
+        }
+        return res;
+      } catch (e) {
+        staticMode = true;
+        return handleStaticApi(url, init);
+      }
+    }
+    return originalFetch(input, init);
+  };
+})();
+
 // Torres Murcia CMS - Core Admin Controller
 // Complete state management, visual editor, breed CRUD, media library and SEO.
 
@@ -19,7 +244,7 @@ const CMS = {
     // 1. Check Auth
     const isAuthed = await this.checkAuth();
     if (!isAuthed) {
-      window.location.href = '/admin/login.html';
+      window.location.href = './login.html';
       return;
     }
 
@@ -62,7 +287,7 @@ const CMS = {
       await fetch('/api/auth/logout', { method: 'POST' });
     } catch (e) {}
     localStorage.removeItem('tm_admin_token');
-    window.location.href = '/admin/login.html';
+    window.location.href = './login.html';
   },
 
   setupNav() {
@@ -266,7 +491,7 @@ const CMS = {
         return `
           <div class="flex items-center justify-between p-3.5 bg-stone-50 rounded-2xl border border-stone-200/80 hover:bg-stone-100 transition-colors">
             <div class="flex items-center gap-3">
-              <img src="/${b.image}" alt="${b.name}" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 border border-stone-200" onerror="this.src='/img/padres/padre_01.png'">
+              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 border border-stone-200" onerror="this.src='/img/padres/padre_01.png'">
               <div>
                 <h4 class="text-sm font-bold text-stone-900">${b.name}</h4>
                 <p class="text-xs text-stone-500">Padre: <strong>${fatherName}</strong></p>
@@ -313,7 +538,7 @@ const CMS = {
         <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-xs flex flex-col justify-between hover:shadow-md transition">
           <div>
             <div class="relative h-48 rounded-2xl overflow-hidden bg-gradient-to-b from-stone-50 to-stone-100 mb-4 border border-stone-200/80 flex items-center justify-center p-2">
-              <img src="/${b.image}" alt="${b.name}" class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
+              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
               <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-stone-800 border border-stone-200">
                 ${b.category.toUpperCase()}
               </span>
@@ -774,7 +999,7 @@ const CMS = {
     grid.innerHTML = this.media.map(m => `
       <div class="group relative bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-md transition">
         <div class="h-36 bg-stone-50 overflow-hidden relative flex items-center justify-center p-2">
-          <img src="/${m.url}" alt="${m.alt_text || m.filename}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
+          <img src="${resolveAssetUrl(m.url)}" alt="${m.alt_text || m.filename}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
           <div class="absolute inset-0 bg-stone-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <button onclick="CMS.copyMediaUrl('/${m.url}')" class="p-2 rounded-xl bg-white/90 text-stone-900 hover:bg-white text-xs font-bold transition shadow" title="Copiar URL">
               📋 Copiar
@@ -874,7 +1099,7 @@ const CMS = {
     container.innerHTML = this.media.map(m => `
       <div onclick="CMS.selectMediaForInput('${m.url}')" class="cursor-pointer group relative bg-stone-100 rounded-2xl overflow-hidden border-2 border-transparent hover:border-amber-600 transition shadow-xs">
         <div class="h-28 bg-stone-50 overflow-hidden flex items-center justify-center p-1.5">
-          <img src="/${m.url}" alt="${m.original_name}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform drop-shadow-xs">
+          <img src="${resolveAssetUrl(m.url)}" alt="${m.original_name}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform drop-shadow-xs">
         </div>
         <p class="text-[11px] font-bold text-stone-700 p-1.5 truncate text-center">${m.original_name}</p>
       </div>
@@ -1352,7 +1577,7 @@ const CMS = {
             <p class="text-sm text-stone-700 leading-relaxed" contenteditable="true" id="g-sec-hero-desc">${d.description || ''}</p>
             <figure class="pt-2">
               <div class="bg-stone-50 rounded-2xl p-2 flex items-center justify-center border border-stone-200/60">
-                <img src="/img/padres/padre_01.png" alt="Torres Murcia" class="gutenberg-img max-h-64 max-w-full w-auto object-contain rounded-xl shadow-xs cursor-pointer">
+                <img src="../img/padres/padre_01.png" alt="Torres Murcia" class="gutenberg-img max-h-64 max-w-full w-auto object-contain rounded-xl shadow-xs cursor-pointer">
               </div>
               <figcaption class="mt-1.5 text-xs text-stone-400 text-center" contenteditable="true">Haz clic en la foto para abrir las opciones de recorte, filtros o reemplazar</figcaption>
             </figure>
@@ -1371,7 +1596,7 @@ const CMS = {
               <p class="text-xs text-stone-700 leading-relaxed" contenteditable="true">${d.description || ''}</p>
             </div>
             <div class="bg-stone-50 rounded-2xl p-2 flex items-center justify-center border border-stone-200/60">
-              <img src="/img/padres/padre_02.png" alt="Torres Murcia" class="gutenberg-img max-h-52 max-w-full w-auto object-contain rounded-xl shadow-xs cursor-pointer">
+              <img src="../img/padres/padre_02.png" alt="Torres Murcia" class="gutenberg-img max-h-52 max-w-full w-auto object-contain rounded-xl shadow-xs cursor-pointer">
             </div>
           </div>
         `;
@@ -1386,16 +1611,16 @@ const CMS = {
             <p class="text-xs text-stone-700" contenteditable="true">${d.description || ''}</p>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="/img/padres/padre_03.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+                <img src="../img/padres/padre_03.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
               </div>
               <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="/img/padres/padre_04.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+                <img src="../img/padres/padre_04.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
               </div>
               <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="/img/padres/padre_05.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+                <img src="../img/padres/padre_05.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
               </div>
               <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="/img/padres/padre_06.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+                <img src="../img/padres/padre_06.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
               </div>
             </div>
           </div>
@@ -1915,7 +2140,7 @@ const GUTENBERG = {
       newEl.innerHTML = `
         <figure class="text-center">
           <div class="bg-stone-50 rounded-2xl p-2 inline-flex items-center justify-center border border-stone-200/60">
-            <img src="/img/padres/padre_01.png" alt="Torres Murcia" class="gutenberg-img max-h-72 max-w-full w-auto mx-auto rounded-xl object-contain shadow-xs cursor-pointer transition">
+            <img src="../img/padres/padre_01.png" alt="Torres Murcia" class="gutenberg-img max-h-72 max-w-full w-auto mx-auto rounded-xl object-contain shadow-xs cursor-pointer transition">
           </div>
           <figcaption class="mt-2 text-xs text-stone-500 font-medium text-center focus:outline-none" contenteditable="true">Pie de foto editable...</figcaption>
         </figure>
@@ -1924,13 +2149,13 @@ const GUTENBERG = {
       newEl.innerHTML = `
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
           <div class="h-32 bg-stone-50 rounded-xl flex items-center justify-center p-1.5 border border-stone-200/60">
-            <img src="/img/padres/padre_01.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+            <img src="../img/padres/padre_01.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
           </div>
           <div class="h-32 bg-stone-50 rounded-xl flex items-center justify-center p-1.5 border border-stone-200/60">
-            <img src="/img/padres/padre_02.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+            <img src="../img/padres/padre_02.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
           </div>
           <div class="h-32 bg-stone-50 rounded-xl flex items-center justify-center p-1.5 border border-stone-200/60">
-            <img src="/img/padres/padre_03.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
+            <img src="../img/padres/padre_03.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
           </div>
         </div>
       `;
@@ -1957,7 +2182,7 @@ const GUTENBERG = {
     } else if (blockType === 'testimonial') {
       newEl.innerHTML = `
         <div class="bg-amber-50/70 p-5 rounded-2xl border border-amber-200/80 flex items-center gap-4">
-          <img src="/img/padres/padre_02.png" class="gutenberg-img w-16 h-16 rounded-full object-cover shadow border border-white">
+          <img src="../img/padres/padre_02.png" class="gutenberg-img w-16 h-16 rounded-full object-cover shadow border border-white">
           <div>
             <p class="text-xs italic text-stone-800 leading-relaxed" contenteditable="true">"Una experiencia inmejorable. Nuestro cachorro llegó sano, cariñoso y muy sociable. Gracias a Torres Murcia por todo."</p>
             <span class="block text-[11px] font-bold text-amber-900 mt-1" contenteditable="true">— Familia Martínez (Madrid)</span>

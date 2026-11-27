@@ -26,7 +26,7 @@
       
       <!-- Brand & Status -->
       <div class="flex items-center gap-3">
-        <a href="/admin" class="flex items-center gap-2.5 group">
+        <a href="./index.html" class="flex items-center gap-2.5 group">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-500 flex items-center justify-center text-xl shadow-md shadow-amber-950/30 group-hover:scale-105 transition-transform">
             🐾
           </div>
@@ -57,7 +57,7 @@
         </button>
 
         <a 
-          href="/?edit=1" 
+          href="../index.html?edit=1" 
           target="_blank" 
           class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-extrabold shadow-sm transition"
           title="Abrir web pública en modo edición visual directa"
@@ -532,7 +532,7 @@
             </div>
           </div>
           <div class="pt-2 flex items-center justify-between">
-            <a href="/sitemap.xml" target="_blank" class="text-xs font-bold text-amber-700 hover:underline">
+            <a href="../sitemap.xml" target="_blank" class="text-xs font-bold text-amber-700 hover:underline">
               📄 Ver sitemap.xml automático
             </a>
             <button type="submit" class="bg-amber-700 hover:bg-amber-800 text-white font-bold py-2.5 px-6 rounded-xl text-xs transition shadow-xs">
@@ -1202,7 +1202,8 @@
     </div>
   </div>
 
-  <!-- Admin Controller -->
-  <script src="/admin/admin.js"></script>
+  <!-- Base Data & Admin Controller -->
+  <script src="../data.js"></script>
+  <script src="./admin.js"></script>
 </body>
 </html>
