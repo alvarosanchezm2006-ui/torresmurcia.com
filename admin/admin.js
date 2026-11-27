@@ -20,16 +20,21 @@ function resolveAssetUrl(u) {
   function getBreeds() {
     try {
       const saved = localStorage.getItem('tm_cms_breeds');
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      }
     } catch (e) {}
-    const base = Array.isArray(window.BREEDS_DATA) ? window.BREEDS_DATA : [];
+    const base = typeof BREEDS_DATA !== 'undefined' ? BREEDS_DATA : (Array.isArray(window.BREEDS_DATA) ? window.BREEDS_DATA : []);
     const normalized = base.map((b, i) => ({
       ...b,
       is_active: b.is_active !== undefined ? b.is_active : 1,
       sort_order: b.sort_order !== undefined ? b.sort_order : i + 1,
       image: b.image || b.img || ''
     }));
-    localStorage.setItem('tm_cms_breeds', JSON.stringify(normalized));
+    if (normalized.length > 0) {
+      localStorage.setItem('tm_cms_breeds', JSON.stringify(normalized));
+    }
     return normalized;
   }
 
