@@ -264,14 +264,14 @@ const BREEDS_DATA = [
         "name": "Caniche Toy (Semental Torres Murcia)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/19.png",
         "notes": "Macho Caniche Toy seleccionado por su manto rizado hipoalergénico y carácter afable."
       },
       "mother": {
         "name": "Bichón Maltés (Madre Torres Murcia)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-4.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-4.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-7.png",
         "notes": "Hembra Bichón Maltés de manto blanco puro y mirada dulce."
       }
     },
@@ -318,14 +318,14 @@ const BREEDS_DATA = [
         "name": "Bichón Maltés (Semental Torres Murcia)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-5.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
         "name": "Yorkshire Toy (Madre Torres Murcia)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/23.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/23.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/24.png",
         "notes": "Hembra Yorkshire Toy línea seda."
       }
     },
@@ -373,14 +373,14 @@ const BREEDS_DATA = [
         "name": "Bichón Maltés (Semental Torres Murcia)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/5-4.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
         "name": "Shih Tzu (Madre Torres Murcia)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-11.png",
         "notes": "Hembra Shih Tzu de carácter dócil."
       }
     },
@@ -664,7 +664,7 @@ const BREEDS_DATA = [
         "name": "Caniche (Semental Torres Murcia)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/24.png",
         "notes": "Caniche seleccionado por manto y carácter."
       },
       "mother": {
