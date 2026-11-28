@@ -264,14 +264,14 @@ const BREEDS_DATA = [
         "name": "Macho Caniche Toy",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/19.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-8.png",
         "notes": "Macho Caniche Toy seleccionado por su manto rizado hipoalergénico y carácter afable."
       },
       "mother": {
         "name": "Hembra Bichón Maltés",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-4.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-7.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-9.png",
         "notes": "Hembra Bichón Maltés de manto blanco puro y mirada dulce."
       }
     },
@@ -295,7 +295,7 @@ const BREEDS_DATA = [
     "coat": "Sedoso, fino y suave al tacto",
     "energy": "Media",
     "origin": "Cruce seleccionado (Maltés x Yorkshire)",
-    "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-9.png",
+    "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-9.png",
     "gallery": [
       "https://torresmurcia.com/wp-content/uploads/2025/01/1-9.png",
       "https://torresmurcia.com/wp-content/uploads/2025/01/18.png",
@@ -318,14 +318,14 @@ const BREEDS_DATA = [
         "name": "Macho Bichón Maltés",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-5.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/18.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
         "name": "Hembra Yorkshire Toy",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/23.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/24.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-10.png",
         "notes": "Hembra Yorkshire Toy línea seda."
       }
     },
@@ -373,14 +373,14 @@ const BREEDS_DATA = [
         "name": "Macho Bichón Maltés",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/5-4.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-2.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
         "name": "Hembra Shih Tzu",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-11.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/01/9.png",
         "notes": "Hembra Shih Tzu de carácter dócil."
       }
     },
@@ -404,7 +404,7 @@ const BREEDS_DATA = [
     "coat": "Manto largo y suntuoso de doble capa",
     "energy": "Baja-Media",
     "origin": "Tíbet / China",
-    "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
+    "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
     "gallery": [
       "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
       "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
@@ -425,14 +425,14 @@ const BREEDS_DATA = [
         "name": "Macho Shih Tzu",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
         "name": "Hembra Shih Tzu",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
         "notes": "Hembra reproductora seleccionada por temperamento familiar y cuidados óptimos."
       }
     },
@@ -488,7 +488,7 @@ const BREEDS_DATA = [
         "name": "Hembra Teckel Kaninchen",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
         "notes": "Hembra reproductora seleccionada por temperamento familiar y cuidados óptimos."
       }
     },
@@ -664,14 +664,14 @@ const BREEDS_DATA = [
         "name": "Macho Caniche",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/24.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
         "notes": "Caniche seleccionado por manto y carácter."
       },
       "mother": {
         "name": "Hembra Labrador",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/21-1.png",
         "notes": "Hembra Labradoodle línea dulce y sociable."
       }
     },
@@ -771,14 +771,14 @@ const BREEDS_DATA = [
         "name": "Macho Pastor Alemán",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
         "name": "Hembra Pastor Alemán",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
         "notes": "Hembra reproductora seleccionada por temperamento familiar y cuidados óptimos."
       }
     },
@@ -870,7 +870,7 @@ const BREEDS_DATA = [
     "coat": "Muy corto, liso, espeso y reluciente",
     "energy": "Media",
     "origin": "Alemania",
-    "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-10.png",
+    "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-10.png",
     "gallery": [
       "https://torresmurcia.com/wp-content/uploads/2025/01/1-10.png",
       "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
@@ -899,14 +899,14 @@ const BREEDS_DATA = [
         "name": "Macho Dogo Alemán (Gran Danés)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
         "name": "Hembra Dogo Alemán (Gran Danés)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
+        "image": "http://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
         "notes": "Hembra reproductora seleccionada por temperamento familiar y cuidados óptimos."
       }
     },
