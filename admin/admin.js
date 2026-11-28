@@ -19,9 +19,9 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
-      if (localStorage.getItem('tm_cms_data_version') !== '20261128i') {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261128j') {
         localStorage.removeItem('tm_cms_breeds');
-        localStorage.setItem('tm_cms_data_version', '20261128i');
+        localStorage.setItem('tm_cms_data_version', '20261128j');
       }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {
@@ -87,6 +87,66 @@ function resolveAssetUrl(u) {
     };
   }
 
+  function defaultSections() {
+    return [
+      {
+        id: 'announcement_bar',
+        name: 'Barra de Anuncio Superior',
+        order_index: 1,
+        is_visible: 1,
+        data: {
+          text: 'Camadas 2026 disponibles con entrega segura en toda España',
+          schedule: 'Horario: Lunes a Domingo de 9:00 a 20:00 h',
+          phone: '613 633 421'
+        }
+      },
+      {
+        id: 'hero',
+        name: 'Sección Principal (Hero)',
+        order_index: 2,
+        is_visible: 1,
+        data: {
+          badge: 'Criadero Profesional en Murcia • Envíos a toda España',
+          title: 'Torres Murcia Criadero',
+          title_highlight: 'Amor, Dedicación y Cría Responsable',
+          description: 'Con más de 20 años de experiencia, en Torres Murcia compartimos nuestra dedicación y conocimiento para ayudarte a cuidar, entender y disfrutar de la maravillosa relación con tu compañero fiel.'
+        }
+      },
+      {
+        id: 'breeds_catalog',
+        name: 'Catálogo de Razas y Padres',
+        order_index: 3,
+        is_visible: 1,
+        data: {
+          badge: 'Catálogo Oficial Exclusivo',
+          title: 'Nuestras 18 Razas y sus Padres',
+          description: 'Pulsa en cualquier raza para ver sus padres reproductores reales, fotos, pedigrí oficial y certificados de salud veterinarios.'
+        }
+      },
+      {
+        id: 'about_us',
+        name: 'Acerca de Torres Murcia',
+        order_index: 4,
+        is_visible: 1,
+        data: {
+          title: 'Acerca de Torres Murcia',
+          description: 'Más de 20 años dedicados a la cría responsable de las mejores razas familiares con núcleo zoológico autorizado.'
+        }
+      },
+      {
+        id: 'ethics_guarantee',
+        name: 'Compromiso y Garantía Sanitaria',
+        order_index: 5,
+        is_visible: 1,
+        data: {
+          badge: 'Compromiso Sanitario',
+          title: 'Salud, Bienestar y Transparencia Absoluta',
+          description: 'No vendemos perros: criamos compañeros de vida con un estricto protocolo veterinario.'
+        }
+      }
+    ];
+  }
+
   function handleStaticApi(path, options = {}) {
     const method = (options.method || 'GET').toUpperCase();
     let body = {};
@@ -104,7 +164,7 @@ function resolveAssetUrl(u) {
     if (path === '/api/admin/stats') {
       const breeds = getBreeds();
       const media = getStore('tm_cms_media', defaultMedia());
-      const sections = getStore('tm_cms_sections', []);
+      const sections = getStore('tm_cms_sections', defaultSections());
       const leads = getStore('tm_cms_leads', []);
       return jsonRes({
         stats: {
@@ -124,7 +184,7 @@ function resolveAssetUrl(u) {
         if (idx >= 0) list[idx] = { ...list[idx], ...item };
         else list.push({ ...item, id: item.id || ('raza-' + Date.now()) });
         saveBreeds(list);
-        return jsonRes({ success: true, breed: item });
+        return jsonRes({ success: true, message: 'Raza guardada correctamente', breed: item });
       }
     }
     if (path.startsWith('/api/admin/breeds/') && method === 'DELETE') {
@@ -141,7 +201,7 @@ function resolveAssetUrl(u) {
     }
     if (path.startsWith('/api/admin/sections/')) {
       const secId = path.split('/').pop();
-      const sections = getStore('tm_cms_sections', []);
+      const sections = getStore('tm_cms_sections', defaultSections());
       if (method === 'GET') {
         return jsonRes({ section: sections.find(s => s.id === secId) || { id: secId, title: secId, is_visible: 1 } });
       }
@@ -149,7 +209,7 @@ function resolveAssetUrl(u) {
       if (idx >= 0) sections[idx] = { ...sections[idx], ...body };
       else sections.push({ id: secId, ...body });
       setStore('tm_cms_sections', sections);
-      return jsonRes({ success: true });
+      return jsonRes({ success: true, message: 'Sección actualizada correctamente' });
     }
     if (path === '/api/admin/pages') {
       const pages = getStore('tm_cms_pages', [
@@ -161,7 +221,7 @@ function resolveAssetUrl(u) {
       if (idx >= 0) pages[idx] = { ...pages[idx], ...body };
       else pages.push(body);
       setStore('tm_cms_pages', pages);
-      return jsonRes({ success: true });
+      return jsonRes({ success: true, message: 'Página guardada correctamente' });
     }
     if (path.startsWith('/api/admin/pages/')) {
       const slug = path.split('/').pop();
@@ -500,12 +560,14 @@ const CMS = {
     const breedPreview = document.getElementById('dashboard-breeds-preview');
     if (breedPreview) {
       breedPreview.innerHTML = this.breeds.slice(0, 6).map(b => {
-        const fatherName = b.parents && b.parents.father ? b.parents.father.name : 'No asignado';
-        const motherName = b.parents && b.parents.mother ? b.parents.mother.name : 'No asignada';
+        const reps = Array.isArray(b.reproductores) ? b.reproductores : [];
+        const repFather = reps.find(r => r.role === 'macho' || r.role === 'pareja');
+        const repMother = reps.find(r => r.role === 'hembra');
+        const fatherName = (b.parents && b.parents.father && b.parents.father.name) || (repFather && repFather.name) || (reps[0] && reps[0].name) || 'Por confirmar';
         return `
           <div class="flex items-center justify-between p-3.5 bg-stone-50 rounded-2xl border border-stone-200/80 hover:bg-stone-100 transition-colors">
             <div class="flex items-center gap-3">
-              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 border border-stone-200" onerror="this.src='/img/padres/padre_01.png'">
+              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="w-12 h-12 rounded-xl object-contain bg-white p-0.5 border border-stone-200" onerror="this.src='../img/padres/padre_01.png'">
               <div>
                 <h4 class="text-sm font-bold text-stone-900">${b.name}</h4>
                 <p class="text-xs text-stone-500">Padre: <strong>${fatherName}</strong></p>
@@ -545,14 +607,17 @@ const CMS = {
     }
 
     container.innerHTML = list.map(b => {
-      const f = b.parents?.father || {};
-      const m = b.parents?.mother || {};
+      const reps = Array.isArray(b.reproductores) ? b.reproductores : [];
+      const repF = reps.find(r => r.role === 'macho' || r.role === 'pareja');
+      const repM = reps.find(r => r.role === 'hembra');
+      const f = (b.parents && b.parents.father && b.parents.father.name) ? b.parents.father : (repF || {});
+      const m = (b.parents && b.parents.mother && b.parents.mother.name) ? b.parents.mother : (repM || {});
       const isAct = b.is_active ? true : false;
       return `
         <div class="bg-white rounded-3xl border border-stone-200/90 p-5 shadow-xs flex flex-col justify-between hover:shadow-md transition">
           <div>
             <div class="relative h-48 rounded-2xl overflow-hidden bg-gradient-to-b from-stone-50 to-stone-100 mb-4 border border-stone-200/80 flex items-center justify-center p-2">
-              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
+              <img src="${resolveAssetUrl(b.image)}" alt="${b.name}" class="max-w-full max-h-full w-auto h-auto object-contain drop-shadow-xs" onerror="this.src='../img/padres/padre_01.png'">
               <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/95 text-stone-800 border border-stone-200">
                 ${b.category.toUpperCase()}
               </span>
@@ -631,18 +696,22 @@ const CMS = {
     document.getElementById('b-highlights').value = Array.isArray(b.highlights) ? b.highlights.join('\n') : '';
     document.getElementById('b-active').checked = b.is_active ? true : false;
 
+    const reps = Array.isArray(b.reproductores) ? b.reproductores : [];
+    const repF = reps.find(r => r.role === 'macho' || r.role === 'pareja') || {};
+    const repM = reps.find(r => r.role === 'hembra') || {};
+
     // Father
-    const f = b.parents?.father || {};
+    const f = (b.parents && b.parents.father && b.parents.father.name) ? b.parents.father : repF;
     document.getElementById('b-father-name').value = f.name || '';
-    document.getElementById('b-father-title').value = f.title || '';
+    document.getElementById('b-father-title').value = f.title || f.tagline || '';
     document.getElementById('b-father-image').value = f.image || f.photo || '';
     document.getElementById('b-father-notes').value = f.notes || f.temperament || '';
     document.getElementById('b-father-tests').value = Array.isArray(f.tests) ? f.tests.join(', ') : (f.tests || '');
 
     // Mother
-    const m = b.parents?.mother || {};
+    const m = (b.parents && b.parents.mother && b.parents.mother.name) ? b.parents.mother : repM;
     document.getElementById('b-mother-name').value = m.name || '';
-    document.getElementById('b-mother-title').value = m.title || '';
+    document.getElementById('b-mother-title').value = m.title || m.tagline || '';
     document.getElementById('b-mother-image').value = m.image || m.photo || '';
     document.getElementById('b-mother-notes').value = m.notes || m.temperament || '';
     document.getElementById('b-mother-tests').value = Array.isArray(m.tests) ? m.tests.join(', ') : (m.tests || '');
@@ -672,9 +741,32 @@ const CMS = {
     const fTestsRaw = document.getElementById('b-father-tests').value;
     const mTestsRaw = document.getElementById('b-mother-tests').value;
 
+    const existingBreed = this.breeds.find(item => item.id === id) || {};
+    let updatedReps = Array.isArray(existingBreed.reproductores) ? [...existingBreed.reproductores] : [];
+    const fNameVal = document.getElementById('b-father-name').value.trim();
+    const fTitleVal = document.getElementById('b-father-title').value.trim();
+    const fImgVal = document.getElementById('b-father-image').value.trim();
+    const mNameVal = document.getElementById('b-mother-name').value.trim();
+    const mTitleVal = document.getElementById('b-mother-title').value.trim();
+    const mImgVal = document.getElementById('b-mother-image').value.trim();
+
+    if (fNameVal) {
+      const fIdx = updatedReps.findIndex(r => r.role === 'macho' || r.role === 'pareja');
+      const fEntry = { ...(fIdx >= 0 ? updatedReps[fIdx] : {}), name: fNameVal, role: 'macho', tagline: fTitleVal, image: fImgVal, breed: name };
+      if (fIdx >= 0) updatedReps[fIdx] = fEntry;
+      else updatedReps.unshift(fEntry);
+    }
+    if (mNameVal) {
+      const mIdx = updatedReps.findIndex(r => r.role === 'hembra');
+      const mEntry = { ...(mIdx >= 0 ? updatedReps[mIdx] : {}), name: mNameVal, role: 'hembra', tagline: mTitleVal, image: mImgVal, breed: name };
+      if (mIdx >= 0) updatedReps[mIdx] = mEntry;
+      else updatedReps.push(mEntry);
+    }
+
     const breedPayload = {
       id: id,
       name: name,
+      reproductores: updatedReps,
       category: document.getElementById('b-category').value,
       tagline: document.getElementById('b-tagline').value,
       size: document.getElementById('b-size').value,
@@ -1013,7 +1105,7 @@ const CMS = {
     grid.innerHTML = this.media.map(m => `
       <div class="group relative bg-white rounded-2xl border border-stone-200/80 overflow-hidden shadow-xs hover:shadow-md transition">
         <div class="h-36 bg-stone-50 overflow-hidden relative flex items-center justify-center p-2">
-          <img src="${resolveAssetUrl(m.url)}" alt="${m.alt_text || m.filename}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs" onerror="this.src='/img/padres/padre_01.png'">
+          <img src="${resolveAssetUrl(m.url)}" alt="${m.alt_text || m.filename}" class="max-w-full max-h-full w-auto h-auto object-contain group-hover:scale-105 transition-transform duration-300 drop-shadow-xs" onerror="this.src='../img/padres/padre_01.png'">
           <div class="absolute inset-0 bg-stone-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
             <button onclick="CMS.copyMediaUrl('/${m.url}')" class="p-2 rounded-xl bg-white/90 text-stone-900 hover:bg-white text-xs font-bold transition shadow" title="Copiar URL">
               📋 Copiar
@@ -1505,7 +1597,7 @@ const CMS = {
         blockEl.className += ` ${alignClass}`;
         blockEl.innerHTML = `
           <figure class="inline-block max-w-full">
-            <img src="${b.url || '/img/padres/padre_01.png'}" alt="${b.alt || 'Torres Murcia'}" class="gutenberg-img max-h-80 w-auto rounded-2xl shadow-sm cursor-pointer transition" style="${filterStyle} ${aspectStyle}">
+            <img src="${b.url || '../img/padres/padre_01.png'}" alt="${b.alt || 'Torres Murcia'}" class="gutenberg-img max-h-80 w-auto rounded-2xl shadow-sm cursor-pointer transition" style="${filterStyle} ${aspectStyle}">
             ${b.caption ? `<figcaption class="mt-2 text-xs text-stone-500 font-medium text-center focus:outline-none" contenteditable="true">${b.caption}</figcaption>` : ''}
           </figure>
         `;

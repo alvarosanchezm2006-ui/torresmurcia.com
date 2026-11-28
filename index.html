@@ -508,16 +508,14 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261128i"></script>
+  <script src="data.js?v=20261128j"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261128i') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261128j') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261128i');
+      localStorage.setItem('tm_cms_data_version', '20261128j');
     }
-    if (typeof BREEDS_DATA === 'undefined') {
-      window.BREEDS_DATA = [];
-    }
+    window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
     // Dynamic CMS Data Connector
     async function initCMSData() {
@@ -526,11 +524,39 @@
         try {
           const parsed = JSON.parse(localBreeds);
           if (Array.isArray(parsed) && parsed.length > 0) {
-            window.BREEDS_DATA = parsed;
+            window.ACTIVE_BREEDS = parsed;
             if (typeof applyFilters === 'function') applyFilters();
             if (typeof populateBreedDropdown === 'function') populateBreedDropdown(parsed);
           }
         } catch (e) {}
+      }
+
+      const localSections = localStorage.getItem('tm_cms_sections');
+      if (localSections) {
+        try {
+          const parsedSecs = JSON.parse(localSections);
+          if (Array.isArray(parsedSecs) && parsedSecs.length > 0 && typeof applyDynamicSections === 'function') {
+            applyDynamicSections(parsedSecs);
+          }
+        } catch (e) {}
+      }
+
+      const localSettings = localStorage.getItem('tm_cms_settings');
+      if (localSettings) {
+        try {
+          const parsedSet = JSON.parse(localSettings);
+          if (parsedSet && typeof applyDynamicSettings === 'function') {
+            applyDynamicSettings(parsedSet);
+          }
+        } catch (e) {}
+      }
+
+      if (new URLSearchParams(window.location.search).get('edit') === '1') {
+        editModeActive = true;
+        const bar = document.createElement('div');
+        bar.className = 'fixed top-0 left-0 right-0 z-50 bg-stone-900 text-amber-300 text-xs font-bold px-4 py-2 flex items-center justify-between shadow-lg';
+        bar.innerHTML = '<span>✏️ Modo Edición Visual Activo — Edita tus razas o vuelve al CMS</span><a href="./admin/index.html" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg">← Volver al Panel CMS</a>';
+        document.body.prepend(bar);
       }
 
       const isLocalBackend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -542,7 +568,7 @@
           const payload = await res.json();
           if (payload.success) {
             if (payload.breeds && payload.breeds.length > 0) {
-              window.BREEDS_DATA = payload.breeds;
+              window.ACTIVE_BREEDS = payload.breeds;
               if (typeof applyFilters === 'function') {
                 applyFilters();
               }
@@ -617,7 +643,7 @@
 
     function openAdminEditor(id, event) {
       if (event) event.stopPropagation();
-      const b = BREEDS_DATA.find(item => item.id === id);
+      const b = window.ACTIVE_BREEDS.find(item => item.id === id);
       if (!b) return;
 
       document.getElementById('edit-breed-id').value = b.id;
@@ -637,7 +663,7 @@
 
     function saveAdminEdit() {
       const id = document.getElementById('edit-breed-id').value;
-      const b = BREEDS_DATA.find(item => item.id === id);
+      const b = window.ACTIVE_BREEDS.find(item => item.id === id);
       if (!b) return;
 
       b.name = document.getElementById('edit-breed-name').value;
@@ -1206,7 +1232,7 @@
       if (modal) modal.classList.add('hidden');
     }
 
-    renderGrid(BREEDS_DATA);
+    renderGrid(window.ACTIVE_BREEDS);
   </script>
 
   <!-- Floating WhatsApp Quick Button -->
