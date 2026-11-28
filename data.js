@@ -47,7 +47,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Yorkshire Toy",
+        "name": "Tana, Mar y Sol (Hembras Yorkshire Toy)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/18.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/18.png",
@@ -61,6 +61,32 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Tana",
+        "role": "hembra",
+        "tagline": "La yorkshire más maternal",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Padres.png"
+      },
+      {
+        "name": "Mar",
+        "role": "hembra",
+        "tagline": "La Yorkshire más tranquila y dormilona",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/26.png"
+      },
+      {
+        "name": "Tana",
+        "role": "hembra",
+        "tagline": "La Yorkshire con el pelo más largo que Rapunzel",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/24-2.png"
+      },
+      {
+        "name": "Sol",
+        "role": "hembra",
+        "tagline": "La más coqueta Yorkshire Toy",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/12-8.png"
       }
     ]
   },
@@ -94,14 +120,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Bichón Maltés",
+        "name": "Tambor (Macho Bichón Maltés)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Bichón Maltés",
+        "name": "Bimba y Nube (Hembras Bichón Maltés)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/Bichon-Maltes.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/Bichon-Maltes.png",
@@ -171,14 +197,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Caniche (Poodle)",
+        "name": "Gabriel y Nine (Machos Caniche)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Caniche (Poodle)",
+        "name": "Bella (Hembra Caniche)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
@@ -192,6 +218,26 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Gabriel",
+        "role": "macho",
+        "tagline": "Padre caniche divertido y simpático",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-9.png"
+      },
+      {
+        "name": "Nine",
+        "role": "macho",
+        "tagline": "El más elegante Caniche",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/10-9.png"
+      },
+      {
+        "name": "Bella",
+        "role": "hembra",
+        "tagline": "La caniche responsable",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-11.png"
       }
     ]
   },
@@ -449,7 +495,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Shih Tzu",
+        "name": "Popi (Hembra Shih Tzu)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
@@ -463,6 +509,14 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Popi",
+        "role": "hembra",
+        "tagline": "La Shih Tzu más coqueta",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres2.png"
       }
     ]
   },
@@ -553,14 +607,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Mini Pinscher",
+        "name": "Bolita (Macho Mini Pinscher)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-6.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Mini Pinscher",
+        "name": "Nala (Hembra Mini Pinscher)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/4-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-4.png",
@@ -574,6 +628,20 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Bolita",
+        "role": "macho",
+        "tagline": "El más activo Mini Pinscher",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/Padres-1.png"
+      },
+      {
+        "name": "Nala",
+        "role": "hembra",
+        "tagline": "La más curiosa Mini Pinscher",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/11-9.png"
       }
     ]
   },
@@ -703,6 +771,14 @@ const BREEDS_DATA = [
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
       }
+    ],
+    "reproductores": [
+      {
+        "name": "Molly",
+        "role": "hembra",
+        "tagline": "Nuestra suave y esponjosa Labradoodle",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres1-1.png"
+      }
     ]
   },
   {
@@ -736,7 +812,7 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Golden Retriever",
+        "name": "Rocky (Macho Golden Retriever)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/1-8.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/1-8.png",
@@ -757,6 +833,14 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Rocky",
+        "role": "macho",
+        "tagline": "El Golden Retriever más amable",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres3.png"
       }
     ]
   },
@@ -788,14 +872,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Pastor Alemán",
+        "name": "Nero (Macho Pastor Alemán)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Pastor Alemán",
+        "name": "Tina (Hembra Pastor Alemán)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
@@ -809,6 +893,20 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Nero y Tina",
+        "role": "pareja",
+        "tagline": "Nuestra pareja de Pastores Alemanes",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-16.png"
+      },
+      {
+        "name": "Tina",
+        "role": "hembra",
+        "tagline": "La más leal Pastor Alemán",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/13-6.png"
       }
     ]
   },
@@ -863,7 +961,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Cane Corso",
+        "name": "India y Lagertha (Hembras Cane Corso)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/2-3.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-3.png",
@@ -877,6 +975,20 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "India",
+        "role": "hembra",
+        "tagline": "Mamá Cane Corso",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/30-2.png"
+      },
+      {
+        "name": "Lagertha",
+        "role": "hembra",
+        "tagline": "La más grande y amorosa Cane Corso",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/Padres.png"
       }
     ]
   },
@@ -916,14 +1028,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Dogo Alemán (Gran Danés)",
+        "name": "Romeo (Macho Dogo Alemán)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Dogo Alemán (Gran Danés)",
+        "name": "Iris (Hembra Dogo Alemán)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
@@ -937,6 +1049,26 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Romeo",
+        "role": "macho",
+        "tagline": "El más grande y cariñoso Dogo Alemán",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-15.png"
+      },
+      {
+        "name": "Iris",
+        "role": "hembra",
+        "tagline": "La más tragona Dogo Alemán Arlequín",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-17.png"
+      },
+      {
+        "name": "Romeo e Iris",
+        "role": "pareja",
+        "tagline": "Una de nuestras parejas",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/5-14.png"
       }
     ]
   },
@@ -975,7 +1107,7 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Pastor del Cáucaso",
+        "name": "Zeus (Macho Pastor del Cáucaso)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/1-10.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/1-10.png",
@@ -996,6 +1128,14 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Zeus",
+        "role": "macho",
+        "tagline": "Un Pastor del Cáucaso adolescente",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/20-1.png"
       }
     ]
   },
@@ -1033,14 +1173,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho American Bully Pocket",
+        "name": "Kurt Cobain (Macho American Bully Pocket)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/11-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/11-2.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra American Bully Pocket",
+        "name": "Kora (Hembra American Bully Pocket)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/16-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/16-1.png",
@@ -1054,6 +1194,32 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Kurt Cobain",
+        "role": "macho",
+        "tagline": "El campeón American Bully Pocket",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres-1.png"
+      },
+      {
+        "name": "Kurt Cobain",
+        "role": "macho",
+        "tagline": "El campeón American Bully Pocket",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/29-1.png"
+      },
+      {
+        "name": "Kurt Cobain",
+        "role": "macho",
+        "tagline": "El campeón American Bully Pocket",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/28-1.png"
+      },
+      {
+        "name": "Kora",
+        "role": "hembra",
+        "tagline": "Nuestra robusta American Bully Pocket",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/07/Padres.png"
       }
     ]
   }

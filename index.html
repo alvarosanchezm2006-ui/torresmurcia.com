@@ -942,10 +942,10 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
               ${reps.map(r => {
                 const imgUrl = r.image ? (r.image.startsWith('http') ? r.image : r.image) : '';
-                const roleLabel = r.role === 'macho' ? '♂ Macho' : '♀ Hembra';
+                const roleLabel = r.role === 'macho' ? '♂ Macho' : (r.role === 'pareja' ? '♂♀ Pareja' : '♀ Hembra');
                 const roleBadge = r.role === 'macho'
                   ? 'bg-blue-50 text-blue-800 border-blue-200/60'
-                  : 'bg-rose-50 text-rose-700 border-rose-200/60';
+                  : (r.role === 'pareja' ? 'bg-amber-50 text-amber-800 border-amber-200/60' : 'bg-rose-50 text-rose-700 border-rose-200/60');
                 return `
                 <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs flex flex-col hover:shadow-md transition-shadow">
                   ${imgUrl ? `
@@ -959,7 +959,7 @@
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${roleBadge}">${roleLabel}</span>
                     </div>
                     <span class="text-xs text-amber-700 font-semibold italic">${r.tagline || ''}</span>
-                    <span class="text-[11px] text-stone-500 mt-1">Bichón Maltés · Torres Murcia</span>
+                    <span class="text-[11px] text-stone-500 mt-1">${selectedBreed.name} · Torres Murcia</span>
                   </div>
                 </div>`;
               }).join('')}
