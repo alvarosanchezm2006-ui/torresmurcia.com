@@ -204,7 +204,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Bella (Hembra Caniche)",
+        "name": "Bella y Molly (Hembras Caniche)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
@@ -238,6 +238,24 @@ const BREEDS_DATA = [
         "role": "hembra",
         "tagline": "La caniche responsable",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-11.png"
+      },
+      {
+        "name": "Molly",
+        "role": "hembra",
+        "tagline": "Mamá caniche educada y obediente",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres.png"
+      },
+      {
+        "name": "Bella",
+        "role": "hembra",
+        "tagline": "La Caniche Toy con más rulos",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/25-1.png"
+      },
+      {
+        "name": "Gabriel",
+        "role": "macho",
+        "tagline": "El angelito de la manada",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-8.png"
       }
     ]
   },
@@ -989,6 +1007,12 @@ const BREEDS_DATA = [
         "role": "hembra",
         "tagline": "La más grande y amorosa Cane Corso",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/Padres.png"
+      },
+      {
+        "name": "India",
+        "role": "hembra",
+        "tagline": "La mejor madre cane corso",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/Padres.png"
       }
     ]
   },
