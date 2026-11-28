@@ -45,7 +45,12 @@ function resolveAssetUrl(u) {
   function getStore(key, fallback) {
     try {
       const v = localStorage.getItem(key);
-      if (v) return JSON.parse(v);
+      if (v) {
+        const parsed = JSON.parse(v);
+        if (!(Array.isArray(parsed) && parsed.length === 0 && Array.isArray(fallback) && fallback.length > 0)) {
+          return parsed;
+        }
+      }
     } catch (e) {}
     localStorage.setItem(key, JSON.stringify(fallback));
     return fallback;
