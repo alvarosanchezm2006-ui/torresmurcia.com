@@ -40,14 +40,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Yorkshire Toy Torres Murcia",
+        "name": "Macho Yorkshire Toy",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/2-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-4.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Yorkshire Toy Torres Murcia",
+        "name": "Hembra Yorkshire Toy",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/18.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/18.png",
@@ -94,14 +94,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Bichón Maltés Torres Murcia",
+        "name": "Macho Bichón Maltés",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Bichón Maltés Torres Murcia",
+        "name": "Hembra Bichón Maltés",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/Bichon-Maltes.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/Bichon-Maltes.png",
@@ -151,14 +151,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Caniche (Poodle) Torres Murcia",
+        "name": "Macho Caniche (Poodle)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Caniche (Poodle) Torres Murcia",
+        "name": "Hembra Caniche (Poodle)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/03/2-2.png",
@@ -204,14 +204,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Lulú de Pomerania Torres Murcia",
+        "name": "Macho Lulú de Pomerania",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/03/1-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/03/1-1.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Lulú de Pomerania Torres Murcia",
+        "name": "Hembra Lulú de Pomerania",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/03/12.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/12.png",
@@ -261,14 +261,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Caniche Toy (Semental Torres Murcia)",
+        "name": "Macho Caniche Toy",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/19.png",
         "notes": "Macho Caniche Toy seleccionado por su manto rizado hipoalergénico y carácter afable."
       },
       "mother": {
-        "name": "Bichón Maltés (Madre Torres Murcia)",
+        "name": "Hembra Bichón Maltés",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-7.png",
@@ -315,14 +315,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Bichón Maltés (Semental Torres Murcia)",
+        "name": "Macho Bichón Maltés",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-5.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
-        "name": "Yorkshire Toy (Madre Torres Murcia)",
+        "name": "Hembra Yorkshire Toy",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/23.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/24.png",
@@ -370,14 +370,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Bichón Maltés (Semental Torres Murcia)",
+        "name": "Macho Bichón Maltés",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/5-4.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
-        "name": "Shih Tzu (Madre Torres Murcia)",
+        "name": "Hembra Shih Tzu",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-11.png",
@@ -422,14 +422,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Shih Tzu Torres Murcia",
+        "name": "Macho Shih Tzu",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Shih Tzu Torres Murcia",
+        "name": "Hembra Shih Tzu",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-13.png",
@@ -478,14 +478,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Teckel Kaninchen Torres Murcia",
+        "name": "Macho Teckel Kaninchen",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/03/14.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/14.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Teckel Kaninchen Torres Murcia",
+        "name": "Hembra Teckel Kaninchen",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
@@ -533,14 +533,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Mini Pinscher Torres Murcia",
+        "name": "Macho Mini Pinscher",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-6.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Mini Pinscher Torres Murcia",
+        "name": "Hembra Mini Pinscher",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/4-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/4-4.png",
@@ -588,14 +588,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Perro de Aguas Español Torres Murcia",
+        "name": "Macho Perro de Aguas Español",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/13.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/13.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Perro de Aguas Español Torres Murcia",
+        "name": "Hembra Perro de Aguas Español",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-6.png",
@@ -661,14 +661,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Caniche (Semental Torres Murcia)",
+        "name": "Macho Caniche",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/24.png",
         "notes": "Caniche seleccionado por manto y carácter."
       },
       "mother": {
-        "name": "Labradoodle (Madre Torres Murcia)",
+        "name": "Hembra Labrador",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
@@ -716,14 +716,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Golden Retriever Torres Murcia",
+        "name": "Macho Golden Retriever",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/1-8.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/1-8.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Golden Retriever Torres Murcia",
+        "name": "Hembra Golden Retriever",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/9.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/9.png",
@@ -768,14 +768,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Pastor Alemán Torres Murcia",
+        "name": "Macho Pastor Alemán",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/8-2.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Pastor Alemán Torres Murcia",
+        "name": "Hembra Pastor Alemán",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-14.png",
@@ -836,14 +836,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Cane Corso Torres Murcia",
+        "name": "Macho Cane Corso",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/22.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/22.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Cane Corso Torres Murcia",
+        "name": "Hembra Cane Corso",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/2-3.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-3.png",
@@ -896,14 +896,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Dogo Alemán (Gran Danés) Torres Murcia",
+        "name": "Macho Dogo Alemán (Gran Danés)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-11.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Dogo Alemán (Gran Danés) Torres Murcia",
+        "name": "Hembra Dogo Alemán (Gran Danés)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-12.png",
@@ -955,14 +955,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental Pastor del Cáucaso Torres Murcia",
+        "name": "Macho Pastor del Cáucaso",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/1-10.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/1-10.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Pastor del Cáucaso Torres Murcia",
+        "name": "Hembra Pastor del Cáucaso",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/14-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/14-1.png",
@@ -1013,14 +1013,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Semental American Bully Pocket Torres Murcia",
+        "name": "Macho American Bully Pocket",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/11-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/11-2.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra American Bully Pocket Torres Murcia",
+        "name": "Hembra American Bully Pocket",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/16-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/16-1.png",
