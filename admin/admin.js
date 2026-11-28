@@ -19,9 +19,9 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
-      if (localStorage.getItem('tm_cms_data_version') !== '20261128l') {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261128m') {
         localStorage.removeItem('tm_cms_breeds');
-        localStorage.setItem('tm_cms_data_version', '20261128l');
+        localStorage.setItem('tm_cms_data_version', '20261128m');
       }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {

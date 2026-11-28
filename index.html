@@ -192,6 +192,7 @@
         >
           <span class="block text-xs sm:text-sm font-extrabold tracking-tight text-stone-950">Haz click AQUÍ</span>
           <span class="block text-base sm:text-lg font-black tracking-wide uppercase text-stone-950 mt-0.5">NUEVO HOGAR</span>
+          <span class="block text-[11px] sm:text-xs font-bold text-stone-600 mt-0.5">(entregas)</span>
         </a>
         <svg class="w-8 h-6 text-[#6b1d2f] hidden sm:block shrink-0 rotate-180" viewBox="0 0 36 24" fill="currentColor" aria-hidden="true">
           <path d="M2 14.5C1.2 14.5.5 13.8.5 13s.7-1.5 1.5-1.5h22.5l-4.2-4.8c-.6-.6-.5-1.6.1-2.1.6-.5 1.6-.5 2.1.1l7.4 8.3c.5.6.5 1.5 0 2l-7.4 8.3c-.6.6-1.5.7-2.1.1-.6-.6-.7-1.5-.1-2.1l4.2-4.8H2z"/>
@@ -518,12 +519,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261128l"></script>
+  <script src="data.js?v=20261128m"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261128l') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261128m') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261128l');
+      localStorage.setItem('tm_cms_data_version', '20261128m');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
