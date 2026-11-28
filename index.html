@@ -930,6 +930,43 @@
       if (tab === 'parents') {
         const f = selectedBreed.parents.father;
         const m = selectedBreed.parents.mother;
+        const reps = selectedBreed.reproductores || [];
+
+        // If breed has named reproductores list, show them in a grid
+        const repsHtml = reps.length > 0 ? `
+          <div class="mt-6">
+            <div class="flex items-center gap-2 mb-4">
+              <span class="text-base">🐾</span>
+              <h4 class="text-sm font-bold text-stone-900">Reproductores del Criadero</h4>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              ${reps.map(r => {
+                const imgUrl = r.image ? (r.image.startsWith('http') ? r.image : r.image) : '';
+                const roleLabel = r.role === 'macho' ? '♂ Macho' : '♀ Hembra';
+                const roleBadge = r.role === 'macho'
+                  ? 'bg-blue-50 text-blue-800 border-blue-200/60'
+                  : 'bg-rose-50 text-rose-700 border-rose-200/60';
+                return `
+                <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs flex flex-col hover:shadow-md transition-shadow">
+                  ${imgUrl ? `
+                    <div class="h-52 bg-stone-50 overflow-hidden flex items-center justify-center p-2">
+                      <img src="${imgUrl}" alt="${r.name}" class="max-w-full max-h-full object-contain drop-shadow-xs" onerror="this.parentElement.innerHTML='<div class=\'text-3xl text-center p-6\'>🐾</div>'">
+                    </div>
+                  ` : `<div class="h-24 bg-amber-50 flex items-center justify-center text-3xl">🐾</div>`}
+                  <div class="p-3 flex flex-col gap-1 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-sm font-black text-stone-900">${r.name}</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${roleBadge}">${roleLabel}</span>
+                    </div>
+                    <span class="text-xs text-amber-700 font-semibold italic">${r.tagline || ''}</span>
+                    <span class="text-[11px] text-stone-500 mt-1">Bichón Maltés · Torres Murcia</span>
+                  </div>
+                </div>`;
+              }).join('')}
+            </div>
+          </div>
+        ` : '';
+
         body.innerHTML = `
           <div class="mb-4">
             <h4 class="text-sm font-bold text-stone-900 mb-1">Padres Reproductores Certificados</h4>
@@ -939,6 +976,7 @@
             ${renderParentCard(f, 'Padre Reproductor')}
             ${renderParentCard(m, 'Madre Reproductora')}
           </div>
+          ${repsHtml}
         `;
       } else if (tab === 'info') {
         body.innerHTML = `

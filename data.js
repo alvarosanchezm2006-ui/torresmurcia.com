@@ -116,6 +116,26 @@ const BREEDS_DATA = [
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
       }
+    ],
+    "reproductores": [
+      {
+        "name": "Tambor",
+        "role": "macho",
+        "tagline": "El más pequeño y saltarín",
+        "image": "img/tambor.jpg"
+      },
+      {
+        "name": "Bimba",
+        "role": "hembra",
+        "tagline": "La más mimada",
+        "image": "img/bimba.jpg"
+      },
+      {
+        "name": "Nube",
+        "role": "hembra",
+        "tagline": "La más dulce",
+        "image": "img/nube.png"
+      }
     ]
   },
   {
