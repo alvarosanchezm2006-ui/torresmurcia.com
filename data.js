@@ -244,18 +244,6 @@ const BREEDS_DATA = [
         "role": "hembra",
         "tagline": "Mamá caniche educada y obediente",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres.png"
-      },
-      {
-        "name": "Bella",
-        "role": "hembra",
-        "tagline": "La Caniche Toy con más rulos",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/25-1.png"
-      },
-      {
-        "name": "Gabriel",
-        "role": "macho",
-        "tagline": "El angelito de la manada",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-8.png"
       }
     ]
   },
@@ -1124,20 +1112,14 @@ const BREEDS_DATA = [
       {
         "name": "India",
         "role": "hembra",
-        "tagline": "Mamá Cane Corso",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/30-2.png"
+        "tagline": "La mejor madre cane corso",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/Padres.png"
       },
       {
         "name": "Lagertha",
         "role": "hembra",
         "tagline": "La más grande y amorosa Cane Corso",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/Padres.png"
-      },
-      {
-        "name": "India",
-        "role": "hembra",
-        "tagline": "La mejor madre cane corso",
-        "image": "https://torresmurcia.com/wp-content/uploads/2025/11/Padres.png"
       }
     ]
   },
@@ -1350,19 +1332,7 @@ const BREEDS_DATA = [
         "name": "Kurt Cobain",
         "role": "macho",
         "tagline": "El campeón American Bully Pocket",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres-1.png"
-      },
-      {
-        "name": "Kurt Cobain",
-        "role": "macho",
-        "tagline": "El campeón American Bully Pocket",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/29-1.png"
-      },
-      {
-        "name": "Kurt Cobain",
-        "role": "macho",
-        "tagline": "El campeón American Bully Pocket",
-        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/28-1.png"
       },
       {
         "name": "Kora",
