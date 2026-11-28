@@ -40,7 +40,7 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Yorkshire Toy",
+        "name": "Macho Yorkshire Toy (Pendiente de foto)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/2-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-4.png",
@@ -288,14 +288,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Lulú de Pomerania",
+        "name": "Pendiente de confirmar",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/03/1-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/03/1-1.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Lulú de Pomerania",
+        "name": "Pendiente de confirmar",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/03/12.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/12.png",
@@ -345,14 +345,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Caniche Toy",
+        "name": "Gabriel, Nine o Tambor (Caniche / Bichón)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/2-8.png",
         "notes": "Macho Caniche Toy seleccionado por su manto rizado hipoalergénico y carácter afable."
       },
       "mother": {
-        "name": "Hembra Bichón Maltés",
+        "name": "Bella, Molly, Bimba o Nube (Caniche / Bichón)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-4.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/3-9.png",
@@ -366,6 +366,57 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Gabriel",
+        "role": "macho",
+        "breed": "Caniche",
+        "tagline": "Padre caniche divertido y simpático",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-9.png"
+      },
+      {
+        "name": "Nine",
+        "role": "macho",
+        "breed": "Caniche",
+        "tagline": "El más elegante Caniche",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/10-9.png"
+      },
+      {
+        "name": "Bella",
+        "role": "hembra",
+        "breed": "Caniche",
+        "tagline": "La caniche responsable",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/2-11.png"
+      },
+      {
+        "name": "Molly",
+        "role": "hembra",
+        "breed": "Caniche",
+        "tagline": "Mamá caniche educada y obediente",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres.png"
+      },
+      {
+        "name": "Tambor",
+        "role": "macho",
+        "breed": "Bichón Maltés",
+        "tagline": "El más pequeño y saltarín",
+        "image": "img/tambor.jpg"
+      },
+      {
+        "name": "Bimba",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más mimada",
+        "image": "img/bimba.jpg"
+      },
+      {
+        "name": "Nube",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más dulce",
+        "image": "img/nube.png"
       }
     ]
   },
@@ -399,14 +450,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Bichón Maltés",
+        "name": "Tambor (Macho Bichón Maltés)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/18.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
-        "name": "Hembra Yorkshire Toy",
+        "name": "Tana, Mar, Sol, Bimba o Nube (Yorkshire / Bichón)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/23.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-10.png",
@@ -420,6 +471,50 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Tambor",
+        "role": "macho",
+        "breed": "Bichón Maltés",
+        "tagline": "El más pequeño y saltarín",
+        "image": "img/tambor.jpg"
+      },
+      {
+        "name": "Bimba",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más mimada",
+        "image": "img/bimba.jpg"
+      },
+      {
+        "name": "Nube",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más dulce",
+        "image": "img/nube.png"
+      },
+      {
+        "name": "Tana",
+        "role": "hembra",
+        "breed": "Yorkshire Toy",
+        "tagline": "La yorkshire más maternal",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/09/Padres.png"
+      },
+      {
+        "name": "Mar",
+        "role": "hembra",
+        "breed": "Yorkshire Toy",
+        "tagline": "La Yorkshire más tranquila y dormilona",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/26.png"
+      },
+      {
+        "name": "Sol",
+        "role": "hembra",
+        "breed": "Yorkshire Toy",
+        "tagline": "La más coqueta Yorkshire Toy",
+        "image": "https://torresmurcia.com/wp-content/uploads/2025/01/12-8.png"
       }
     ]
   },
@@ -454,14 +549,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Bichón Maltés",
+        "name": "Tambor (Macho Bichón Maltés)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-6.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-2.png",
         "notes": "Semental Bichón Maltés seleccionado."
       },
       "mother": {
-        "name": "Hembra Shih Tzu",
+        "name": "Popi, Bimba o Nube (Shih Tzu / Bichón)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-11.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/01/9.png",
@@ -475,6 +570,36 @@ const BREEDS_DATA = [
         "age": "2 a 3 meses",
         "status": "Disponible",
         "readyDate": "Entrega inmediata o reserva"
+      }
+    ],
+    "reproductores": [
+      {
+        "name": "Tambor",
+        "role": "macho",
+        "breed": "Bichón Maltés",
+        "tagline": "El más pequeño y saltarín",
+        "image": "img/tambor.jpg"
+      },
+      {
+        "name": "Bimba",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más mimada",
+        "image": "img/bimba.jpg"
+      },
+      {
+        "name": "Nube",
+        "role": "hembra",
+        "breed": "Bichón Maltés",
+        "tagline": "La más dulce",
+        "image": "img/nube.png"
+      },
+      {
+        "name": "Popi",
+        "role": "hembra",
+        "breed": "Shih Tzu",
+        "tagline": "La Shih Tzu más coqueta",
+        "image": "https://torresmurcia.com/wp-content/uploads/2026/03/Padres2.png"
       }
     ]
   },
@@ -506,7 +631,7 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Shih Tzu",
+        "name": "Macho Shih Tzu (Pendiente de foto)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/2-12.png",
@@ -570,14 +695,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Teckel Kaninchen",
+        "name": "Pendiente de confirmar",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/03/14.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/14.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Teckel Kaninchen",
+        "name": "Pendiente de confirmar",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
         "image": "http://torresmurcia.com/wp-content/uploads/2025/01/1-12.png",
@@ -694,14 +819,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Perro de Aguas Español",
+        "name": "Pendiente de confirmar",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/13.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/13.png",
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Perro de Aguas Español",
+        "name": "Pendiente de confirmar",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/01/1-6.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/01/1-6.png",
@@ -767,14 +892,14 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Caniche",
+        "name": "Macho (Pendiente de foto)",
         "title": "Padre Reproductor Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/Caniche1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
         "notes": "Caniche seleccionado por manto y carácter."
       },
       "mother": {
-        "name": "Hembra Labrador",
+        "name": "Molly (Hembra Labradoodle)",
         "title": "Madre Reproductora Oficial",
         "photo": "https://torresmurcia.com/wp-content/uploads/2026/09/1-2.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2026/03/21-1.png",
@@ -837,7 +962,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Golden Retriever",
+        "name": "Hembra Golden Retriever (Pendiente de foto)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/9.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/9.png",
@@ -972,7 +1097,7 @@ const BREEDS_DATA = [
     ],
     "parents": {
       "father": {
-        "name": "Macho Cane Corso",
+        "name": "Macho Cane Corso (Pendiente de foto)",
         "title": "Padre Reproductor Certificado",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/05/22.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/05/22.png",
@@ -1138,7 +1263,7 @@ const BREEDS_DATA = [
         "notes": "Macho reproductor seleccionado por morfología y salud genética certificada."
       },
       "mother": {
-        "name": "Hembra Pastor del Cáucaso",
+        "name": "Hembra Pastor del Cáucaso (Pendiente de foto)",
         "title": "Madre Reproductora Certificada",
         "photo": "https://torresmurcia.com/wp-content/uploads/2025/11/14-1.png",
         "image": "https://torresmurcia.com/wp-content/uploads/2025/11/14-1.png",

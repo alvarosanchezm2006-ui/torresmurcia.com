@@ -555,12 +555,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261128c"></script>
+  <script src="data.js?v=20261128d"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261128c') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261128d') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261128c');
+      localStorage.setItem('tm_cms_data_version', '20261128d');
     }
     if (typeof BREEDS_DATA === 'undefined') {
       window.BREEDS_DATA = [];
@@ -932,14 +932,12 @@
       if (!selectedBreed) return;
 
       if (tab === 'parents') {
-        const f = selectedBreed.parents.father;
-        const m = selectedBreed.parents.mother;
         const reps = selectedBreed.reproductores || [];
         const hasMaleRep = reps.some(r => r.role === 'macho' || r.role === 'pareja');
         const hasFemaleRep = reps.some(r => r.role === 'hembra' || r.role === 'pareja');
 
         const repsHtml = reps.length > 0 ? `
-          <div class="mb-6">
+          <div class="mb-4">
             <div class="flex items-center justify-between gap-2 mb-3">
               <div class="flex items-center gap-2">
                 <span class="text-base">🐾</span>
@@ -967,7 +965,7 @@
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${roleBadge}">${roleLabel}</span>
                     </div>
                     <span class="text-xs text-amber-700 font-semibold italic">${r.tagline || ''}</span>
-                    <span class="text-[11px] text-stone-500 mt-1">${selectedBreed.name} · Torres Murcia</span>
+                    <span class="text-[11px] text-stone-500 mt-1">${r.breed || selectedBreed.name} · Torres Murcia</span>
                   </div>
                 </div>`;
               }).join('')}
@@ -975,17 +973,37 @@
           </div>
         ` : '';
 
-        const extraParentsCards = [];
-        if (!hasMaleRep && f) extraParentsCards.push(renderParentCard(f, 'Padre Reproductor'));
-        if (!hasFemaleRep && m) extraParentsCards.push(renderParentCard(m, 'Madre Reproductora'));
-
-        const genericParentsHtml = extraParentsCards.length > 0 ? `
-          <div class="${reps.length > 0 ? 'mt-4 pt-4 border-t border-stone-200/80' : ''}">
-            <div class="grid grid-cols-1 ${extraParentsCards.length > 1 ? 'md:grid-cols-2' : ''} gap-5">
-              ${extraParentsCards.join('')}
+        let pendingNoticeHtml = '';
+        if (reps.length === 0) {
+          pendingNoticeHtml = `
+            <div class="bg-amber-50/70 border border-amber-200/80 rounded-2xl p-6 text-center space-y-3">
+              <div class="text-3xl">🐾</div>
+              <h5 class="text-sm font-black text-stone-900">Padres de ${selectedBreed.name} pendientes de incorporar</h5>
+              <p class="text-xs text-stone-600 max-w-md mx-auto leading-relaxed">
+                Actualmente estamos completando las fichas individuales de los progenitores de esta raza con sus fotografías oficiales del criadero.
+              </p>
+              <a
+                href="https://wa.me/34613633421?text=${encodeURIComponent('Hola Torres Murcia, me gustaría ver fotos y vídeos de los padres de ' + selectedBreed.name)}"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition">
+                <span>💬 Solicitar fotos de los padres por WhatsApp</span>
+              </a>
             </div>
-          </div>
-        ` : '';
+          `;
+        } else if (!hasMaleRep || !hasFemaleRep) {
+          const missingSex = !hasMaleRep ? 'del padre (macho)' : 'de la madre (hembra)';
+          pendingNoticeHtml = `
+            <div class="bg-stone-50 border border-stone-200/80 rounded-xl p-3 text-xs text-stone-600 flex items-center justify-between gap-3 flex-wrap">
+              <span>ℹ️ Ficha ${missingSex} de ${selectedBreed.name} pendiente de añadir fotografía oficial.</span>
+              <a
+                href="https://wa.me/34613633421?text=${encodeURIComponent('Hola Torres Murcia, me gustaría consultar por los padres de ' + selectedBreed.name)}"
+                target="_blank"
+                rel="noopener"
+                class="text-emerald-700 font-bold hover:underline">Consultar por WhatsApp →</a>
+            </div>
+          `;
+        }
 
         body.innerHTML = `
           <div class="mb-4">
@@ -993,7 +1011,7 @@
             <p class="text-xs text-stone-500">Garantía de pureza, morfología y ausencia de taras hereditarias en cada cachorro.</p>
           </div>
           ${repsHtml}
-          ${genericParentsHtml}
+          ${pendingNoticeHtml}
         `;
       } else if (tab === 'info') {
         body.innerHTML = `
