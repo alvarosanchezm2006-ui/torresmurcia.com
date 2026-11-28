@@ -19,6 +19,10 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261128b') {
+        localStorage.removeItem('tm_cms_breeds');
+        localStorage.setItem('tm_cms_data_version', '20261128b');
+      }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {
         const parsed = JSON.parse(saved);

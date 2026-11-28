@@ -555,9 +555,13 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js"></script>
+  <script src="data.js?v=20261128b"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
+    if (localStorage.getItem('tm_cms_data_version') !== '20261128b') {
+      localStorage.removeItem('tm_cms_breeds');
+      localStorage.setItem('tm_cms_data_version', '20261128b');
+    }
     if (typeof BREEDS_DATA === 'undefined') {
       window.BREEDS_DATA = [];
     }
@@ -931,15 +935,19 @@
         const f = selectedBreed.parents.father;
         const m = selectedBreed.parents.mother;
         const reps = selectedBreed.reproductores || [];
+        const hasMaleRep = reps.some(r => r.role === 'macho' || r.role === 'pareja');
+        const hasFemaleRep = reps.some(r => r.role === 'hembra' || r.role === 'pareja');
 
-        // If breed has named reproductores list, show them in a grid
         const repsHtml = reps.length > 0 ? `
-          <div class="mt-6">
-            <div class="flex items-center gap-2 mb-4">
-              <span class="text-base">🐾</span>
-              <h4 class="text-sm font-bold text-stone-900">Reproductores del Criadero</h4>
+          <div class="mb-6">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-base">🐾</span>
+                <h4 class="text-sm font-bold text-stone-900">Nuestros Reproductores de ${selectedBreed.name}</h4>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">${reps.length} ${reps.length === 1 ? 'ejemplar' : 'ejemplares'}</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 ${reps.length >= 3 ? 'md:grid-cols-3' : ''} gap-4">
               ${reps.map(r => {
                 const imgUrl = r.image ? (r.image.startsWith('http') ? r.image : r.image) : '';
                 const roleLabel = r.role === 'macho' ? '♂ Macho' : (r.role === 'pareja' ? '♂♀ Pareja' : '♀ Hembra');
@@ -949,11 +957,11 @@
                 return `
                 <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs flex flex-col hover:shadow-md transition-shadow">
                   ${imgUrl ? `
-                    <div class="h-52 bg-stone-50 overflow-hidden flex items-center justify-center p-2">
+                    <div class="h-64 bg-stone-50 overflow-hidden flex items-center justify-center p-2">
                       <img src="${imgUrl}" alt="${r.name}" class="max-w-full max-h-full object-contain drop-shadow-xs" onerror="this.parentElement.innerHTML='<div class=\'text-3xl text-center p-6\'>🐾</div>'">
                     </div>
                   ` : `<div class="h-24 bg-amber-50 flex items-center justify-center text-3xl">🐾</div>`}
-                  <div class="p-3 flex flex-col gap-1 flex-1">
+                  <div class="p-3.5 flex flex-col gap-1 flex-1">
                     <div class="flex items-center justify-between gap-2">
                       <span class="text-sm font-black text-stone-900">${r.name}</span>
                       <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${roleBadge}">${roleLabel}</span>
@@ -967,16 +975,25 @@
           </div>
         ` : '';
 
+        const extraParentsCards = [];
+        if (!hasMaleRep && f) extraParentsCards.push(renderParentCard(f, 'Padre Reproductor'));
+        if (!hasFemaleRep && m) extraParentsCards.push(renderParentCard(m, 'Madre Reproductora'));
+
+        const genericParentsHtml = extraParentsCards.length > 0 ? `
+          <div class="${reps.length > 0 ? 'mt-4 pt-4 border-t border-stone-200/80' : ''}">
+            <div class="grid grid-cols-1 ${extraParentsCards.length > 1 ? 'md:grid-cols-2' : ''} gap-5">
+              ${extraParentsCards.join('')}
+            </div>
+          </div>
+        ` : '';
+
         body.innerHTML = `
           <div class="mb-4">
             <h4 class="text-sm font-bold text-stone-900 mb-1">Padres Reproductores Certificados</h4>
-            <p class="text-xs text-stone-500">Garantia de pureza, morfologia y ausencia de taras hereditarias en cada cachorro.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            ${renderParentCard(f, 'Padre Reproductor')}
-            ${renderParentCard(m, 'Madre Reproductora')}
+            <p class="text-xs text-stone-500">Garantía de pureza, morfología y ausencia de taras hereditarias en cada cachorro.</p>
           </div>
           ${repsHtml}
+          ${genericParentsHtml}
         `;
       } else if (tab === 'info') {
         body.innerHTML = `
