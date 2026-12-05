@@ -539,12 +539,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261205a"></script>
+  <script src="data.js?v=20261205b"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261205a') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261205b') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261205a');
+      localStorage.setItem('tm_cms_data_version', '20261205b');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
@@ -582,12 +582,10 @@
         } catch (e) {}
       }
 
-      if (new URLSearchParams(window.location.search).get('edit') === '1') {
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.get('edit') === '1') {
         editModeActive = true;
-        const bar = document.createElement('div');
-        bar.className = 'fixed top-0 left-0 right-0 z-50 bg-stone-900 text-amber-300 text-xs font-bold px-4 py-2 flex items-center justify-between shadow-lg';
-        bar.innerHTML = '<span>✏️ Modo Edición Visual Activo — Edita tus razas o vuelve al CMS</span><a href="./admin/index.html" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1 rounded-lg">← Volver al Panel CMS</a>';
-        document.body.prepend(bar);
+        enableInlineLiveEditing(urlParams.get('embed') === '1');
       }
 
       const isLocalBackend = ['localhost', '127.0.0.1'].includes(window.location.hostname);
@@ -672,8 +670,138 @@
       applyFilters();
     }
 
+    function enableInlineLiveEditing(isEmbedded) {
+      const style = document.createElement('style');
+      style.textContent = `
+        [data-cms-editable] {
+          outline: 2px dashed rgba(217, 119, 6, 0.45);
+          outline-offset: 4px;
+          border-radius: 8px;
+          transition: outline-color 0.15s, background-color 0.15s;
+          cursor: text;
+        }
+        [data-cms-editable]:hover, [data-cms-editable]:focus {
+          outline: 2px solid #d97706;
+          background-color: rgba(254, 243, 199, 0.35);
+        }
+      `;
+      document.head.appendChild(style);
+
+      const targets = [
+        '#sec-announcement_bar .announcement-text',
+        '#sec-announcement_bar .announcement-schedule',
+        '#sec-hero .hero-badge',
+        '#sec-hero .hero-title',
+        '#sec-hero .hero-highlight',
+        '#sec-hero .hero-desc',
+        '#sec-breeds_catalog .catalog-badge',
+        '#sec-breeds_catalog .catalog-title',
+        '#sec-breeds_catalog .catalog-desc',
+        '#acerca-de h2',
+        '#acerca-de p',
+        '#garantia .guarantee-badge',
+        '#garantia .guarantee-title',
+        '#garantia .guarantee-desc',
+        '#contacto span.text-amber-700',
+        '#contacto h2',
+        '#contacto p'
+      ];
+      targets.forEach(sel => {
+        const el = document.querySelector(sel);
+        if (el) {
+          el.setAttribute('contenteditable', 'true');
+          el.setAttribute('data-cms-editable', '1');
+          el.setAttribute('title', 'Haz clic para editar este texto directamente');
+        }
+      });
+
+      if (!isEmbedded) {
+        const bar = document.createElement('div');
+        bar.className = 'fixed top-0 left-0 right-0 z-50 bg-stone-900 text-amber-300 text-xs font-bold px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-lg';
+        bar.innerHTML = `
+          <span>✏️ Modo Edición Visual en Vivo — Haz clic en cualquier texto para editarlo</span>
+          <div class="flex items-center gap-2">
+            <button onclick="saveStandaloneLiveEdits()" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3.5 py-1.5 rounded-lg transition">💾 Guardar Cambios</button>
+            <a href="./admin/index.html" class="bg-amber-600 hover:bg-amber-500 text-white px-3.5 py-1.5 rounded-lg transition">← Volver al Panel CMS</a>
+          </div>
+        `;
+        document.body.prepend(bar);
+      }
+
+      if (typeof applyFilters === 'function') applyFilters();
+    }
+
+    window.collectLiveEdits = function() {
+      const txt = (sel) => {
+        const el = document.querySelector(sel);
+        return el ? el.textContent.trim() : '';
+      };
+      return {
+        announcement_bar: {
+          text: txt('#sec-announcement_bar .announcement-text'),
+          schedule: txt('#sec-announcement_bar .announcement-schedule')
+        },
+        hero: {
+          badge: txt('#sec-hero .hero-badge'),
+          title: txt('#sec-hero .hero-title'),
+          title_highlight: txt('#sec-hero .hero-highlight'),
+          description: txt('#sec-hero .hero-desc')
+        },
+        breeds_catalog: {
+          badge: txt('#sec-breeds_catalog .catalog-badge'),
+          title: txt('#sec-breeds_catalog .catalog-title'),
+          description: txt('#sec-breeds_catalog .catalog-desc')
+        },
+        about_us: {
+          title: txt('#acerca-de h2'),
+          description: txt('#acerca-de p')
+        },
+        ethics_guarantee: {
+          badge: txt('#garantia .guarantee-badge'),
+          title: txt('#garantia .guarantee-title'),
+          description: txt('#garantia .guarantee-desc')
+        },
+        contacto: {
+          badge: txt('#contacto span.text-amber-700'),
+          title: txt('#contacto h2'),
+          description: txt('#contacto p')
+        }
+      };
+    };
+
+    async function saveStandaloneLiveEdits() {
+      const edits = window.collectLiveEdits();
+      const isLocal = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+      if (isLocal) {
+        let okCount = 0;
+        for (const [secId, dataObj] of Object.entries(edits)) {
+          try {
+            const res = await fetch('/api/admin/sections/' + secId, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ data: dataObj })
+            });
+            if (res.ok) okCount++;
+          } catch (e) {}
+        }
+        alert(okCount > 0 ? '✅ Cambios guardados en la base de datos del CMS.' : '⚠️ Inicia sesión en /admin/ primero para guardar en el servidor.');
+      } else {
+        const stored = JSON.parse(localStorage.getItem('tm_cms_sections') || '[]');
+        Object.entries(edits).forEach(([secId, dataObj]) => {
+          const item = stored.find(s => s.id === secId);
+          if (item) item.data = { ...(item.data || {}), ...dataObj };
+        });
+        localStorage.setItem('tm_cms_sections', JSON.stringify(stored));
+        alert('✅ Cambios guardados en este navegador.');
+      }
+    }
+
     function openAdminEditor(id, event) {
       if (event) event.stopPropagation();
+      if (window.parent && window.parent !== window && window.parent.CMS && typeof window.parent.CMS.openBreedEditor === 'function') {
+        window.parent.CMS.openBreedEditor(id);
+        return;
+      }
       const b = window.ACTIVE_BREEDS.find(item => item.id === id);
       if (!b) return;
 
@@ -760,6 +888,11 @@
                   ${categoryLabels[b.category] || b.category}
                 </span>
               </div>
+              ${editModeActive ? `
+                <button onclick="openAdminEditor('${b.id}', event)" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-600 hover:bg-amber-700 text-white shadow-md transition">
+                  ✏️ Editar
+                </button>
+              ` : ''}
               <div class="absolute bottom-2.5 right-3">
                 <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-stone-900/80 text-white backdrop-blur-xs">
                   ${sizeShort}

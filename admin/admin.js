@@ -19,10 +19,10 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
-      if (localStorage.getItem('tm_cms_data_version') !== '20261205a') {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261205b') {
         localStorage.removeItem('tm_cms_breeds');
         localStorage.removeItem('tm_cms_sections');
-        localStorage.setItem('tm_cms_data_version', '20261205a');
+        localStorage.setItem('tm_cms_data_version', '20261205b');
       }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {
@@ -320,7 +320,7 @@ const CMS = {
   sections: [],
   pages: [],
   currentPageSlug: 'acerca-de',
-  sectionsMode: 'gutenberg',
+  sectionsMode: 'liveweb',
   media: [],
   settings: {},
   activeBreedId: null,
@@ -823,6 +823,7 @@ const CMS = {
         this.markUnpublished();
         await this.loadBreeds();
         this.renderBreedsList();
+        this.reloadLiveWebPreview();
       } else {
         alert(data.error || 'Error al guardar raza');
       }
@@ -1669,22 +1670,76 @@ const CMS = {
 
   setSectionsViewMode(mode) {
     this.sectionsMode = mode;
+    const lView = document.getElementById('sections-liveweb-view');
     const gView = document.getElementById('sections-gutenberg-view');
     const cView = document.getElementById('sections-list-container');
+    const btnL = document.getElementById('btn-sec-mode-liveweb');
     const btnG = document.getElementById('btn-sec-mode-gutenberg');
     const btnC = document.getElementById('btn-sec-mode-cards');
 
-    if (mode === 'gutenberg') {
+    const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-xs transition';
+    const inactiveCls = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition';
+
+    lView?.classList.add('hidden');
+    gView?.classList.add('hidden');
+    cView?.classList.add('hidden');
+    if (btnL) btnL.className = inactiveCls;
+    if (btnG) btnG.className = inactiveCls;
+    if (btnC) btnC.className = inactiveCls;
+
+    if (mode === 'liveweb') {
+      lView?.classList.remove('hidden');
+      if (btnL) btnL.className = activeCls;
+    } else if (mode === 'gutenberg') {
       gView?.classList.remove('hidden');
-      cView?.classList.add('hidden');
-      if (btnG) btnG.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-xs transition';
-      if (btnC) btnC.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition';
+      if (btnG) btnG.className = activeCls;
       this.renderSectionsGutenbergCanvas();
     } else {
-      gView?.classList.add('hidden');
       cView?.classList.remove('hidden');
-      if (btnC) btnC.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-white text-stone-900 shadow-xs transition';
-      if (btnG) btnG.className = 'px-3.5 py-1.5 rounded-xl text-xs font-bold text-stone-600 hover:text-stone-900 transition';
+      if (btnC) btnC.className = activeCls;
+    }
+  },
+
+  reloadLiveWebPreview() {
+    const iframe = document.getElementById('cms-live-web-iframe');
+    if (iframe) {
+      iframe.src = '../index.html?edit=1&embed=1&t=' + Date.now();
+    }
+  },
+
+  async saveLiveWebSections() {
+    const iframe = document.getElementById('cms-live-web-iframe');
+    if (!iframe || !iframe.contentWindow || typeof iframe.contentWindow.collectLiveEdits !== 'function') {
+      this.showToast('Espera a que cargue la vista previa de la web.', 'info');
+      return;
+    }
+    const collected = iframe.contentWindow.collectLiveEdits();
+    if (!collected || Object.keys(collected).length === 0) return;
+
+    this.showToast('Guardando cambios de la web...', 'info');
+    let savedCount = 0;
+    for (const [secId, dataObj] of Object.entries(collected)) {
+      const sec = this.sections.find(s => s.id === secId);
+      if (!sec) continue;
+      const mergedData = { ...(sec.data || {}), ...dataObj };
+      sec.data = mergedData;
+      try {
+        const res = await fetch(`/api/admin/sections/${secId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: mergedData })
+        });
+        if (res.ok) savedCount++;
+      } catch (e) {}
+    }
+
+    if (savedCount > 0) {
+      this.markUnpublished();
+      await this.loadSections();
+      this.renderSectionsList();
+      this.showToast(`✅ ${savedCount} secciones guardadas. Pulsa PUBLICAR para aplicar en la web.`, 'success');
+    } else {
+      this.showToast('No se pudieron guardar los cambios.', 'error');
     }
   },
 
