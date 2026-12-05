@@ -523,12 +523,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261205c"></script>
+  <script src="data.js?v=20261205d"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261205c') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261205d') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261205c');
+      localStorage.setItem('tm_cms_data_version', '20261205d');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
@@ -896,7 +896,6 @@
               <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200/60 text-xs">
                 <div class="font-bold text-amber-900 text-[11px] mb-1.5 flex items-center justify-between">
                   <span class="flex items-center gap-1">👑 Padres Reproductores</span>
-                  <span class="text-[9px] bg-amber-200/80 text-amber-900 font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Libres HD/ED</span>
                 </div>
                 <div class="text-stone-800 font-bold truncate text-[11px] flex items-center gap-1"><span>👨</span> <span>${fatherRaw}</span></div>
                 <div class="text-stone-800 font-bold truncate text-[11px] flex items-center gap-1 mt-0.5"><span>👩</span> <span>${motherRaw}</span></div>
