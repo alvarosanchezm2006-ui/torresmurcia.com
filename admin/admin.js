@@ -19,9 +19,10 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
-      if (localStorage.getItem('tm_cms_data_version') !== '20261128o') {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261205a') {
         localStorage.removeItem('tm_cms_breeds');
-        localStorage.setItem('tm_cms_data_version', '20261128o');
+        localStorage.removeItem('tm_cms_sections');
+        localStorage.setItem('tm_cms_data_version', '20261205a');
       }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {
@@ -143,6 +144,17 @@ function resolveAssetUrl(u) {
           title: 'Salud, Bienestar y Transparencia Absoluta',
           description: 'No vendemos perros: criamos compañeros de vida con un estricto protocolo veterinario.'
         }
+      },
+      {
+        id: 'contacto',
+        name: 'Contacto Directo (WhatsApp y Redes)',
+        order_index: 6,
+        is_visible: 1,
+        data: {
+          badge: 'Atención Personalizada',
+          title: '¿Interesado en un Cachorro o Camada?',
+          description: 'Escríbenos directamente por WhatsApp o en nuestras redes sociales. Te informaremos de las próximas camadas, disponibilidad de cachorros y fotos de los padres reproductores.'
+        }
       }
     ];
   }
@@ -214,6 +226,7 @@ function resolveAssetUrl(u) {
     if (path === '/api/admin/pages') {
       const pages = getStore('tm_cms_pages', [
         { slug: 'acerca-de', title: 'Acerca de Torres Murcia', content: '' },
+        { slug: 'nuevo-hogar', title: 'El Día Más Feliz (Entregas)', content: '' },
         { slug: 'garantia', title: 'Garantía Sanitaria', content: '' }
       ]);
       if (method === 'GET') return jsonRes({ pages });
@@ -954,12 +967,12 @@ const CMS = {
           </div>
         </div>
       `;
-    } else if (sec.id === 'ethics_guarantee') {
+    } else if (sec.id === 'ethics_guarantee' || sec.id === 'contacto') {
       return `
         <div class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-bold text-stone-700 mb-1">Título de Garantías:</label>
+              <label class="block text-xs font-bold text-stone-700 mb-1">Título de la Sección:</label>
               <input type="text" id="sec-field-${sec.id}-title" value="${d.title || ''}" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">
             </div>
             <div>
@@ -968,8 +981,21 @@ const CMS = {
             </div>
           </div>
           <div>
-            <label class="block text-xs font-bold text-stone-700 mb-1">Descripción del Compromiso:</label>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Descripción:</label>
             <textarea id="sec-field-${sec.id}-description" rows="2" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">${d.description || ''}</textarea>
+          </div>
+        </div>
+      `;
+    } else if (sec.id === 'about_us') {
+      return `
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Título:</label>
+            <input type="text" id="sec-field-${sec.id}-title" value="${d.title || ''}" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">Descripción:</label>
+            <textarea id="sec-field-${sec.id}-description" rows="3" class="w-full bg-stone-50 border border-stone-300 rounded-xl px-3 py-2 text-sm">${d.description || ''}</textarea>
           </div>
         </div>
       `;
@@ -1052,9 +1078,12 @@ const CMS = {
       updatedData.title = document.getElementById(`sec-field-${sec.id}-title`)?.value || '';
       updatedData.badge = document.getElementById(`sec-field-${sec.id}-badge`)?.value || '';
       updatedData.description = document.getElementById(`sec-field-${sec.id}-description`)?.value || '';
-    } else if (sec.id === 'ethics_guarantee') {
+    } else if (sec.id === 'ethics_guarantee' || sec.id === 'contacto') {
       updatedData.title = document.getElementById(`sec-field-${sec.id}-title`)?.value || '';
       updatedData.badge = document.getElementById(`sec-field-${sec.id}-badge`)?.value || '';
+      updatedData.description = document.getElementById(`sec-field-${sec.id}-description`)?.value || '';
+    } else if (sec.id === 'about_us') {
+      updatedData.title = document.getElementById(`sec-field-${sec.id}-title`)?.value || '';
       updatedData.description = document.getElementById(`sec-field-${sec.id}-description`)?.value || '';
     } else {
       const jsonStr = document.getElementById(`sec-field-${sec.id}-json`)?.value;
@@ -1706,28 +1735,21 @@ const CMS = {
             </div>
           </div>
         `;
-      } else if (sec.id === 'happy_day') {
+      } else if (sec.id === 'contacto') {
         secEl.innerHTML = `
           <div class="flex items-center justify-between border-b border-stone-200 pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">El Día Más Feliz</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-800">Contacto Directo (WhatsApp y Redes)</span>
             <span class="text-xs text-stone-400">ID: ${sec.id}</span>
           </div>
-          <div class="space-y-3">
-            <h2 class="text-xl font-black text-stone-900" contenteditable="true">${d.title || 'El Día Más Feliz'}</h2>
-            <p class="text-xs text-stone-700" contenteditable="true">${d.description || ''}</p>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-              <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="../img/padres/padre_03.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
-              </div>
-              <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="../img/padres/padre_04.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
-              </div>
-              <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="../img/padres/padre_05.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
-              </div>
-              <div class="h-28 bg-stone-50 rounded-xl flex items-center justify-center p-1 border border-stone-200/60">
-                <img src="../img/padres/padre_06.png" class="gutenberg-img max-h-full max-w-full object-contain cursor-pointer">
-              </div>
+          <div class="space-y-2">
+            <span class="inline-block text-xs font-bold px-3 py-1 bg-amber-100 text-amber-900 rounded-full" contenteditable="true">${d.badge || ''}</span>
+            <h2 class="text-xl font-black text-stone-900" contenteditable="true">${d.title || ''}</h2>
+            <p class="text-xs text-stone-700 leading-relaxed" contenteditable="true">${d.description || ''}</p>
+            <div class="flex flex-wrap gap-2 pt-2 text-[11px] font-bold">
+              <span class="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800">💬 WhatsApp 613 633 421</span>
+              <span class="px-3 py-1.5 rounded-xl bg-pink-100 text-pink-800">📸 Instagram @perroslastorres</span>
+              <span class="px-3 py-1.5 rounded-xl bg-stone-200 text-stone-800">🎵 TikTok @perroslastorres</span>
+              <span class="px-3 py-1.5 rounded-xl bg-red-100 text-red-800">▶️ YouTube @torresmurcia</span>
             </div>
           </div>
         `;

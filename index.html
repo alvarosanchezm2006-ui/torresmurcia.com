@@ -397,7 +397,7 @@
         <span class="text-amber-700 font-bold text-xs uppercase tracking-wider block mb-1">Atención Personalizada</span>
         <h2 class="text-3xl font-black text-stone-900">¿Interesado en un Cachorro o Camada?</h2>
         <p class="text-stone-600 text-sm mt-2 max-w-xl mx-auto">
-          Escríbenos directamente por WhatsApp o en nuestras redes sociales. Te informaremos de las próximas camadas, disponibilidad de cachorros y fotos de los padres reproductores. También tienes los enlaces directos arriba a la derecha.
+          Escríbenos directamente por WhatsApp o en nuestras redes sociales. Te informaremos de las próximas camadas, disponibilidad de cachorros y fotos de los padres reproductores.
         </p>
       </div>
 
@@ -539,12 +539,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261128o"></script>
+  <script src="data.js?v=20261205a"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261128o') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261205a') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261128o');
+      localStorage.setItem('tm_cms_data_version', '20261205a');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
@@ -1246,7 +1246,8 @@
           if (d.title) { const t = el.querySelector('h2'); if (t) t.textContent = d.title; }
           if (d.description) { const desc = el.querySelector('p'); if (desc) desc.textContent = d.description; }
         }
-        if (s.id === 'happy_day') {
+        if (s.id === 'contacto') {
+          if (d.badge) { const b = el.querySelector('span'); if (b) b.textContent = d.badge; }
           if (d.title) { const t = el.querySelector('h2'); if (t) t.textContent = d.title; }
           if (d.description) { const desc = el.querySelector('p'); if (desc) desc.textContent = d.description; }
         }
