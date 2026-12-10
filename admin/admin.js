@@ -19,10 +19,10 @@ function resolveAssetUrl(u) {
 
   function getBreeds() {
     try {
-      if (localStorage.getItem('tm_cms_data_version') !== '20261205d') {
+      if (localStorage.getItem('tm_cms_data_version') !== '20261205e') {
         localStorage.removeItem('tm_cms_breeds');
         localStorage.removeItem('tm_cms_sections');
-        localStorage.setItem('tm_cms_data_version', '20261205d');
+        localStorage.setItem('tm_cms_data_version', '20261205e');
       }
       const saved = localStorage.getItem('tm_cms_breeds');
       if (saved) {
@@ -84,30 +84,19 @@ function resolveAssetUrl(u) {
       whatsapp_msg: 'Hola! Me interesa información sobre vuestros cachorros',
       address: 'Murcia, España',
       hours: 'Lunes a Domingo: 09:00 - 21:00',
-      seo_description: 'Criadero familiar Torres Murcia. 18 razas oficiales seleccionadas con garantía sanitaria.'
+      seo_description: 'Criadero familiar Torres Murcia. 18 razas oficiales seleccionadas con garantía vírica y genética.'
     };
   }
 
   function defaultSections() {
     return [
       {
-        id: 'announcement_bar',
-        name: 'Barra de Anuncio Superior',
+        id: 'hero',
+        name: 'Sección Principal (Hero)',
         order_index: 1,
         is_visible: 1,
         data: {
-          text: 'Camadas 2026 disponibles con entrega segura en toda España',
-          schedule: 'Horario: Lunes a Domingo de 9:00 a 20:00 h',
-          phone: '613 633 421'
-        }
-      },
-      {
-        id: 'hero',
-        name: 'Sección Principal (Hero)',
-        order_index: 2,
-        is_visible: 1,
-        data: {
-          badge: 'Criadero Profesional en Murcia • Envíos a toda España',
+          badge: 'Criadero Profesional en Murcia',
           title: 'Torres Murcia Criadero',
           title_highlight: 'Amor, Dedicación y Cría Responsable',
           description: 'Con más de 20 años de experiencia, en Torres Murcia compartimos nuestra dedicación y conocimiento para ayudarte a cuidar, entender y disfrutar de la maravillosa relación con tu compañero fiel.'
@@ -116,12 +105,12 @@ function resolveAssetUrl(u) {
       {
         id: 'breeds_catalog',
         name: 'Catálogo de Razas y Padres',
-        order_index: 3,
+        order_index: 2,
         is_visible: 1,
         data: {
           badge: 'Catálogo Oficial Exclusivo',
           title: 'Nuestras 18 Razas y sus Padres',
-          description: 'Pulsa en cualquier raza para ver sus padres reproductores reales, fotos, pedigrí oficial y certificados de salud veterinarios.'
+          description: 'Pulsa en cualquier raza para ver sus padres reproductores reales, fotos y certificados de salud veterinarios.'
         }
       },
       {
