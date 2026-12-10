@@ -494,12 +494,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261210a"></script>
+  <script src="data.js?v=20261210b"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261210a') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261210b') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261210a');
+      localStorage.setItem('tm_cms_data_version', '20261210b');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
@@ -854,7 +854,7 @@
                 <h3 class="text-xl font-black text-stone-900 group-hover:text-amber-700 transition-colors font-serif">
                   ${b.name}
                 </h3>
-                ${b.id === 'american-bully' ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300/80">Pedigree OKC</span>' : ''}
+                ${b.id === 'american-bully' ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300/80">PEDIGREE ABKC</span>' : ''}
                 ${b.id === 'cane-corso' ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300/80">Pedigree con ADN</span>' : ''}
               </div>
               <p class="text-xs text-stone-500 leading-relaxed mb-4 line-clamp-2">
@@ -1100,7 +1100,7 @@
           `;
         }
 
-        const pedigreeLabel = selectedBreed.id === 'american-bully' ? 'Pedigree OKC' : (selectedBreed.id === 'cane-corso' ? 'Pedigree con ADN' : '');
+        const pedigreeLabel = selectedBreed.id === 'american-bully' ? 'PEDIGREE ABKC' : (selectedBreed.id === 'cane-corso' ? 'Pedigree con ADN' : '');
         body.innerHTML = `
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
