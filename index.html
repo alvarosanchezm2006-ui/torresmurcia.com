@@ -494,12 +494,12 @@
   
 
   <!-- DATA & CMS LOGIC -->
-  <script src="data.js?v=20261205e"></script>
+  <script src="data.js?v=20261210a"></script>
   <script>
     localStorage.removeItem('torres_murcia_breeds');
-    if (localStorage.getItem('tm_cms_data_version') !== '20261205e') {
+    if (localStorage.getItem('tm_cms_data_version') !== '20261210a') {
       localStorage.removeItem('tm_cms_breeds');
-      localStorage.setItem('tm_cms_data_version', '20261205e');
+      localStorage.setItem('tm_cms_data_version', '20261210a');
     }
     window.ACTIVE_BREEDS = (typeof BREEDS_DATA !== 'undefined' && Array.isArray(BREEDS_DATA)) ? BREEDS_DATA : [];
 
@@ -850,9 +850,13 @@
             </div>
 
             <div class="p-5">
-              <h3 class="text-xl font-black text-stone-900 group-hover:text-amber-700 transition-colors mb-1 font-serif">
-                ${b.name}
-              </h3>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <h3 class="text-xl font-black text-stone-900 group-hover:text-amber-700 transition-colors font-serif">
+                  ${b.name}
+                </h3>
+                ${b.id === 'american-bully' ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300/80">Pedigree OKC</span>' : ''}
+                ${b.id === 'cane-corso' ? '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300/80">Pedigree con ADN</span>' : ''}
+              </div>
               <p class="text-xs text-stone-500 leading-relaxed mb-4 line-clamp-2">
                 ${b.tagline || b.description || 'Cachorros criados con amor, con garantía vírica y garantía genética.'}
               </p>
@@ -1096,14 +1100,14 @@
           `;
         }
 
-        const hasOfficialPedigree = selectedBreed.id === 'cane-corso' || selectedBreed.id === 'american-bully';
+        const pedigreeLabel = selectedBreed.id === 'american-bully' ? 'Pedigree OKC' : (selectedBreed.id === 'cane-corso' ? 'Pedigree con ADN' : '');
         body.innerHTML = `
           <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h4 class="text-sm font-bold text-stone-900 mb-1">Padres Reproductores</h4>
               <p class="text-xs text-stone-500">Conoce a los progenitores de ${selectedBreed.name} en Torres Murcia.</p>
             </div>
-            ${hasOfficialPedigree ? '<span class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300/70">📜 Pedigrí oficial</span>' : ''}
+            ${pedigreeLabel ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold px-3 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300/70">📜 ${pedigreeLabel}</span>` : ''}
           </div>
           ${repsHtml}
           ${pendingNoticeHtml}
